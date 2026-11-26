@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-variant":"#eadfea","on-secondary-fixed-variant":"#533d69","secondary-container":"#e5caff","on-primary-container":"#552000","on-error-container":"#93000a","pastel-warm-cream":"#F2EBDD","inverse-on-surface":"#f9edf8","secondary":"#6b5582","on-surface":"#1f1a21","on-tertiary-fixed":"#001f28","on-primary":"#ffffff","on-tertiary-container":"#003543","tertiary-fixed":"#b8eaff","canvas-primary":"#FFFFFF","on-primary-fixed-variant":"#783100","on-surface-variant":"#564239","error":"#ba1a1a","on-tertiary-fixed-variant":"#004d61","on-primary-fixed":"#341100","on-secondary-container":"#68527f","pastel-powder-blue":"#DFEAF5","surface-container-lowest":"#ffffff","background":"#fff7fc","on-secondary":"#ffffff","surface-container-low":"#fcf0fb","inverse-primary":"#ffb691","pastel-peach":"#F4E0D2","tertiary":"#006780","border-subtle":"#ECE8E5","on-background":"#1f1a21","secondary-fixed-dim":"#d7bcf0","primary":"#9e4300","surface-bright":"#fff7fc","outline":"#8a7267","tertiary-container":"#00a5cb","surface-dim":"#e2d7e1","primary-fixed-dim":"#ffb691","pastel-lavender":"#EAE1F0","secondary-fixed":"#efdbff","tertiary-fixed-dim":"#5ad5fc","inverse-surface":"#342e36","canvas-secondary":"#FAF9F6","pastel-sage":"#DDE9DD","surface-tint":"#9e4300","primary-container":"#e97938","canvas-soft":"#F5F2EE","outline-variant":"#ddc1b4","text-secondary":"#77717A","surface-container-highest":"#eadfea","surface":"#fff7fc","surface-container":"#f6eaf5","error-container":"#ffdad6","primary-fixed":"#ffdbcb","on-tertiary":"#ffffff","on-secondary-fixed":"#26113b","on-error":"#ffffff","surface-container-high":"#f0e5f0","pastel-butter-yellow":"#F5EDCE"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-xl":"2.5rem","space-xs":"0.25rem","space-lg":"1.5rem","space-md":"1rem","margin":"1.5rem","gutter":"1.5rem"},"fontFamily":{"nav-link":["\"Source Sans 3\""],"headline-md":["Playfair Display"],"label-sm":["\"Source Sans 3\""],"display-hero-mobile":["Playfair Display"],"title-product":["\"Source Sans 3\""],"display-hero":["Playfair Display"],"headline-lg-mobile":["Playfair Display"],"headline-lg":["Playfair Display"],"body-md":["\"Source Sans 3\""],"body-lg":["\"Source Sans 3\""]},"fontSize":{"nav-link":["13px",{"lineHeight":"18px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-md":["28px",{"lineHeight":"36px","fontWeight":"500"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.04em","fontWeight":"600"}],"display-hero-mobile":["36px",{"lineHeight":"42px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-product":["16px",{"lineHeight":"22px","fontWeight":"600"}],"display-hero":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"21px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}]}}}}</script></head><body class="bg-canvas-primary font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 z-50 bg-canvas-primary/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="max-w-[1360px] mx-auto px-margin h-14 flex items-center justify-between"><div class="flex items-center gap-space-sm w-1/3"><button aria-label="Search Catalogue" class="flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors font-nav-link text-nav-link" type="button"><span class="material-symbols-outlined text-[20px]">search</span><span class="hidden sm:inline">Search</span></button></div><div class="flex items-center justify-center w-1/3"><a class="font-headline-md text-headline-md text-on-surface tracking-tight whitespace-nowrap" data-path="home" href="#">[MEMORY MAKER LOGO]</a></div><div class="flex items-center justify-end gap-space-lg w-1/3"><nav class="hidden lg:flex items-center gap-space-lg" data-active-classes="text-primary font-semibold"><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="contact-us" href="#">Contact Us</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="request-a-quote" href="#">Request a Quote</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="digital-catalogue" href="#">Digital Catalogue</a></nav><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="bg-canvas-secondary/80"><nav class="max-w-[1360px] mx-auto px-margin h-12 flex items-center justify-center gap-space-lg overflow-x-auto" data-active-classes="text-primary font-semibold"><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="corporate-gifting" href="#">Corporate Gifting</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="bags-and-accessories" href="#">Bags &amp; Accessories</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="drinkware" href="#">Drinkware</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="stationery-and-office" href="#">Stationery &amp; Office</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="awards-and-souvenirs" href="#">Awards &amp; Souvenirs</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="custom-merchandise" href="#">Custom Merchandise</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="collections" href="#">Collections</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="our-work" href="#">Our Work</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="social-impact" href="#">Social Impact</a><a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap" data-path="about" href="#">About</a></nav></div></header><a class="fixed right-0 top-1/2 -translate-y-1/2 z-40 group flex items-center bg-primary text-on-primary rounded-l-lg shadow-[0_4px_16px_rgba(0,0,0,0.12)] py-space-md px-space-sm transition-all duration-300" data-path="digital-catalogue" href="#"><span class="material-symbols-outlined text-[20px] shrink-0">menu_book</span><span class="font-label-sm text-label-sm uppercase tracking-wider whitespace-nowrap ml-space-xs group-hover:hidden">View Catalogue</span><span class="font-label-sm text-label-sm uppercase tracking-wider whitespace-nowrap ml-space-xs hidden group-hover:inline">Explore Digital Catalogue</span></a><main class="w-full pt-[104px] bg-canvas-primary"><div class="flex flex-col w-full">
+<!-- Breadcrumbs & SKU Tracking Bar -->
+<section class="w-full bg-canvas-secondary/80 py-space-sm">
+<div class="max-w-[1360px] mx-auto px-margin flex flex-wrap items-center justify-between gap-y-2 text-text-secondary">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs font-nav-link text-nav-link">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Product Catalogue</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Drinkware &amp; Ceramics</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Matte Pastel Stoneware Mug</span>
+</nav>
+<div class="flex items-center gap-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pastel-warm-cream text-on-primary-container font-label-sm text-[11px] tracking-wide uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container inline-block"></span>
+          Artisanal Guild Series • Khurja Cluster
+        </span>
+<span class="font-label-sm text-label-sm text-text-secondary">SKU: MM-DW-084</span>
+</div>
+</div>
+</section>
+<!-- Editorial Split Product Showcase -->
+<section class="w-full py-space-xl bg-canvas-primary">
+<div class="max-w-[1360px] mx-auto px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-12 items-start">
+<!-- Left: Image Gallery & Presentation Media -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Main Hero Frame -->
+<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-pastel-warm-cream shadow-sm group">
+<img class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]" data-alt="Editorial tabletop still life of four stacked and arranged artisanal hand-thrown matte stoneware mugs in terracotta coral, mustard ochre, soft dusty rose, and flecked chalk white. Refined blind debossed logos on ceramic exterior, crisp natural linen background with scattered gourmet cookies and art magazine pages in soft daylight studio setting." id="main-product-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMTYUrm1pC5ZJNRQIMQtsEf-xWARv3ZNjN4UgThDW-Lmx9folz84QA_IjSn6GYnLlOvG3fS7m4g-5Wnwjz2iHltHmBZOXLd8qmngfbRwxxLdcd2qNf7O3FoRDXpXgSSdEnpeEynWqr33crWhzbndyT5G_4njxs0mENDATinyBb6hzH0HM97VCJyDDC0J3LiBEDI-JQL_lXz_Di2pUxcv6lmIhASNdvPxaWnnfFohs"/>
+<!-- Guild & Material Certification Chips -->
+<div class="absolute top-4 left-4 flex flex-wrap gap-2 pointer-events-none">
+<span class="backdrop-blur-md bg-canvas-primary/90 text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm shadow-sm">
+                Lead-Free Stoneware
+              </span>
+<span class="backdrop-blur-md bg-canvas-primary/90 text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm shadow-sm">
+                Direct Guild Partnership
+              </span>
+<span class="backdrop-blur-md bg-canvas-primary/90 text-on-surface px-3 py-1 rounded-full font-label-sm text-label-sm shadow-sm">
+                Food-Safe Vitrified Slip
+              </span>
+</div>
+<!-- Atelier Zoom Micro-Action -->
+<div class="absolute bottom-4 right-4 bg-canvas-primary/90 backdrop-blur-md text-on-surface p-2 rounded-lg shadow-sm flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">touch_app</span>
+<span>100% Handcrafted</span>
+</div>
+</div>
+<!-- Thumbnail Selector Strip -->
+<div class="grid grid-cols-4 gap-space-sm">
+<button class="thumb-btn ring-2 ring-primary rounded-lg overflow-hidden aspect-square bg-canvas-soft transition-all" onclick="selectThumbnail(0)" type="button">
+<img class="w-full h-full object-cover" data-alt="Stack of four matte pastel ceramic mugs showing custom corporate logo marks on terracotta, ochre, blush pink and speckled ceramic clay." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfmSZDCFsNz9exi-O_J8aPHSFTneEBOaijDg5y7Rz1ca8YkbDIRUGyVc9wsnlNB5vC-py01M4e1sDvIgHtndi3PdsZCZD280BzC3KbTdqy7xobPI7Aw_dCg5MaE3_KBUn55ddXFXu8JJtFQ2zN2wlZSDwzzINXqFpO9OQFZXfbPl0dm9BW-JOpq4iH9EWRmfYH9lHcloTtUK4jkGYpFhmOJLPBS5HOq4RspMeEz_E"/>
+</button>
+<button class="thumb-btn rounded-lg overflow-hidden aspect-square bg-canvas-soft transition-all opacity-70 hover:opacity-100" onclick="selectThumbnail(1)" type="button">
+<img class="w-full h-full object-cover" data-alt="Top down overhead shot of luxury matte black unboxing presentation hamper containing custom ceramic mug, stationery, luxury pen, and metallic wrapped sweets on cream background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7inBoGizaP-kdK8xi3cpqxtwvLPHEPgqxy7aNUz8X4cl1qS5l6VtsEqRWJjUSqqaNxbnF_ijNbwyrVkl6O6gwtNrL95srM63b8JIZF-V8Yo8_-gDUsDnIMp310mzEdf_75LSD25e2goGYtiOjScmyXehsQlDwoGSIomyGkKEvwQi9YfwCvfHTG3MgsydVSBjitUC8y_dhAUHYftSJXEzbcTjBLrO8oKjKbz8LM8c"/>
+</button>
+<button class="thumb-btn rounded-lg overflow-hidden aspect-square bg-canvas-soft transition-all opacity-70 hover:opacity-100" onclick="selectThumbnail(2)" type="button">
+<img class="w-full h-full object-cover" data-alt="Organized modern executive gift collection laid out on warm background showing drinkware, duffel bag, custom notebook, metal tumbler, and pens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTxRsK_yrMDHTisvjJVNaT_gPX0ltsMX3pOWkaN8-l58C34_3QeusuisdTDckumm40s7QK0nrcSNcL9ooyWy3peFjuf_OYrbZcAZUzfwxyaI6TdcFuCCmy3DdjYs5pxQNN_Gyk47QkWP9nb2RrnoWkIg_cDoyJhfM-g7suPExzYTfE4ntA23xIiGMOB8Ln7ALOb7aYzYPys3Gcpsw_vjQyCDUxeDPgbYT8tL36t6g"/>
+</button>
+<button class="thumb-btn rounded-lg overflow-hidden aspect-square bg-canvas-soft transition-all opacity-70 hover:opacity-100" onclick="selectThumbnail(3)" type="button">
+<img class="w-full h-full object-cover" data-alt="Macro close-up detail of hand-carved unglazed stoneware mug bottom stamped with master potter guild seal and debossed tone-on-tone corporate logo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVAj3_xoaj8LaWbGd_ROjJEWNeVPrGJcM0DjBhdFD8w95FrA3Ito8SA-Su2igF8gDEuGeJ4OUIeS5KBBmD1UxMgkGsK9J_p3xvNpNWdbWoNkN4glC9r2z3OhCjrqu2OmeWmtc5A1WXRoXBPjmBF0vZ7_s0ntoj_BM0MxyZuSDHN0ri6rwHxUl9jd5n-ttdU0pwxx9H9UxJTgl9P2ug4hwyrwVeEZ3XbTHA7kNCzws"/>
+</button>
+</div>
+<!-- Editorial Craftsmanship Note Box -->
+<div class="bg-pastel-warm-cream/60 rounded-xl p-space-md flex items-start gap-space-md mt-space-xs">
+<span class="material-symbols-outlined text-primary text-[28px] shrink-0">local_fire_department</span>
+<div class="flex flex-col gap-1">
+<span class="font-title-product text-title-product text-on-surface">The Khurja High-Fire Difference</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Each mug undergoes dual firing at 1,240°C in certified guild kilns. The resulting non-porous vitrified stoneware retains warmth while offering an organic, silky matte tactile feel made for daily boardroom ritual.
+              </p>
+</div>
+</div>
+</div>
+<!-- Right: Editorial Specifications & Customisation Matrix -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Drinkware &amp; Desk Rituals</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mt-1">Hand-Thrown Matte Pastel Stoneware Mug</h1>
+<p class="font-body-lg text-body-lg text-text-secondary mt-space-xs">
+              350ml hand-thrown lead-free ceramic with tactile matte exterior finish, gloss interior slip, and subtle tone-on-tone brand debossing.
+            </p>
+</div>
+<!-- B2B Procurement Matrix -->
+<div class="rounded-xl bg-canvas-secondary p-space-md flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between pb-space-xs border-b border-border-subtle">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Minimum Order Quantity</span>
+<span class="font-title-product text-title-product text-on-surface font-semibold">50 units <span class="font-body-md text-text-secondary font-normal">(Tiers: 100, 250, 500+)</span></span>
+</div>
+<div class="flex items-center justify-between pb-space-xs border-b border-border-subtle">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Production Lead Time</span>
+<span class="font-title-product text-title-product text-on-surface font-semibold">14 – 18 Working Days</span>
+</div>
+<div class="flex items-center justify-between pb-space-xs border-b border-border-subtle">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Customisation Range</span>
+<span class="font-body-md text-body-md text-on-surface text-right font-medium">Underglaze Transfer, Bisque Deboss, Luster Rim</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-text-secondary">Packaging Presentation</span>
+<span class="font-body-md text-body-md text-on-surface text-right font-medium">Plastic-free pulp cradle or luxury rigid kraft box</span>
+</div>
+</div>
+<!-- Configuration & Customisation Previewer -->
+<div class="flex flex-col gap-space-md">
+<!-- Glaze Color Picker -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm uppercase text-on-surface">Curated Mineral Glazes</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold" id="selected-glaze-label">Terracotta Coral (Signature)</span>
+</div>
+<div class="flex items-center gap-space-sm pt-1" id="glaze-swatches">
+<button aria-label="Terracotta Coral" class="w-8 h-8 rounded-full bg-[#E57A57] ring-2 ring-offset-2 ring-primary transition-transform scale-110" onclick="setGlaze('Terracotta Coral (Signature)', this)" type="button"></button>
+<button aria-label="Mustard Ochre" class="w-8 h-8 rounded-full bg-[#E2A638] ring-1 ring-offset-1 ring-transparent hover:ring-outline transition-transform" onclick="setGlaze('Mustard Ochre', this)" type="button"></button>
+<button aria-label="Dusty Rose" class="w-8 h-8 rounded-full bg-[#DFB4B2] ring-1 ring-offset-1 ring-transparent hover:ring-outline transition-transform" onclick="setGlaze('Dusty Rose Blush', this)" type="button"></button>
+<button aria-label="Spearmint Sage" class="w-8 h-8 rounded-full bg-[#B8C8B5] ring-1 ring-offset-1 ring-transparent hover:ring-outline transition-transform" onclick="setGlaze('Spearmint Sage Mineral', this)" type="button"></button>
+<button aria-label="Chalk White Fleck" class="w-8 h-8 rounded-full bg-[#ECE7DC] ring-1 ring-offset-1 ring-transparent hover:ring-outline transition-transform" onclick="setGlaze('Chalk White with Iron Fleck', this)" type="button"></button>
+</div>
+</div>
+<!-- Branding Application Method -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-on-surface">Atelier Branding Application</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<label class="cursor-pointer flex flex-col p-3 rounded-lg bg-canvas-soft hover:bg-pastel-warm-cream/50 transition-colors">
+<div class="flex items-center gap-2 mb-1">
+<input checked="" class="accent-primary" name="branding" type="radio" value="bisque"/>
+<span class="font-title-product text-title-product text-on-surface text-[13px]">Blind Deboss</span>
+</div>
+<span class="font-label-sm text-[11px] text-text-secondary leading-tight">Raw tactile bisque seal stamped into wet clay</span>
+</label>
+<label class="cursor-pointer flex flex-col p-3 rounded-lg bg-canvas-soft hover:bg-pastel-warm-cream/50 transition-colors">
+<div class="flex items-center gap-2 mb-1">
+<input class="accent-primary" name="branding" type="radio" value="mineral"/>
+<span class="font-title-product text-title-product text-on-surface text-[13px]">Mineral Screen</span>
+</div>
+<span class="font-label-sm text-[11px] text-text-secondary leading-tight">Food-safe ceramic ink fired into exterior glaze</span>
+</label>
+<label class="cursor-pointer flex flex-col p-3 rounded-lg bg-canvas-soft hover:bg-pastel-warm-cream/50 transition-colors">
+<div class="flex items-center gap-2 mb-1">
+<input class="accent-primary" name="branding" type="radio" value="luster"/>
+<span class="font-title-product text-title-product text-on-surface text-[13px]">Luster Rim</span>
+</div>
+<span class="font-label-sm text-[11px] text-text-secondary leading-tight">22k Hand-painted gold or copper rim detail</span>
+</label>
+</div>
+</div>
+<!-- Presentation Packaging Tier -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-on-surface">Presentation Suite</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<label class="cursor-pointer flex items-start gap-2.5 p-3 rounded-lg bg-canvas-soft hover:bg-pastel-warm-cream/50 transition-colors">
+<input checked="" class="mt-0.5 accent-primary" name="packaging" type="radio" value="kraft"/>
+<div class="flex flex-col">
+<span class="font-title-product text-title-product text-on-surface text-[13px]">Eco-Kraft Belly Band</span>
+<span class="font-label-sm text-[11px] text-text-secondary">Biodegradable sleeve with brand story card (Standard)</span>
+</div>
+</label>
+<label class="cursor-pointer flex items-start gap-2.5 p-3 rounded-lg bg-canvas-soft hover:bg-pastel-warm-cream/50 transition-colors">
+<input class="mt-0.5 accent-primary" name="packaging" type="radio" value="rigid"/>
+<div class="flex flex-col">
+<span class="font-title-product text-title-product text-on-surface text-[13px]">Rigid Executive Gift Box</span>
+<span class="font-label-sm text-[11px] text-text-secondary">Charcoal gift box with tissue &amp; wax seal (+Bespoke)</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- B2B Action Consultation Hub -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex flex-col sm:flex-row gap-space-sm">
+<button class="flex-1 py-3 px-6 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-semibold text-center shadow-md transition-all flex items-center justify-center gap-2" onclick="document.getElementById('quote-modal').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px]">draw</span>
+<span>Request Custom Quote &amp; Mockup</span>
+</button>
+<button class="py-3 px-5 rounded-lg bg-canvas-soft hover:bg-surface-variant text-on-surface font-semibold text-center transition-colors flex items-center justify-center gap-2" onclick="document.getElementById('sample-modal').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px]">package_2</span>
+<span>Order Physical Sample Kit</span>
+</button>
+</div>
+<div class="flex items-center gap-2 text-text-secondary pt-1 font-body-md text-[13px]">
+<span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+<span>Complimentary 3D digital visualization within 24 hours of vector artwork submission.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Deep-Dive & Tactile Specifications (Editorial Tabs) -->
+<section class="w-full py-space-xl bg-canvas-secondary/70">
+<div class="max-w-[1360px] mx-auto px-margin">
+<div class="flex flex-col gap-space-lg">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Technical Dossier</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Tactile Specifications &amp; Imprint Limits</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-on-surface text-canvas-primary transition-all" id="tab-btn-craft" onclick="switchSpecTab('craft')">Craft &amp; Clay Integrity</button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-canvas-soft text-on-surface hover:bg-surface-variant transition-all" id="tab-btn-branding" onclick="switchSpecTab('branding')">Brand Imprint Guidelines</button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-canvas-soft text-on-surface hover:bg-surface-variant transition-all" id="tab-btn-packaging" onclick="switchSpecTab('packaging')">Packaging &amp; Fulfillment</button>
+</div>
+</div>
+<!-- Tab 1: Craft & Integrity -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter" id="tab-panel-craft">
+<div class="p-space-lg rounded-xl bg-canvas-primary shadow-sm flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-pastel-warm-cream flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">file_save_off</span>
+</div>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold">Material &amp; Firing</h3>
+<ul class="space-y-2 font-body-md text-text-secondary">
+<li class="flex justify-between"><span>Base Clay:</span> <strong class="text-on-surface">Vitrified Feldspathic Stoneware</strong></li>
+<li class="flex justify-between"><span>Kiln Temp:</span> <strong class="text-on-surface">1,240°C Double Fired</strong></li>
+<li class="flex justify-between"><span>Glaze Formulation:</span> <strong class="text-on-surface">Lead &amp; Cadmium Free</strong></li>
+<li class="flex justify-between"><span>Food Compliance:</span> <strong class="text-on-surface">FDA &amp; EU Regulation Passed</strong></li>
+</ul>
+</div>
+<div class="p-space-lg rounded-xl bg-canvas-primary shadow-sm flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-pastel-powder-blue flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">straighten</span>
+</div>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold">Dimensions &amp; Weight</h3>
+<ul class="space-y-2 font-body-md text-text-secondary">
+<li class="flex justify-between"><span>Nominal Volume:</span> <strong class="text-on-surface">350 ml / 11.8 fl oz</strong></li>
+<li class="flex justify-between"><span>Height:</span> <strong class="text-on-surface">92 mm (± 2mm artisan variance)</strong></li>
+<li class="flex justify-between"><span>Diameter:</span> <strong class="text-on-surface">86 mm across mouth</strong></li>
+<li class="flex justify-between"><span>Net Weight:</span> <strong class="text-on-surface">340 g average weight</strong></li>
+</ul>
+</div>
+<div class="p-space-lg rounded-xl bg-canvas-primary shadow-sm flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-pastel-sage flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[22px]">eco</span>
+</div>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold">Care &amp; Daily Longevity</h3>
+<ul class="space-y-2 font-body-md text-text-secondary">
+<li class="flex justify-between"><span>Microwave Safe:</span> <strong class="text-on-surface">Yes (Except Luster Trim)</strong></li>
+<li class="flex justify-between"><span>Commercial Dishwasher:</span> <strong class="text-on-surface">Tested to 200+ cycles</strong></li>
+<li class="flex justify-between"><span>Thermal Shock:</span> <strong class="text-on-surface">Resistant to 100°C Delta</strong></li>
+<li class="flex justify-between"><span>Potter's Touch:</span> <strong class="text-on-surface">Each base stamped by artisan</strong></li>
+</ul>
+</div>
+</div>
+<!-- Tab 2: Imprint Guidelines -->
+<div class="hidden grid grid-cols-1 md:grid-cols-3 gap-gutter" id="tab-panel-branding">
+<div class="p-space-lg rounded-xl bg-canvas-primary shadow-sm flex flex-col gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">design_services</span>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold">Print Area &amp; Position</h3>
+<p class="font-body-md text-text-secondary">
+              Dual-side brand imprinting available. Max imprint window is <strong>45mm W × 40mm H</strong> per face to account for curvature. Base stamp diameter: <strong>32mm</strong>.
+            </p>
+</div>
+<div class="p-space-lg rounded-xl bg-canvas-primary shadow-sm flex flex-col gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">palette</span>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold">Pantone Tolerances</h3>
+<p class="font-body-md text-text-secondary">
+              Mineral ceramic glazes react uniquely during high-firing. We formulate custom ceramic oxides matching Pantone PMS within a strict Delta-E &lt; 2.0 tolerance.
+            </p>
+</div>
+<div class="p-space-lg rounded-xl bg-canvas-primary shadow-sm flex flex-col gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">description</span>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold">Artwork Files Required</h3>
+<p class="font-body-md text-text-secondary">
+              Please provide vector assets in .AI, .EPS, or vector .PDF format with fonts converted to outlines. Minimum line stroke for raw deboss: 0.75pt.
+            </p>
+</div>
+</div>
+<!-- Tab 3: Packaging & Fulfillment -->
+<div class="hidden grid grid-cols-1 md:grid-cols-3 gap-gutter" id="tab-panel-packaging">
+<div class="p-space-lg rounded-xl bg-canvas-primary shadow-sm flex flex-col gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">archive</span>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold">Molded Pulp Cradle</h3>
+<p class="font-body-md text-text-secondary">
+              Zero-plastic molded sugarcane pulp interior inserts guarantee 0.05% drop transit failure rate while adhering to corporate ESG environmental mandates.
+            </p>
+</div>
+<div class="p-space-lg rounded-xl bg-canvas-primary shadow-sm flex flex-col gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">mark_email_read</span>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold">Personalized Inserts</h3>
+<p class="font-body-md text-text-secondary">
+              Optional heavyweight 350gsm letterpress welcome cards with variable executive names, dynamic QR onboarding portals, or custom CEO notes.
+            </p>
+</div>
+<div class="p-space-lg rounded-xl bg-canvas-primary shadow-sm flex flex-col gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">local_shipping</span>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold">Multi-Drop Individual Dispatch</h3>
+<p class="font-body-md text-text-secondary">
+              Ship in bulk to corporate HQ hubs or upload your encrypted CSV list for individual remote employee home delivery across 48 countries.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Atelier 3-Step Customisation Journey -->
+<section class="w-full py-space-xl bg-canvas-primary">
+<div class="max-w-[1360px] mx-auto px-margin">
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Concierge Methodology</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">From Boardroom Brief to Fired Ceramic</h2>
+<p class="font-body-md text-body-md text-text-secondary mt-2">
+          We combine historic ceramic guilds with contemporary project management to remove risk from bulk corporate orders.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter relative">
+<!-- Step 1 -->
+<div class="p-space-lg rounded-xl bg-canvas-soft flex flex-col justify-between relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-hero-mobile text-display-hero-mobile text-pastel-peach/80 font-bold leading-none">01</span>
+<span class="material-symbols-outlined text-primary text-[24px]">view_in_ar</span>
+</div>
+<div>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold mb-1">Digital 3D CAD &amp; Pantone Proof</h3>
+<p class="font-body-md text-body-md text-text-secondary">
+              Within 24–48 hours, our studio prepares a photorealistic 3D render previewing your deboss depth, glaze tone matching, and gift packaging layout.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-border-subtle flex items-center gap-1.5 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Turnaround: 24–48 Hours</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="p-space-lg rounded-xl bg-canvas-soft flex flex-col justify-between relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-hero-mobile text-display-hero-mobile text-pastel-peach/80 font-bold leading-none">02</span>
+<span class="material-symbols-outlined text-primary text-[24px]">approval_delegation</span>
+</div>
+<div>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold mb-1">Pre-Production Golden Sample</h3>
+<p class="font-body-md text-body-md text-text-secondary">
+              Before full guild production, we cast and fire a single physical specimen shipped to your steering committee for executive touch-and-feel approval.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-border-subtle flex items-center gap-1.5 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Zero-Surprise Sign-off</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="p-space-lg rounded-xl bg-canvas-soft flex flex-col justify-between relative">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-display-hero-mobile text-display-hero-mobile text-pastel-peach/80 font-bold leading-none">03</span>
+<span class="material-symbols-outlined text-primary text-[24px]">hub</span>
+</div>
+<div>
+<h3 class="font-title-product text-title-product text-on-surface font-semibold mb-1">Guild Craft &amp; White-Glove Dispatch</h3>
+<p class="font-body-md text-body-md text-text-secondary">
+              Our 40+ master artisans throw and inspect every unit. Shipped palletized to event sites or individually delivered with custom ribbons to remote team desks.
+            </p>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-border-subtle flex items-center gap-1.5 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>Batch Quality Certified</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Curated Pairings & Executive Curation Grid -->
+<section class="w-full py-space-xl bg-canvas-secondary/50">
+<div class="max-w-[1360px] mx-auto px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-4">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Harmonious Sets</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Curated Desk &amp; Summit Pairings</h2>
+<p class="font-body-md text-body-md text-text-secondary">Assemble comprehensive onboarding kits and summit welcome hampers.</p>
+</div>
+<a class="inline-flex items-center gap-1 text-primary font-semibold hover:underline font-body-md text-body-md" href="#">
+<span>Explore Complete Gifting Catalog</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Pairing Card 1: Pen / Stationery -->
+<div class="rounded-xl overflow-hidden bg-canvas-primary shadow-sm flex flex-col group transition-all hover:shadow-md">
+<div class="aspect-square bg-pastel-warm-cream overflow-hidden relative">
+<img alt="Curated executive brass and lacquer writing pen and vegan leather portfolio" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE2GgjK5BOD7ZQz351-_UphUjWowL4QFtXd0scKWfAi7YwdRZQtAtWNt-ezOnucchK_Y9KxRb-brGa9HtGftSfPb2ztnMa6FuAG-0S5rjdR5DCnvRry8huzcS7NyWmHuaB2ZM5xInxu5zAjDuev_Yw__IPFriF92dqtxWwQBY45Ee6YvW9AhmiaIN7RYHR1SqVHu5D_KwBLmToKfV-yI0JUludPlZtJm05nG9gsQGIFPX1RnKaNSiE"/>
+<span class="absolute top-3 left-3 bg-canvas-primary/90 text-on-surface font-label-sm text-[11px] px-2.5 py-0.5 rounded-full">Stationery</span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary">MOQ: 25 units • 10-day lead</span>
+<h4 class="font-title-product text-title-product text-on-surface font-semibold mt-1">Executive Brass Rollerball &amp; Folio</h4>
+</div>
+<button class="w-full py-2 px-3 rounded-lg bg-canvas-soft hover:bg-pastel-warm-cream text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add to Quote Curation</span>
+</button>
+</div>
+</div>
+<!-- Pairing Card 2: Canvas Bag -->
+<div class="rounded-xl overflow-hidden bg-canvas-primary shadow-sm flex flex-col group transition-all hover:shadow-md">
+<div class="aspect-square bg-pastel-powder-blue overflow-hidden relative">
+<img alt="Heavyweight organic canvas travel duffel and accessories" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzukkRc-Z-tNi8QIU8FraBlbXiW02cL_g7CVIr78bCt9X4dexaBE7LakwraEOGUvhDnDbvnt1xJfyYfkn6Qh4dDHkzqiGzzNnIquhVYhgoKyetEF3U2PYe2E0MWc04uMK299XyzVNcLZVHQAa0gE7ZdL-axX9Z2sqdwkvUH8YhGC4v_S7a8t1YftdAj1lcuXSjDo9V7OfZXmRX6xc-a-Kgj75aTQa8LEJNmIG0Hz89_AvH6C8fGSFA"/>
+<span class="absolute top-3 left-3 bg-canvas-primary/90 text-on-surface font-label-sm text-[11px] px-2.5 py-0.5 rounded-full">Travel &amp; Carry</span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary">MOQ: 40 units • 14-day lead</span>
+<h4 class="font-title-product text-title-product text-on-surface font-semibold mt-1">Heavyweight Canvas Weekender Tote</h4>
+</div>
+<button class="w-full py-2 px-3 rounded-lg bg-canvas-soft hover:bg-pastel-warm-cream text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add to Quote Curation</span>
+</button>
+</div>
+</div>
+<!-- Pairing Card 3: Award Plaque -->
+<div class="rounded-xl overflow-hidden bg-canvas-primary shadow-sm flex flex-col group transition-all hover:shadow-md">
+<div class="aspect-square bg-pastel-peach overflow-hidden relative">
+<img alt="FSC certified walnut and matte brass commemorative recognition award" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcL136RqLVdweG7RxtbtOV5abxcjVMJ75o9s7c3hf1_lpgn3rqDvINAX76sXfVXRVN98p1xyD37PcZ3FVRfzQamzpIBJtDK5eY2wWnLUX4bILgPfMeuJHDwf4xrkEzRx6wu-PYX-X5WCmu3SLitusiimJznnMt65GRyP8ZU5hbUQ-4_XzzDdgWT9J13TO3gSW69mV55cOlzNJPXUxe5ABG8R-yobeedF0IzoainWtTCvPqfZDhqcni"/>
+<span class="absolute top-3 left-3 bg-canvas-primary/90 text-on-surface font-label-sm text-[11px] px-2.5 py-0.5 rounded-full">Awards &amp; Honor</span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary">MOQ: 10 units • 18-day lead</span>
+<h4 class="font-title-product text-title-product text-on-surface font-semibold mt-1">Sculpted Walnut &amp; Brass Monolith</h4>
+</div>
+<button class="w-full py-2 px-3 rounded-lg bg-canvas-soft hover:bg-pastel-warm-cream text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add to Quote Curation</span>
+</button>
+</div>
+</div>
+<!-- Pairing Card 4: Curated Unboxing Box -->
+<div class="rounded-xl overflow-hidden bg-canvas-primary shadow-sm flex flex-col group transition-all hover:shadow-md">
+<div class="aspect-square bg-pastel-lavender overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Editorial overhead unboxing setup with custom presentation box, ribbon, branded ceramic mug, and specialty roasted pour-over coffee beans." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9nznNiDhV_tsgPhjSKQo_eziEHv6QgIElC_HdNsfHVxqnmHE7eAD74IDqnD1oxHQZ4MZQRrrKCINyr_kBoDjIGrGVCffARXegS6XAPidI2AfiNhWm0gZO-nc07p82uN-4-vGH1YMD2PQ-0-6a3kEN3P4kdMLk_mIqU_n9FS_8Sg7Cmyz_xtItt6FenFY8S11bokZRWMWyK37Cbr4RL1E92m7MKCY6n6RCs3QN43g"/>
+<span class="absolute top-3 left-3 bg-canvas-primary/90 text-on-surface font-label-sm text-[11px] px-2.5 py-0.5 rounded-full">Complete Hamper</span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-text-secondary">MOQ: 30 units • 12-day lead</span>
+<h4 class="font-title-product text-title-product text-on-surface font-semibold mt-1">The Morning Ritual Executive Hamper</h4>
+</div>
+<button class="w-full py-2 px-3 rounded-lg bg-canvas-soft hover:bg-pastel-warm-cream text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add to Quote Curation</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- High-Impact Atelier Concierge Banner -->
+<section class="w-full py-space-xl bg-canvas-primary">
+<div class="max-w-[1360px] mx-auto px-margin">
+<div class="relative overflow-hidden rounded-2xl bg-canvas-soft p-space-xl lg:p-16 flex flex-col lg:flex-row items-center justify-between gap-gutter">
+<!-- Background Decorative Soft Blur -->
+<div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-pastel-peach/40 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-20 -top-20 w-80 h-80 rounded-full bg-pastel-powder-blue/40 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 max-w-xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Corporate Advisory</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Planning a Bespoke Gifting Program for 250+ Attendees?</h2>
+<p class="font-body-lg text-body-lg text-text-secondary mt-space-sm">
+            Our atelier crafts custom Pantone ceramic glaze runs, individual desk delivery plans, and bespoke unboxing suites. Receive a comprehensive presentation deck in 24 hours.
+          </p>
+<div class="flex items-center gap-space-md mt-space-md text-on-surface font-body-md text-body-md">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span>Guild Certified</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[18px]">local_shipping</span>
+<span>Global Multi-Drop</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[18px]">savings</span>
+<span>Tiered Volume Rates</span>
+</div>
+</div>
+</div>
+<div class="relative z-10 flex flex-col sm:flex-row lg:flex-col gap-space-sm w-full lg:w-auto shrink-0">
+<button class="py-3 px-8 rounded-lg bg-primary text-on-primary font-semibold text-center shadow-md hover:bg-primary-container transition-all flex items-center justify-center gap-2" onclick="document.getElementById('quote-modal').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px]">request_quote</span>
+<span>Request Tiered Proposal</span>
+</button>
+<button class="py-3 px-8 rounded-lg bg-canvas-primary text-on-surface font-semibold text-center hover:bg-surface-variant transition-colors flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Schedule Studio Consultation</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Modal: Quote Request -->
+<div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4" id="quote-modal">
+<div class="bg-canvas-primary rounded-2xl max-w-lg w-full p-space-lg shadow-xl relative max-h-[90vh] overflow-y-auto">
+<button class="absolute top-4 right-4 text-text-secondary hover:text-on-surface" onclick="document.getElementById('quote-modal').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Custom Specification</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Request Quote &amp; Digital Proof</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-1">
+        Item: Hand-Thrown Matte Pastel Stoneware Mug (MM-DW-084)
+      </p>
+<form class="flex flex-col gap-space-sm mt-space-md" onsubmit="event.preventDefault(); alert('Your custom quote request has been received. Our senior ceramic specialist will contact you with a 3D digital mockup within 24 hours.'); document.getElementById('quote-modal').classList.add('hidden');">
+<div class="grid grid-cols-2 gap-2">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-[12px] text-on-surface">Target Quantity</label>
+<select class="p-2.5 rounded-lg bg-canvas-soft text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary">
+<option>50 – 99 units</option>
+<option>100 – 249 units</option>
+<option selected="">250 – 499 units</option>
+<option>500+ units (Custom Run)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-[12px] text-on-surface">Target Delivery Date</label>
+<input class="p-2.5 rounded-lg bg-canvas-soft text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary" required="" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-[12px] text-on-surface">Corporate Email</label>
+<input class="p-2.5 rounded-lg bg-canvas-soft text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary" placeholder="name@company.com" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-[12px] text-on-surface">Company &amp; Role</label>
+<input class="p-2.5 rounded-lg bg-canvas-soft text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Acme Global • Head of Culture / Events" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-[12px] text-on-surface">Branding &amp; Packaging Notes</label>
+<textarea class="p-2.5 rounded-lg bg-canvas-soft text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Provide logo details, specific Pantone codes, or desired packaging elements..." rows="3"></textarea>
+</div>
+<button class="mt-2 py-3 rounded-lg bg-primary text-on-primary font-semibold shadow hover:bg-primary-container transition-all" type="submit">
+          Generate Bespoke Proposal
+        </button>
+</form>
+</div>
+</div>
+<!-- Interactive Modal: Physical Sample Box Request -->
+<div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4" id="sample-modal">
+<div class="bg-canvas-primary rounded-2xl max-w-lg w-full p-space-lg shadow-xl relative">
+<button class="absolute top-4 right-4 text-text-secondary hover:text-on-surface" onclick="document.getElementById('sample-modal').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Tactile Verification</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Order Physical Sample Kit</h3>
+<p class="font-body-md text-body-md text-text-secondary mt-1">
+        Receive a curated sample box featuring two glaze finishes, unboxing packaging samples, and debossing swatches for corporate review.
+      </p>
+<form class="flex flex-col gap-space-sm mt-space-md" onsubmit="event.preventDefault(); alert('Your sample box order is in flight. A courier tracking confirmation will be dispatched upon boardroom verification.'); document.getElementById('sample-modal').classList.add('hidden');">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-[12px] text-on-surface">Recipient Name &amp; Title</label>
+<input class="p-2.5 rounded-lg bg-canvas-soft text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Sarah Jenkins • Brand Director" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-[12px] text-on-surface">Office / Boardroom Shipping Address</label>
+<input class="p-2.5 rounded-lg bg-canvas-soft text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Suite 400, Corporate Boulevard, City, Country" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-[12px] text-on-surface">Work Email for Dispatch Tracking</label>
+<input class="p-2.5 rounded-lg bg-canvas-soft text-on-surface font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary" placeholder="sarah@company.com" required="" type="email"/>
+</div>
+<button class="mt-2 py-3 rounded-lg bg-on-surface text-canvas-primary font-semibold shadow hover:bg-inverse-surface transition-all" type="submit">
+          Dispatch Sample Kit ($25 fully refundable against bulk order)
+        </button>
+</form>
+</div>
+</div>
+</div>
+<script>
+  // Tab Switching Logic for Spec Dossier
+  function switchSpecTab(tabKey) {
+    const tabs = ['craft', 'branding', 'packaging'];
+    tabs.forEach(t => {
+      const btn = document.getElementById('tab-btn-' + t);
+      const panel = document.getElementById('tab-panel-' + t);
+      if (t === tabKey) {
+        btn.className = 'px-4 py-2 rounded-full font-label-sm text-label-sm bg-on-surface text-canvas-primary transition-all';
+        panel.classList.remove('hidden');
+      } else {
+        btn.className = 'px-4 py-2 rounded-full font-label-sm text-label-sm bg-canvas-soft text-on-surface hover:bg-surface-variant transition-all';
+        panel.classList.add('hidden');
+      }
+    });
+  }
+
+  // Interactive Glaze Swatch Visual Feedback
+  function setGlaze(glazeName, buttonElement) {
+    document.getElementById('selected-glaze-label').innerText = glazeName;
+    const allSwatches = document.getElementById('glaze-swatches').children;
+    for (let el of allSwatches) {
+      el.className = 'w-8 h-8 rounded-full ring-1 ring-offset-1 ring-transparent hover:ring-outline transition-transform';
+    }
+    buttonElement.className = 'w-8 h-8 rounded-full ring-2 ring-offset-2 ring-primary transition-transform scale-110';
+  }
+
+  // Thumbnail Switcher Indicator
+  function selectThumbnail(index) {
+    const thumbs = document.querySelectorAll('.thumb-btn');
+    thumbs.forEach((t, i) => {
+      if (i === index) {
+        t.classList.remove('opacity-70');
+        t.classList.add('ring-2', 'ring-primary');
+      } else {
+        t.classList.add('opacity-70');
+        t.classList.remove('ring-2', 'ring-primary');
+      }
+    });
+  }
+</script></main><footer class="w-full bg-canvas-soft text-on-surface py-space-xl"><div class="max-w-[1360px] mx-auto px-margin"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter pb-space-xl"><div class="lg:col-span-2 flex flex-col gap-space-md"><div class="font-headline-md text-headline-md text-on-surface">[MEMORY MAKER LOGO]</div><p class="font-body-md text-body-md text-text-secondary max-w-sm">Curated corporate gifting, customised merchandise, and tactile souvenirs crafted to leave a lasting impression.</p><div class="flex flex-col gap-space-xs pt-space-sm"><span class="font-label-sm text-label-sm uppercase text-on-surface">Showroom Location</span><span class="font-body-md text-body-md text-text-secondary">[Showroom Address Placeholder, City, Country]</span></div><div class="flex flex-col gap-space-xs"><span class="font-label-sm text-label-sm uppercase text-on-surface">Contact Details</span><span class="font-body-md text-body-md text-text-secondary">hello@memorymaker.solution • +1 (000) 000-0000</span></div></div><div class="flex flex-col gap-space-sm"><h3 class="font-label-sm text-label-sm uppercase text-on-surface mb-space-xs">Product Categories</h3><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="corporate-gifting" href="#">Corporate Gifting</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="bags-and-accessories" href="#">Bags &amp; Accessories</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="drinkware" href="#">Drinkware</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="stationery-and-office" href="#">Stationery &amp; Office</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="awards-and-souvenirs" href="#">Awards &amp; Souvenirs</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="custom-merchandise" href="#">Custom Merchandise</a></div><div class="flex flex-col gap-space-sm"><h3 class="font-label-sm text-label-sm uppercase text-on-surface mb-space-xs">Explore</h3><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="collections" href="#">Collections</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="our-work" href="#">Our Work</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="social-impact" href="#">Social Impact</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="digital-catalogue" href="#">Digital Catalogue</a></div><div class="flex flex-col gap-space-sm"><h3 class="font-label-sm text-label-sm uppercase text-on-surface mb-space-xs">Connect</h3><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact-us" href="#">Contact Us</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="request-a-quote" href="#">Request a Quote</a><div class="flex items-center gap-space-md pt-space-sm"><a aria-label="Website" class="text-on-surface-variant hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">language</span></a><a aria-label="Share" class="text-on-surface-variant hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a><a aria-label="Email" class="text-on-surface-variant hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">mail</span></a></div></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-text-secondary font-body-md text-body-md"><span>© 2025 Memory Maker (memorymaker.solution). All rights reserved.</span><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Terms of Service</a></div></div></div></footer></body></html>

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-source-sans), "Source Sans 3", system-ui, sans-serif;
+
+  --color-canvas-primary: #FFFFFF;
+  --color-canvas-secondary: #FAF9F6;
+  --color-canvas-soft: #F5F2EE;
+
+  --color-surface: #fff7fc;
+  --color-surface-bright: #fff7fc;
+  --color-surface-dim: #e2d7e1;
+  --color-surface-variant: #eadfea;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fcf0fb;
+  --color-surface-container: #f6eaf5;
+  --color-surface-container-high: #f0e5f0;
+  --color-surface-container-highest: #eadfea;
+
+  --color-primary: #9e4300;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #e97938;
+  --color-on-primary-container: #552000;
+  --color-primary-fixed: #ffdbcb;
+  --color-primary-fixed-dim: #ffb691;
+  --color-on-primary-fixed: #341100;
+  --color-on-primary-fixed-variant: #783100;
+
+  --color-secondary: #6b5582;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e5caff;
+  --color-on-secondary-container: #68527f;
+  --color-secondary-fixed: #efdbff;
+  --color-secondary-fixed-dim: #d7bcf0;
+  --color-on-secondary-fixed: #26113b;
+  --color-on-secondary-fixed-variant: #533d69;
+
+  --color-tertiary: #006780;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #00a5cb;
+  --color-on-tertiary-container: #003543;
+  --color-tertiary-fixed: #b8eaff;
+  --color-tertiary-fixed-dim: #5ad5fc;
+
+  --color-on-surface: #1f1a21;
+  --color-on-surface-variant: #564239;
+  --color-text-secondary: #77717A;
+  --color-outline: #8a7267;
+  --color-outline-variant: #ddc1b4;
+  --color-border-subtle: #ECE8E5;
+
+  --color-inverse-surface: #342e36;
+  --color-inverse-on-surface: #f9edf8;
+  --color-inverse-primary: #ffb691;
+
+  --color-pastel-warm-cream: #F2EBDD;
+  --color-pastel-peach: #F4E0D2;
+  --color-pastel-sage: #DDE9DD;
+  --color-pastel-powder-blue: #DFEAF5;
+  --color-pastel-lavender: #EAE1F0;
+  --color-pastel-butter-yellow: #F5EDCE;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-canvas-primary);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    text-wrap: balance;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
