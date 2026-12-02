@@ -1,513 +1,477 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Search,
-  User,
-  BookOpen,
-  Menu,
-  X,
-  ChevronRight,
-  Sparkles,
-  LayoutGrid,
-  FileEdit,
-  Headphones,
   ArrowRight,
+  ChevronDown,
+  ChevronRight,
+  Menu,
+  Search,
+  X,
 } from 'lucide-react';
-import { PRODUCTS, CASE_STUDIES } from '@/lib/catalog-data';
+import { CASE_STUDIES, PRODUCTS } from '@/lib/catalog-data';
+import { souvenirCategoryHref, souvenirProductHref } from '@/lib/catalog-routes';
 import SiteImage from './SiteImage';
 
-const PRIMARY_UTILITY_LINKS = [
-  { href: '/contact', label: 'Contact Us' },
-  { href: '/request-a-quote', label: 'Request a Quote' },
-  { href: '/digital-catalogue', label: 'Digital Catalogue' },
+const PRIMARY_LINKS = [
+  { href: '/events', label: 'Events' },
+  { href: '/social-work', label: 'Social Work' },
+  { href: '/about', label: 'About' },
 ];
 
-const CATEGORY_NAV_LINKS = [
-  { href: '/corporate-gifting', label: 'Corporate Gifting' },
-  { href: '/bags-and-accessories', label: 'Bags & Accessories' },
-  { href: '/drinkware', label: 'Drinkware' },
-  { href: '/stationery-and-office', label: 'Stationery & Office' },
-  { href: '/awards-and-souvenirs', label: 'Awards & Souvenirs' },
-  { href: '/custom-merchandise', label: 'Custom Merchandise' },
-  { href: '/collections', label: 'Collections' },
-  { href: '/our-work', label: 'Our Work' },
-  { href: '/social-impact', label: 'Social Impact' },
-  { href: '/about', label: 'About' },
+const SOUVENIR_LINKS = [
+  { href: souvenirCategoryHref('corporate-gifting'), label: 'Gift Sets' },
+  { href: souvenirCategoryHref('bags-and-accessories'), label: 'Bags & Accessories' },
+  { href: souvenirCategoryHref('drinkware'), label: 'Drinkware' },
+  { href: souvenirCategoryHref('stationery-and-office'), label: 'Stationery & Office' },
+  { href: souvenirCategoryHref('awards-and-souvenirs'), label: 'Awards & Souvenirs' },
+  { href: souvenirCategoryHref('custom-merchandise'), label: 'Custom Merchandise' },
+  { href: '/digital-catalogue', label: 'Digital Catalogue' },
 ];
 
 export default function HeaderShell() {
   const pathname = usePathname();
   const router = useRouter();
-  const pathnameRef = useRef(pathname);
-  const [drawerOpenPath, setDrawerOpenPath] = useState<string | null>(null);
-  const [searchOpenPath, setSearchOpenPath] = useState<string | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [conciergeTipOpen, setConciergeTipOpen] = useState(false);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    pathnameRef.current = pathname;
-  }, [pathname]);
-
-  const drawerOpen = drawerOpenPath === pathname;
-  const searchOpen = searchOpenPath === pathname;
-
-  const setDrawerOpen = (open: boolean) => {
-    setDrawerOpenPath(open ? pathnameRef.current : null);
-  };
-
-  const setSearchOpen = (
-    next: boolean | ((prev: boolean) => boolean)
-  ) => {
-    setSearchOpenPath((prev) => {
-      const currentOpen = prev === pathnameRef.current;
-      const target = typeof next === 'function' ? next(currentOpen) : next;
-      return target ? pathnameRef.current : null;
-    });
-  };
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setSearchOpenPath((prev) =>
-          prev === pathnameRef.current ? null : pathnameRef.current
-        );
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSearchOpen((open) => !open);
       }
-      if (e.key === 'Escape') {
-        setSearchOpenPath(null);
-        setDrawerOpenPath(null);
-        setConciergeTipOpen(false);
+      if (event.key === 'Escape') {
+        setSearchOpen(false);
+        setDrawerOpen(false);
       }
     };
+
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const activeDialogId = drawerOpen
+    ? 'main-navigation-drawer'
+    : searchOpen
+      ? 'catalogue-search-dialog'
+      : null;
+
+  useEffect(() => {
+    if (!activeDialogId) {
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
+      return;
+    }
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const dialog = document.getElementById(activeDialogId);
+    const focusable = dialog?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), summary'
+    );
+    const first = focusable?.[0];
+    const last = focusable?.[focusable.length - 1];
+    first?.focus();
+
+    const keepFocusInside = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', keepFocusInside);
+    return () => document.removeEventListener('keydown', keepFocusInside);
+  }, [activeDialogId]);
+
   const searchResults = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
       return {
         products: PRODUCTS.slice(0, 4),
         cases: CASE_STUDIES.slice(0, 2),
       };
     }
+
     return {
       products: PRODUCTS.filter(
-        (p) =>
-          p.title.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          p.material.toLowerCase().includes(q) ||
-          p.sku.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q)
+        (product) =>
+          product.title.toLowerCase().includes(query) ||
+          product.category.toLowerCase().includes(query) ||
+          product.material.toLowerCase().includes(query) ||
+          product.sku.toLowerCase().includes(query) ||
+          product.description.toLowerCase().includes(query)
       ).slice(0, 6),
       cases: CASE_STUDIES.filter(
-        (c) =>
-          c.title.toLowerCase().includes(q) ||
-          c.category.toLowerCase().includes(q) ||
-          c.materials.some((m) => m.toLowerCase().includes(q))
+        (item) =>
+          item.title.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.materials.some((material) => material.toLowerCase().includes(query))
       ).slice(0, 3),
     };
   }, [searchQuery]);
 
-  const isActive = (href: string) => {
-    if (href === '/') return pathname === '/';
-    return pathname === href || pathname.startsWith(href + '/');
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+
+  const openCatalogueSearch = () => {
+    setDrawerOpen(false);
+    setSearchOpen(true);
+  };
+
+  const submitSearch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (searchQuery.trim()) {
+      router.push(`/souvenirs?q=${encodeURIComponent(searchQuery.trim())}`);
+      setSearchOpen(false);
+    }
   };
 
   return (
     <>
-      {/* Desktop Header */}
-      <header className="hidden lg:block fixed top-0 left-0 right-0 z-50 bg-canvas-primary/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-        <div className="max-w-[1360px] mx-auto px-6 h-14 flex items-center justify-between gap-8">
-          <div className="flex items-center gap-2 w-1/3">
-            <button
-              type="button"
-              aria-label="Search Catalogue"
-              onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors text-[13px] font-medium tracking-[0.02em] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Search className="w-4 h-4" />
-              <span>Search</span>
-            </button>
-          </div>
-
-          <div className="flex items-center justify-center w-1/3">
-            <Link
-              href="/"
-              className="font-serif text-[26px] leading-[34px] font-medium text-on-surface tracking-tight whitespace-nowrap shrink-0"
-            >
-              [MEMORY MAKER LOGO]
-            </Link>
-          </div>
-
-          <div className="flex items-center justify-end gap-6 w-1/3">
-            <nav className="flex items-center gap-5" aria-label="Utility Navigation">
-              {PRIMARY_UTILITY_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`text-[13px] tracking-[0.02em] whitespace-nowrap shrink-0 transition-colors ${
-                    isActive(item.href)
-                      ? 'text-primary font-semibold'
-                      : 'text-on-surface-variant hover:text-on-surface font-medium'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="relative">
-              <button
-                type="button"
-                aria-label="Client Concierge Quick Menu"
-                onClick={() => setConciergeTipOpen((prev) => !prev)}
-                className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 hover:bg-primary-container transition-colors cursor-pointer"
-              >
-                <User className="w-4 h-4" />
-              </button>
-              {conciergeTipOpen && (
-                <div className="absolute right-0 mt-2 w-60 rounded-xl bg-canvas-primary shadow-lg border border-border-subtle p-3 z-50">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
-                    B2B Procurement Concierge
-                  </p>
-                  <p className="text-xs text-text-secondary mb-3">
-                    Request bespoke mockups, sample kits, or a private atelier tour.
-                  </p>
-                  <div className="flex flex-col gap-1.5">
-                    <Link
-                      href="/request-a-quote"
-                      onClick={() => setConciergeTipOpen(false)}
-                      className="text-xs font-semibold px-3 py-2 rounded-lg bg-primary text-on-primary text-center hover:bg-primary-container transition-colors"
-                    >
-                      Start Project Brief
-                    </Link>
-                    <Link
-                      href="/about#showroom-booking"
-                      onClick={() => setConciergeTipOpen(false)}
-                      className="text-xs font-medium px-3 py-2 rounded-lg bg-canvas-soft text-on-surface text-center hover:bg-pastel-warm-cream transition-colors"
-                    >
-                      Book Showroom Walkthrough
-                    </Link>
-                  </div>
-                </div>
-              )}
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-canvas-primary/95 shadow-[0_1px_12px_rgba(3,65,35,0.08)] backdrop-blur-xl">
+        <div className="h-7 overflow-hidden bg-primary text-on-primary">
+          <p className="sr-only">
+            Pan India. Souvenirs for every Moment. Memory Makers.
+          </p>
+          <div className="overflow-hidden" aria-hidden="true">
+            <div className="pan-india-marquee-track">
+              <span className="pan-india-marquee-item whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.24em]">
+                Pan India <span className="mx-3 text-secondary-fixed-dim">✦</span>
+                Souvenirs for every Moment <span className="mx-3 text-secondary-fixed-dim">✦</span>
+                Memory Makers
+              </span>
+              <span className="pan-india-marquee-item whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.24em]">
+                Pan India <span className="mx-3 text-secondary-fixed-dim">✦</span>
+                Souvenirs for every Moment <span className="mx-3 text-secondary-fixed-dim">✦</span>
+                Memory Makers
+              </span>
             </div>
           </div>
         </div>
 
-        <div className="bg-canvas-secondary/85 border-t border-border-subtle/50">
-          <nav
-            aria-label="Primary Categories"
-            className="max-w-[1360px] mx-auto px-6 h-12 flex items-center justify-center gap-6 overflow-x-auto no-scrollbar"
+        <div className="mx-auto hidden h-[72px] max-w-[1360px] items-center justify-between gap-6 px-6 lg:flex">
+          <Link
+            href="/"
+            aria-label="Memory Makers home"
+            className="flex shrink-0 items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
-            {CATEGORY_NAV_LINKS.map((item) => (
+            <Image
+              src="/memory-makers-logo.jpeg"
+              alt=""
+              width={1582}
+              height={1600}
+              priority
+              sizes="52px"
+              className="h-[52px] w-[52px] rounded-md object-cover"
+            />
+            <span className="flex flex-col">
+              <span className="font-serif text-[20px] font-semibold leading-tight tracking-tight text-primary">
+                Memory Makers
+              </span>
+              <span className="mt-0.5 text-[10px] font-medium tracking-wide text-text-secondary">
+                Souvenirs for every Moment
+              </span>
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Main navigation"
+            className="flex min-w-0 items-center justify-center gap-5 xl:gap-7"
+          >
+            <div className="relative flex items-center">
+              <Link
+                href="/souvenirs"
+                aria-current={isActive('/souvenirs') ? 'page' : undefined}
+                className={`rounded-sm py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  isActive('/souvenirs')
+                    ? 'text-primary'
+                    : 'text-on-surface-variant hover:text-primary'
+                }`}
+              >
+                Souvenirs
+              </Link>
+              <details className="group relative">
+                <summary
+                  aria-label="Browse Souvenirs categories"
+                  className="flex h-9 w-8 cursor-pointer list-none items-center justify-center rounded-full text-on-surface-variant hover:bg-canvas-soft hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden"
+                >
+                  <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-border-subtle bg-canvas-primary p-2 shadow-xl">
+                  <Link
+                    href="/souvenirs"
+                    className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-primary hover:bg-canvas-soft"
+                  >
+                    Browse all Souvenirs
+                  </Link>
+                  {SOUVENIR_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="block rounded-lg px-3 py-2 text-sm text-on-surface-variant hover:bg-canvas-soft hover:text-primary"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            </div>
+            {PRIMARY_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[13px] tracking-[0.02em] whitespace-nowrap shrink-0 transition-colors ${
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                className={`whitespace-nowrap rounded-sm py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isActive(item.href)
-                    ? 'text-primary font-semibold'
-                    : 'text-on-surface-variant hover:text-on-surface font-medium'
+                    ? 'text-primary'
+                    : 'text-on-surface-variant hover:text-primary'
                 }`}
               >
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/contact"
+              aria-current={isActive('/contact') ? 'page' : undefined}
+              className="whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Contact
+            </Link>
           </nav>
-        </div>
-      </header>
 
-      {/* Fixed Right-Edge Floating Digital Catalogue Tab (Desktop) */}
-      <Link
-        href="/digital-catalogue"
-        className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 group items-center bg-primary text-on-primary rounded-l-lg shadow-[0_4px_16px_rgba(0,0,0,0.12)] py-4 px-2.5 transition-all duration-300 hover:bg-primary-container"
-      >
-        <BookOpen className="w-4 h-4 shrink-0" />
-        <span className="text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap ml-1.5 group-hover:hidden">
-          View Catalogue
-        </span>
-        <span className="text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap ml-1.5 hidden group-hover:inline">
-          Explore Digital Catalogue
-        </span>
-      </Link>
-
-      {/* Mobile Header */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-canvas-primary/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-        <div className="h-16 px-4 flex items-center justify-between">
           <button
             type="button"
-            aria-label="Open Menu"
-            onClick={() => setDrawerOpen(true)}
-            className="w-11 h-11 flex items-center justify-center text-on-surface rounded-full active:bg-canvas-soft transition-colors"
+            aria-label="Search catalogue"
+            onClick={openCatalogueSearch}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-canvas-soft hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <Menu className="w-6 h-6" />
+            <Search className="h-5 w-5" />
           </button>
+        </div>
 
-          <Link href="/" className="flex flex-col items-center justify-center text-center px-2">
-            <span className="font-serif text-[16px] font-semibold tracking-wider text-on-surface uppercase whitespace-nowrap">
-              [MEMORY MAKER LOGO]
-            </span>
-            <span className="text-[9px] font-semibold tracking-[0.22em] text-text-secondary uppercase -mt-0.5">
-              Artisanal &amp; Bespoke
+        <div className="flex h-16 items-center justify-between px-4 lg:hidden">
+          <Link
+            href="/"
+            aria-label="Memory Makers home"
+            className="flex items-center gap-2 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <Image
+              src="/memory-makers-logo.jpeg"
+              alt=""
+              width={1582}
+              height={1600}
+              priority
+              sizes="40px"
+              className="h-10 w-10 rounded object-cover"
+            />
+            <span className="font-serif text-[15px] font-semibold text-primary">
+              Memory Makers
             </span>
           </Link>
-
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <button
               type="button"
-              aria-label="Search Catalogue"
-              onClick={() => setSearchOpen(true)}
-              className="w-11 h-11 flex items-center justify-center text-on-surface rounded-full active:bg-canvas-soft transition-colors"
+              aria-label="Search catalogue"
+              onClick={openCatalogueSearch}
+              className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface hover:bg-canvas-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             >
-              <Search className="w-5 h-5" />
+              <Search className="h-5 w-5" />
             </button>
-            <Link
-              href="/request-a-quote"
-              className="hidden sm:inline-flex items-center justify-center h-8 px-3 rounded-full bg-primary-container text-on-primary text-xs font-semibold tracking-wide shadow-sm whitespace-nowrap"
+            <button
+              type="button"
+              aria-label={drawerOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={drawerOpen}
+              aria-controls={drawerOpen ? 'main-navigation-drawer' : undefined}
+              onClick={() => setDrawerOpen((open) => !open)}
+              className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface hover:bg-canvas-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             >
-              Enquire
-            </Link>
+              {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Slide-Out Drawer */}
       {drawerOpen && (
-        <div className="lg:hidden fixed inset-0 z-[60]">
-          <div
-            className="absolute inset-0 bg-inverse-surface/40 backdrop-blur-sm"
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <button
+            type="button"
+            aria-label="Close navigation menu"
             onClick={() => setDrawerOpen(false)}
+            className="absolute inset-0 bg-inverse-surface/45 backdrop-blur-sm"
           />
-          <div className="relative w-4/5 max-w-xs h-full bg-canvas-primary shadow-2xl flex flex-col">
-            <div className="h-16 px-4 flex items-center justify-between border-b border-border-subtle">
-              <div className="flex flex-col">
-                <span className="font-serif text-[15px] font-semibold text-on-surface uppercase tracking-wide">
-                  [MEMORY MAKER LOGO]
-                </span>
-                <span className="text-[10px] font-semibold tracking-widest text-text-secondary uppercase">
-                  Catalogue &amp; Atelier
-                </span>
-              </div>
+          <div
+            id="main-navigation-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Main navigation"
+            className="absolute inset-y-0 right-0 flex w-[min(88vw,24rem)] flex-col overflow-y-auto border-l border-border-subtle bg-canvas-primary p-5 shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-border-subtle pb-4">
+              <span className="font-serif text-lg font-semibold text-primary">
+                Explore Memory Makers
+              </span>
               <button
                 type="button"
-                aria-label="Close Drawer"
+                aria-label="Close menu"
                 onClick={() => setDrawerOpen(false)}
-                className="w-11 h-11 flex items-center justify-center text-on-surface rounded-full active:bg-canvas-soft"
+                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-canvas-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >
-                <X className="w-5 h-5" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-4 py-3">
-              <div className="py-1">
-                <p className="px-2 pb-1.5 text-[11px] font-semibold text-text-secondary tracking-widest uppercase">
-                  Curated Collections
-                </p>
-                <nav className="flex flex-col space-y-0.5">
-                  {CATEGORY_NAV_LINKS.slice(0, 7).map((item) => (
+            <nav aria-label="Mobile main navigation" className="flex flex-col py-3">
+              <Link
+                href="/souvenirs"
+                onClick={() => setDrawerOpen(false)}
+                aria-current={isActive('/souvenirs') ? 'page' : undefined}
+                className="flex min-h-12 items-center justify-between rounded-lg px-3 text-base font-semibold text-on-surface hover:bg-canvas-soft"
+              >
+                Souvenirs <ChevronRight className="h-4 w-4 text-text-secondary" />
+              </Link>
+              <details className="group border-b border-border-subtle px-3 py-2">
+                <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between text-sm font-medium text-text-secondary [&::-webkit-details-marker]:hidden">
+                  Browse categories and catalogue
+                  <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="flex flex-col pb-2 pl-3">
+                  {SOUVENIR_LINKS.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center justify-between px-2.5 py-2.5 rounded-lg text-sm font-medium ${
-                        isActive(item.href)
-                          ? 'bg-pastel-warm-cream text-primary font-semibold'
-                          : 'text-on-surface hover:bg-canvas-secondary'
-                      }`}
+                      onClick={() => setDrawerOpen(false)}
+                      className="rounded-md px-3 py-2.5 text-sm text-on-surface-variant hover:bg-canvas-soft hover:text-primary"
                     >
-                      <span>{item.label}</span>
-                      <ChevronRight className="w-4 h-4 text-outline" />
+                      {item.label}
                     </Link>
                   ))}
-                </nav>
-              </div>
+                </div>
+              </details>
 
-              <div className="mt-4 pt-3 border-t border-border-subtle">
-                <p className="px-2 pb-1.5 text-[11px] font-semibold text-text-secondary tracking-widest uppercase">
-                  Editorial &amp; Impact
-                </p>
-                <nav className="flex flex-col space-y-0.5">
-                  {CATEGORY_NAV_LINKS.slice(7).map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`flex items-center justify-between px-2.5 py-2.5 rounded-lg text-sm font-medium ${
-                        isActive(item.href)
-                          ? 'bg-pastel-warm-cream text-primary font-semibold'
-                          : 'text-on-surface hover:bg-canvas-secondary'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronRight className="w-4 h-4 text-outline" />
-                    </Link>
-                  ))}
-                </nav>
-              </div>
-            </div>
-
-            <div className="p-4 bg-canvas-secondary space-y-2 border-t border-border-subtle">
-              <Link
-                href="/digital-catalogue"
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-canvas-soft text-on-surface text-sm font-semibold"
-              >
-                <BookOpen className="w-4 h-4 text-primary" />
-                <span>Digital Catalogue</span>
-              </Link>
-              <Link
-                href="/request-a-quote"
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-primary text-on-primary text-sm font-semibold"
-              >
-                <FileEdit className="w-4 h-4" />
-                <span>Request a Quote</span>
-              </Link>
+              {PRIMARY_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setDrawerOpen(false)}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  className="flex min-h-12 items-center justify-between rounded-lg px-3 text-base font-semibold text-on-surface hover:bg-canvas-soft"
+                >
+                  {item.label} <ChevronRight className="h-4 w-4 text-text-secondary" />
+                </Link>
+              ))}
               <Link
                 href="/contact"
-                className="flex items-center justify-center w-full py-1.5 text-text-secondary text-xs font-medium text-center"
+                onClick={() => setDrawerOpen(false)}
+                aria-current={isActive('/contact') ? 'page' : undefined}
+                className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-primary px-4 text-base font-semibold text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                Need immediate assistance? Contact Us
+                Contact
               </Link>
-            </div>
+              <button
+                type="button"
+                onClick={openCatalogueSearch}
+                className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full border border-border-subtle px-4 text-sm font-semibold text-primary hover:bg-canvas-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <Search className="h-4 w-4" />
+                Search Souvenirs
+              </button>
+            </nav>
           </div>
         </div>
       )}
 
-      {/* Mobile Bottom Tab Navigation */}
-      <nav
-        aria-label="Mobile Bottom Navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-canvas-primary/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)] border-t border-border-subtle/70"
-      >
-        <div className="flex justify-between items-center h-16 px-3">
-          <div className="flex items-center gap-1">
-            <Link
-              href="/"
-              className={`flex flex-col items-center justify-center min-w-[54px] h-12 ${
-                pathname === '/' ? 'text-primary font-bold' : 'text-on-surface-variant'
-              }`}
-            >
-              <Sparkles className="w-5 h-5" />
-              <span className="text-[10px] mt-0.5">Curated</span>
-            </Link>
-            <Link
-              href="/products"
-              className={`flex flex-col items-center justify-center min-w-[54px] h-12 ${
-                pathname.startsWith('/products') || pathname === '/collections'
-                  ? 'text-primary font-bold'
-                  : 'text-on-surface-variant'
-              }`}
-            >
-              <LayoutGrid className="w-5 h-5" />
-              <span className="text-[10px] mt-0.5">Browse</span>
-            </Link>
-          </div>
-
-          <Link
-            href="/digital-catalogue"
-            className="flex items-center gap-1.5 h-10 px-3.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-container transition-colors whitespace-nowrap"
-          >
-            <BookOpen className="w-4 h-4" />
-            <span className="text-[11px] font-semibold tracking-wide uppercase">
-              Digital Catalogue
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-1">
-            <Link
-              href="/request-a-quote"
-              className={`flex flex-col items-center justify-center min-w-[54px] h-12 ${
-                pathname === '/request-a-quote' ? 'text-primary font-bold' : 'text-on-surface-variant'
-              }`}
-            >
-              <FileEdit className="w-5 h-5" />
-              <span className="text-[10px] mt-0.5">Enquire</span>
-            </Link>
-            <Link
-              href="/contact"
-              className={`flex flex-col items-center justify-center min-w-[54px] h-12 ${
-                pathname === '/contact' ? 'text-primary font-bold' : 'text-on-surface-variant'
-              }`}
-            >
-              <Headphones className="w-5 h-5" />
-              <span className="text-[10px] mt-0.5">Concierge</span>
-            </Link>
-          </div>
-        </div>
-      </nav>
-
-      {/* Global Search Overlay */}
       {searchOpen && (
-        <div className="fixed inset-0 z-[70] bg-inverse-surface/50 backdrop-blur-sm flex items-start justify-center p-4 pt-20 sm:pt-24">
-          <div className="bg-canvas-primary rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden border border-border-subtle">
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-border-subtle">
-              <Search className="w-5 h-5 text-primary shrink-0" />
+        <div className="fixed inset-0 z-[70] flex items-start justify-center bg-inverse-surface/50 p-4 pt-20 backdrop-blur-sm sm:pt-24">
+          <section
+            id="catalogue-search-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Search the Souvenirs catalogue"
+            className="w-full max-w-2xl overflow-hidden rounded-2xl border border-border-subtle bg-canvas-primary shadow-2xl"
+          >
+            <form
+              role="search"
+              onSubmit={submitSearch}
+              className="flex items-center gap-3 border-b border-border-subtle px-5 py-4"
+            >
+              <Search className="h-5 w-5 shrink-0 text-primary" />
               <input
                 autoFocus
-                type="text"
+                type="search"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && searchQuery.trim()) {
-                    router.push(`/products?q=${encodeURIComponent(searchQuery.trim())}`);
-                    setSearchOpen(false);
-                  }
-                }}
+                onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Search products, SKU, material, or case studies..."
-                className="flex-1 bg-transparent text-on-surface text-base placeholder:text-text-secondary focus:outline-none"
+                aria-label="Search products, SKU, material, or case studies"
+                className="flex-1 bg-transparent text-base text-on-surface placeholder:text-text-secondary focus:outline-none"
               />
               <button
                 type="button"
-                aria-label="Close Search"
+                aria-label="Close search"
                 onClick={() => setSearchOpen(false)}
-                className="w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:text-on-surface hover:bg-canvas-soft cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-text-secondary hover:bg-canvas-soft hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
               >
-                <X className="w-5 h-5" />
+                <X className="h-5 w-5" />
               </button>
-            </div>
+            </form>
 
-            <div className="max-h-[65vh] overflow-y-auto p-5 space-y-6">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                    {searchQuery.trim() ? 'Matching Products' : 'Popular Curated Objects'}
-                  </span>
+            <div className="max-h-[65vh] space-y-6 overflow-y-auto p-5">
+              <section aria-labelledby="product-search-results">
+                <div className="mb-3 flex items-center justify-between gap-3">
+                  <h2
+                    id="product-search-results"
+                    className="text-xs font-semibold uppercase tracking-wider text-text-secondary"
+                  >
+                    {searchQuery.trim() ? 'Matching products' : 'Popular products'}
+                  </h2>
                   <Link
                     href={
                       searchQuery.trim()
-                        ? `/products?q=${encodeURIComponent(searchQuery.trim())}`
-                        : '/products'
+                        ? `/souvenirs?q=${encodeURIComponent(searchQuery.trim())}`
+                        : '/souvenirs'
                     }
-                    className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1"
+                    onClick={() => setSearchOpen(false)}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                   >
-                    <span>View in Catalogue</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    View catalogue <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
 
                 {searchResults.products.length === 0 ? (
-                  <p className="text-sm text-text-secondary py-3">
-                    No matching products found for &ldquo;{searchQuery}&rdquo;. Try searching stoneware, canvas, walnut, or tumbler.
+                  <p className="py-3 text-sm text-text-secondary">
+                    No matching products found for “{searchQuery}”.
                   </p>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {searchResults.products.map((product) => (
                       <Link
                         key={product.slug}
-                        href={`/products/${product.slug}`}
-                        className="flex items-center gap-3 p-2.5 rounded-xl bg-canvas-secondary hover:bg-pastel-warm-cream/60 transition-colors"
+                        href={souvenirProductHref(product)}
+                        onClick={() => setSearchOpen(false)}
+                        className="flex items-center gap-3 rounded-xl bg-canvas-secondary p-2.5 transition-colors hover:bg-pastel-warm-cream"
                       >
-                        <div className="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-canvas-soft">
+                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-canvas-soft">
                           <SiteImage src={product.image} alt={product.title} sizes="56px" />
                         </div>
                         <div className="min-w-0">
                           <p className="text-xs text-text-secondary">
                             {product.category} · {product.sku}
                           </p>
-                          <p className="text-sm font-semibold text-on-surface truncate">
+                          <p className="truncate text-sm font-semibold text-on-surface">
                             {product.title}
                           </p>
-                          <p className="text-xs text-primary font-medium">
+                          <p className="text-xs font-medium text-primary">
                             MOQ {product.moq} · {product.leadLabel}
                           </p>
                         </div>
@@ -515,34 +479,40 @@ export default function HeaderShell() {
                     ))}
                   </div>
                 )}
-              </div>
+              </section>
 
               {searchResults.cases.length > 0 && (
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-text-secondary block mb-2.5">
-                    Client Commissions
-                  </span>
+                <section aria-labelledby="work-search-results">
+                  <h2
+                    id="work-search-results"
+                    className="mb-3 block text-xs font-semibold uppercase tracking-wider text-text-secondary"
+                  >
+                    Client commissions
+                  </h2>
                   <div className="grid grid-cols-1 gap-2">
                     {searchResults.cases.map((item) => (
                       <Link
                         key={item.id}
                         href="/our-work"
-                        className="flex items-center justify-between p-3 rounded-xl bg-canvas-soft/80 hover:bg-pastel-warm-cream/60 transition-colors"
+                        onClick={() => setSearchOpen(false)}
+                        className="flex items-center justify-between rounded-xl bg-canvas-soft/80 p-3 transition-colors hover:bg-pastel-warm-cream"
                       >
-                        <div>
-                          <p className="text-sm font-semibold text-on-surface">{item.title}</p>
-                          <p className="text-xs text-text-secondary">
+                        <span>
+                          <span className="block text-sm font-semibold text-on-surface">
+                            {item.title}
+                          </span>
+                          <span className="block text-xs text-text-secondary">
                             {item.category} · {item.volume}
-                          </p>
-                        </div>
-                        <ChevronRight className="w-4 h-4 text-text-secondary" />
+                          </span>
+                        </span>
+                        <ChevronRight className="h-4 w-4 text-text-secondary" />
                       </Link>
                     ))}
                   </div>
-                </div>
+                </section>
               )}
             </div>
-          </div>
+          </section>
         </div>
       )}
     </>

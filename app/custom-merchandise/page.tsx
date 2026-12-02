@@ -1,11 +1,9 @@
-import CatalogueView from '@/components/CatalogueView';
+import { redirectToCanonicalRoute } from '@/lib/route-helpers';
 
-export default function CustomMerchandisePage() {
-  return (
-    <CatalogueView
-      initialCategory="Custom Merchandise"
-      pageTitle="Bespoke Custom Merchandise & Apparel"
-      pageBreadcrumb="Custom Merchandise"
-    />
-  );
+export default function CustomMerchandisePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return redirectToCanonicalRoute('/souvenirs/custom-merchandise', searchParams);
 }

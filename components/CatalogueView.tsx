@@ -16,6 +16,7 @@ import {
   Shirt,
 } from 'lucide-react';
 import { PRODUCTS, type ProductItem } from '@/lib/catalog-data';
+import { souvenirProductHref } from '@/lib/catalog-routes';
 import SiteImage from './SiteImage';
 
 interface CatalogueViewProps {
@@ -30,7 +31,6 @@ const QUICK_CATEGORIES = [
   {
     label: 'Bags & Totes',
     categoryValue: 'Bags & Totes',
-    count: '28 Objects',
     hoverBg: 'hover:bg-pastel-peach',
     thumbBg: 'bg-pastel-powder-blue',
     image:
@@ -39,7 +39,6 @@ const QUICK_CATEGORIES = [
   {
     label: 'Drinkware & Ceramics',
     categoryValue: 'Drinkware & Ceramics',
-    count: '34 Objects',
     hoverBg: 'hover:bg-pastel-warm-cream',
     thumbBg: 'bg-pastel-butter-yellow',
     image:
@@ -48,7 +47,6 @@ const QUICK_CATEGORIES = [
   {
     label: 'Stationery & Folios',
     categoryValue: 'Stationery & Folios',
-    count: '22 Objects',
     hoverBg: 'hover:bg-pastel-sage',
     thumbBg: 'bg-pastel-sage',
     image:
@@ -57,7 +55,6 @@ const QUICK_CATEGORIES = [
   {
     label: 'Awards & Souvenirs',
     categoryValue: 'Awards & Souvenirs',
-    count: '19 Objects',
     hoverBg: 'hover:bg-pastel-lavender',
     thumbBg: 'bg-pastel-lavender',
     image:
@@ -66,7 +63,6 @@ const QUICK_CATEGORIES = [
   {
     label: 'Gift Sets',
     categoryValue: 'Gift Sets',
-    count: '26 Objects',
     hoverBg: 'hover:bg-pastel-peach',
     thumbBg: 'bg-pastel-peach',
     image:
@@ -214,10 +210,10 @@ export default function CatalogueView({
       return (
         <div
           key={product.slug}
-          className="group bg-canvas-secondary rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row"
+          className="group flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-canvas-primary shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg sm:flex-row"
         >
           <Link
-            href={`/products/${product.slug}`}
+            href={souvenirProductHref(product)}
             className={`relative w-full sm:w-52 aspect-[4/3] sm:aspect-auto ${product.pastelBg} p-2 shrink-0 overflow-hidden`}
           >
             <SiteImage
@@ -236,7 +232,7 @@ export default function CatalogueView({
                 <span>·</span>
                 <span>{product.badge}</span>
               </div>
-              <Link href={`/products/${product.slug}`}>
+              <Link href={souvenirProductHref(product)}>
                 <h3 className="font-serif text-xl text-on-surface mt-1 group-hover:text-primary transition-colors">
                   {product.title}
                 </h3>
@@ -249,13 +245,13 @@ export default function CatalogueView({
               </div>
               <div className="flex items-center gap-2">
                 <Link
-                  href={`/products/${product.slug}`}
+                  href={souvenirProductHref(product)}
                   className="px-4 py-2 rounded-lg bg-canvas-primary hover:bg-primary hover:text-on-primary text-on-surface text-xs font-semibold shadow-sm transition-colors"
                 >
                   View Specifications
                 </Link>
                 <Link
-                  href="/request-a-quote"
+                  href={`/request-a-quote?product=${encodeURIComponent(product.title)}`}
                   className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-semibold hover:bg-primary-container transition-colors"
                 >
                   Enquire
@@ -270,10 +266,10 @@ export default function CatalogueView({
     return (
       <div
         key={product.slug}
-        className="group bg-canvas-secondary rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+        className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border-subtle bg-canvas-primary shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
       >
         <Link
-          href={`/products/${product.slug}`}
+          href={souvenirProductHref(product)}
           className={`relative w-full aspect-[4/5] ${product.pastelBg} p-2 overflow-hidden block`}
         >
           <div className="relative w-full h-full rounded-lg overflow-hidden">
@@ -294,7 +290,7 @@ export default function CatalogueView({
             <span className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
               {product.category}
             </span>
-            <Link href={`/products/${product.slug}`}>
+            <Link href={souvenirProductHref(product)}>
               <h3 className="font-serif text-[18px] leading-snug text-on-surface mt-0.5 group-hover:text-primary transition-colors">
                 {product.title}
               </h3>
@@ -309,7 +305,7 @@ export default function CatalogueView({
               <span>Lead: {product.leadLabel}</span>
             </div>
             <Link
-              href={`/products/${product.slug}`}
+              href={souvenirProductHref(product)}
               className="w-full py-2 bg-canvas-primary hover:bg-primary hover:text-on-primary text-on-surface text-[13px] font-semibold rounded-lg shadow-sm transition-colors text-center block"
             >
               Enquire for Pricing
@@ -326,7 +322,7 @@ export default function CatalogueView({
   return (
     <div className="flex flex-col w-full">
       {/* Breadcrumbs & Editorial Header */}
-      <section className="w-full bg-canvas-primary py-6">
+      <section className="w-full bg-canvas-primary py-8 sm:py-10">
         <div className="max-w-[1360px] mx-auto px-6">
           <nav
             aria-label="Breadcrumb"
@@ -341,10 +337,11 @@ export default function CatalogueView({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6">
             <div className="lg:col-span-8 flex flex-col gap-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              <span className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-primary">
+                <span className="h-px w-9 bg-brand-gold" />
                 Curated Merchandise &amp; Bespoke Objects
               </span>
-              <h1 className="font-serif text-[36px] leading-[42px] lg:text-[52px] lg:leading-[60px] font-semibold text-on-surface tracking-tight">
+              <h1 className="font-serif text-[40px] leading-[46px] font-medium tracking-tight text-on-surface sm:text-[48px] sm:leading-[56px] lg:text-[56px] lg:leading-[64px]">
                 {pageTitle}
               </h1>
               <p className="text-base text-text-secondary max-w-2xl mt-1 leading-relaxed">
@@ -354,7 +351,7 @@ export default function CatalogueView({
 
             <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-between gap-4">
               <div className="bg-canvas-soft px-4 py-2 rounded-full text-xs font-semibold text-on-surface">
-                140+ Curated Items across 6 Master Disciplines
+                {PRODUCTS.length} products across {new Set(PRODUCTS.map((product) => product.categorySlug)).size} categories
               </div>
               <div className="relative w-full">
                 <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-text-secondary" />
@@ -363,7 +360,7 @@ export default function CatalogueView({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by material, craft, or SKU..."
-                  className="w-full bg-canvas-secondary text-on-surface text-sm pl-10 pr-4 py-2.5 rounded-lg border border-border-subtle/60 shadow-sm focus:outline-none focus:ring-1 focus:ring-secondary placeholder:text-text-secondary"
+                  className="w-full rounded-xl border border-border-subtle bg-canvas-secondary py-3 pl-10 pr-4 text-sm text-on-surface shadow-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-secondary"
                 />
               </div>
             </div>
@@ -396,7 +393,9 @@ export default function CatalogueView({
                       <span className="text-sm font-semibold text-on-surface whitespace-nowrap">
                         {cat.label}
                       </span>
-                      <span className="text-xs text-text-secondary">{cat.count}</span>
+                      <span className="text-xs text-text-secondary">
+                        {PRODUCTS.filter((product) => product.category === cat.categoryValue).length} products
+                      </span>
                     </div>
                   </button>
                 );
@@ -420,7 +419,9 @@ export default function CatalogueView({
                   <span className="text-sm font-semibold text-on-surface whitespace-nowrap">
                     Apparel &amp; Tech
                   </span>
-                  <span className="text-xs text-text-secondary">15 Objects</span>
+                  <span className="text-xs text-text-secondary">
+                    {PRODUCTS.filter((product) => product.category === 'Custom Merchandise').length} products
+                  </span>
                 </div>
               </button>
             </div>
@@ -431,7 +432,7 @@ export default function CatalogueView({
       {/* Featured Collection Editorial Banner */}
       <section className="w-full bg-canvas-secondary py-6">
         <div className="max-w-[1360px] mx-auto px-6">
-          <div className="bg-pastel-warm-cream rounded-xl p-6 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="grid grid-cols-1 items-center gap-6 rounded-3xl border-l-4 border-brand-gold bg-pastel-warm-cream p-6 shadow-sm lg:grid-cols-12 lg:p-10">
             <div className="lg:col-span-6 flex flex-col gap-3">
               <span className="inline-flex items-center bg-canvas-primary/90 px-3 py-1 rounded-full w-fit text-xs font-semibold uppercase tracking-wider text-primary">
                 Special Release Curation
@@ -458,13 +459,13 @@ export default function CatalogueView({
               </div>
               <div className="flex flex-wrap items-center gap-4 pt-3">
                 <Link
-                  href="/request-a-quote"
+                  href="/request-a-quote?product=Curated%20Executive%20Welcome%20Hamper"
                   className="bg-primary hover:bg-primary-container text-on-primary text-xs font-semibold uppercase tracking-wider px-6 py-3 rounded-lg shadow-sm transition-colors"
                 >
                   Enquire for Curated Sample Box
                 </Link>
                 <Link
-                  href="/products/curated-executive-welcome-hamper"
+                  href="/souvenirs/corporate-gifting/curated-executive-welcome-hamper"
                   className="text-xs font-semibold uppercase tracking-wider text-secondary hover:text-on-surface transition-colors inline-flex items-center gap-1"
                 >
                   <span>View Bundle Contents Breakdown</span>
@@ -482,7 +483,7 @@ export default function CatalogueView({
                 />
                 <div className="absolute bottom-4 right-4 bg-canvas-primary/95 backdrop-blur-sm px-4 py-1.5 rounded-lg shadow-sm">
                   <span className="text-xs font-semibold text-on-surface">
-                    Curated by Memory Maker Studio
+                    Memory Makers
                   </span>
                 </div>
               </div>

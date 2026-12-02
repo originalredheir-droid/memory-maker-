@@ -1,20 +1,9 @@
-import CatalogueView from '@/components/CatalogueView';
+import { redirectToCanonicalRoute } from '@/lib/route-helpers';
 
-interface ProductsPageProps {
-  searchParams: Promise<{
-    category?: string;
-    occasion?: string;
-    q?: string;
-  }>;
-}
-
-export default async function ProductsPage({ searchParams }: ProductsPageProps) {
-  const params = await searchParams;
-  return (
-    <CatalogueView
-      initialCategory={params.category ?? ''}
-      initialOccasion={params.occasion ?? ''}
-      initialSearch={params.q ?? ''}
-    />
-  );
+export default function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return redirectToCanonicalRoute('/souvenirs', searchParams);
 }

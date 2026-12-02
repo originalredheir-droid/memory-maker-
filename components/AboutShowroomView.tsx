@@ -105,12 +105,12 @@ export default function AboutShowroomView() {
   const [sessionType, setSessionType] = useState('In-Person Atelier Visit');
   const [volume, setVolume] = useState('50 – 200 Bespoke Units');
   const [occasion, setOccasion] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [bookingAttempted, setBookingAttempted] = useState(false);
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !company.trim() || !email.trim()) return;
-    setSubmitted(true);
+    setBookingAttempted(true);
   };
 
   return (
@@ -488,18 +488,7 @@ export default function AboutShowroomView() {
                       Showroom Location
                     </span>
                     <span className="text-[13px] text-text-secondary">
-                      [Showroom Address Placeholder, City, Country]
-                    </span>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2.5 pt-1">
-                  <Clock className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
-                  <div className="flex flex-col">
-                    <span className="text-[11px] font-semibold uppercase text-on-surface">
-                      Hours of Operation
-                    </span>
-                    <span className="text-[13px] text-text-secondary">
-                      Monday – Friday: 10:00 AM – 6:30 PM (By Appointment Only)
+                      Location details will be added when confirmed.
                     </span>
                   </div>
                 </div>
@@ -602,13 +591,11 @@ export default function AboutShowroomView() {
                 </p>
               </form>
 
-              {submitted && (
-                <div className="mt-4 p-4 bg-pastel-sage rounded-lg text-on-surface flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <div className="text-[13px]">
-                    <strong>Request registered for {company}.</strong> A
-                    concierge will send calendar invitations for your{' '}
-                    {sessionType.toLowerCase()} to {email} shortly.
+              {bookingAttempted && (
+                <div className="mt-4 rounded-lg border border-border-subtle bg-canvas-soft p-4 text-on-surface">
+                  <div role="status" className="text-[13px]">
+                    <strong>Request not sent.</strong> Appointment delivery is
+                    not configured, so no information has been sent or stored.
                   </div>
                 </div>
               )}

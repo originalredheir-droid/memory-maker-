@@ -21,36 +21,37 @@ import {
   ExternalLink,
   CheckCircle2,
 } from 'lucide-react';
-import { LOOKBOOK_SPREADS } from '@/lib/catalog-data';
+import { LOOKBOOK_SPREADS, PRODUCTS } from '@/lib/catalog-data';
+import { SOUVENIR_CATEGORIES } from '@/lib/catalog-routes';
 import SiteImage from './SiteImage';
 
 const QUICK_CATEGORY_CARDS = [
   {
-    href: '/bags-and-accessories',
+    href: '/souvenirs/bags-and-accessories',
     title: 'Bags & Totes',
     bg: 'bg-pastel-powder-blue',
     icon: ShoppingBag,
   },
   {
-    href: '/drinkware',
+    href: '/souvenirs/drinkware',
     title: 'Drinkware',
     bg: 'bg-pastel-peach',
     icon: Coffee,
   },
   {
-    href: '/stationery-and-office',
+    href: '/souvenirs/stationery-and-office',
     title: 'Stationery & Office',
     bg: 'bg-pastel-warm-cream',
     icon: FileEdit,
   },
   {
-    href: '/awards-and-souvenirs',
+    href: '/souvenirs/awards-and-souvenirs',
     title: 'Awards & Recognition',
     bg: 'bg-pastel-lavender',
     icon: Award,
   },
   {
-    href: '/corporate-gifting',
+    href: '/souvenirs/corporate-gifting',
     title: 'Gift Sets & Hampers',
     bg: 'bg-pastel-sage',
     icon: Gift,
@@ -98,7 +99,7 @@ export default function DigitalCatalogueView() {
   return (
     <div className="flex flex-col w-full">
       {/* Editorial Hero Header */}
-      <section className="w-full bg-canvas-primary pt-10 pb-14">
+      <section className="w-full bg-canvas-secondary pb-14 pt-10">
         <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
           <nav
             aria-label="Breadcrumb"
@@ -114,12 +115,12 @@ export default function DigitalCatalogueView() {
           <div className="grid grid-cols-12 gap-8 items-end">
             <div className="col-span-12 lg:col-span-8 flex flex-col gap-5">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-[1px] bg-primary-container" />
+                <span className="h-px w-9 bg-brand-gold" />
                 <span className="text-[12px] font-semibold uppercase tracking-widest text-primary">
                   2025 Edition · Interactive Lookbook
                 </span>
               </div>
-              <h1 className="font-serif text-[36px] leading-[42px] lg:text-[56px] lg:leading-[64px] font-semibold tracking-[-0.02em] text-on-surface">
+              <h1 className="font-serif text-[40px] leading-[46px] font-medium tracking-[-0.02em] text-on-surface sm:text-[48px] sm:leading-[54px] lg:text-[60px] lg:leading-[66px]">
                 Explore the Complete Catalogue
               </h1>
               <p className="text-[16px] leading-[24px] text-text-secondary max-w-2xl">
@@ -146,7 +147,7 @@ export default function DigitalCatalogueView() {
             </div>
 
             <div className="col-span-12 lg:col-span-4 flex lg:justify-end">
-              <div className="bg-canvas-secondary rounded-xl p-6 w-full max-w-sm shadow-sm flex flex-col gap-4">
+              <div className="flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-border-subtle bg-canvas-primary p-6 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-[12px] font-semibold uppercase tracking-[0.04em] text-text-secondary">
                     Lookbook Specs
@@ -156,18 +157,18 @@ export default function DigitalCatalogueView() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="flex flex-col">
                     <span className="font-serif text-[28px] leading-[36px] font-medium text-on-surface tabular-nums">
-                      140+
+                      {PRODUCTS.length}
                     </span>
                     <span className="text-[14px] text-text-secondary">
-                      Curated Pieces
+                      Products listed
                     </span>
                   </div>
                   <div className="flex flex-col">
                     <span className="font-serif text-[28px] leading-[36px] font-medium text-on-surface tabular-nums">
-                      6
+                      {SOUVENIR_CATEGORIES.length}
                     </span>
                     <span className="text-[14px] text-text-secondary">
-                      Branding Finishes
+                      Catalogue categories
                     </span>
                   </div>
                 </div>
@@ -181,7 +182,7 @@ export default function DigitalCatalogueView() {
       <section className="w-full bg-canvas-secondary py-14" id="flipbook-viewer">
         <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
           <div
-            className={`w-full bg-canvas-soft rounded-2xl shadow-md p-5 sm:p-6 lg:p-10 flex flex-col justify-between gap-6 transition-all ${
+            className={`flex w-full flex-col justify-between gap-6 rounded-3xl border border-border-subtle bg-canvas-soft p-5 shadow-md transition-all sm:p-6 lg:p-10 ${
               expanded ? 'min-h-[680px]' : ''
             }`}
           >
@@ -241,7 +242,7 @@ export default function DigitalCatalogueView() {
             {/* Body: Built-in Interactive Lookbook OR Paperturn iframe Embed */}
             {viewerMode === 'lookbook' ? (
               <div className="flex flex-col gap-6">
-                <div className="relative overflow-hidden rounded-xl bg-canvas-primary shadow-sm p-5 sm:p-8 lg:p-10">
+                <div className="relative overflow-hidden rounded-2xl border border-border-subtle bg-canvas-primary p-5 shadow-sm sm:p-8 lg:p-10">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentSpread.id}
@@ -432,7 +433,7 @@ export default function DigitalCatalogueView() {
                   <div className="w-full aspect-[16/10] rounded-xl overflow-hidden bg-canvas-primary shadow-md">
                     <iframe
                       src={activePaperturnUrl}
-                      title="Memory Maker Paperturn Digital Catalogue"
+                      title="Memory Makers Digital Catalogue"
                       className="w-full h-full border-0"
                       allowFullScreen
                     />
@@ -481,7 +482,7 @@ export default function DigitalCatalogueView() {
             <div className="flex flex-wrap items-center justify-between gap-4 text-text-secondary pt-2 border-t border-border-subtle">
               <span className="text-[14px] flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-primary" />
-                <span>Memory Maker · 2025 Edition</span>
+                <span>Memory Makers · Digital Catalogue</span>
               </span>
               <div className="flex items-center gap-4 text-[12px] font-semibold uppercase tracking-[0.04em]">
                 <span>Full-Screen Ready</span>

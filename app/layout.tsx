@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, Source_Sans_3 } from 'next/font/google';
 import './globals.css';
-import HeaderShell from '@/components/HeaderShell';
-import FooterShell from '@/components/FooterShell';
+import AppShell from '@/components/AppShell';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -19,20 +18,20 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: 'Memory Maker — Curated Corporate Gifting & Custom Merchandise',
+  metadataBase: new URL('https://memorymakers.solutions'),
+  title: 'Memory Makers | Souvenirs, Events & Social Work',
   description:
-    'Curated corporate gifting, customised merchandise, and tactile souvenirs crafted to leave a lasting impression.',
+    'Explore Memory Makers through its Souvenirs, Events, and Social Work divisions.',
   openGraph: {
-    title: 'Memory Maker — Curated Corporate Gifting & Custom Merchandise',
-    description:
-      'Curated corporate gifting, customised merchandise, and tactile souvenirs crafted to leave a lasting impression.',
+    title: 'Memory Makers | Souvenirs, Events & Social Work',
+    description: 'Explore the three divisions of Memory Makers.',
+    siteName: 'Memory Makers',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Memory Maker — Curated Corporate Gifting & Custom Merchandise',
-    description:
-      'Curated corporate gifting, customised merchandise, and tactile souvenirs crafted to leave a lasting impression.',
+    title: 'Memory Makers | Souvenirs, Events & Social Work',
+    description: 'Explore the three divisions of Memory Makers.',
   },
 };
 
@@ -43,11 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
         className="bg-canvas-primary font-sans text-on-surface antialiased selection:bg-pastel-peach"
       >
-        <HeaderShell />
-        <main className="w-full pt-16 lg:pt-[104px] bg-canvas-primary min-h-screen">
-          {children}
-        </main>
-        <FooterShell />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

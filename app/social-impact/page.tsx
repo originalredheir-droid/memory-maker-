@@ -1,5 +1,5 @@
-import SocialImpactView from '@/components/SocialImpactView';
+import { permanentRedirect } from 'next/navigation';
 
 export default function SocialImpactPage() {
-  return <SocialImpactView />;
+  permanentRedirect('/social-work');
 }

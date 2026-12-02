@@ -6,61 +6,62 @@
   --font-sans: var(--font-source-sans), "Source Sans 3", system-ui, sans-serif;
 
   --color-canvas-primary: #FFFFFF;
-  --color-canvas-secondary: #FAF9F6;
-  --color-canvas-soft: #F5F2EE;
+  --color-canvas-secondary: #F8FAF7;
+  --color-canvas-soft: #EEF5F1;
 
-  --color-surface: #fff7fc;
-  --color-surface-bright: #fff7fc;
-  --color-surface-dim: #e2d7e1;
-  --color-surface-variant: #eadfea;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #fcf0fb;
-  --color-surface-container: #f6eaf5;
-  --color-surface-container-high: #f0e5f0;
-  --color-surface-container-highest: #eadfea;
+  --color-surface: #F8FAF7;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-dim: #DDE8E1;
+  --color-surface-variant: #EAF1EC;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F8FAF7;
+  --color-surface-container: #EEF5F1;
+  --color-surface-container-high: #E6F0EA;
+  --color-surface-container-highest: #DDE8E1;
 
-  --color-primary: #9e4300;
+  --color-primary: #034123;
   --color-on-primary: #ffffff;
-  --color-primary-container: #e97938;
-  --color-on-primary-container: #552000;
-  --color-primary-fixed: #ffdbcb;
-  --color-primary-fixed-dim: #ffb691;
-  --color-on-primary-fixed: #341100;
-  --color-on-primary-fixed-variant: #783100;
+  --color-primary-container: #0B5A35;
+  --color-on-primary-container: #034123;
+  --color-primary-fixed: #DCEDE3;
+  --color-primary-fixed-dim: #BFE0E8;
+  --color-on-primary-fixed: #092C1B;
+  --color-on-primary-fixed-variant: #034123;
 
-  --color-secondary: #6b5582;
+  --color-secondary: #76551C;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #e5caff;
-  --color-on-secondary-container: #68527f;
-  --color-secondary-fixed: #efdbff;
-  --color-secondary-fixed-dim: #d7bcf0;
-  --color-on-secondary-fixed: #26113b;
-  --color-on-secondary-fixed-variant: #533d69;
+  --color-secondary-container: #F3E8CC;
+  --color-on-secondary-container: #5D461D;
+  --color-secondary-fixed: #F3E8CC;
+  --color-secondary-fixed-dim: #E3D0A5;
+  --color-on-secondary-fixed: #33250D;
+  --color-on-secondary-fixed-variant: #5D461D;
 
-  --color-tertiary: #006780;
+  --color-tertiary: #7B3D59;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #00a5cb;
-  --color-on-tertiary-container: #003543;
-  --color-tertiary-fixed: #b8eaff;
-  --color-tertiary-fixed-dim: #5ad5fc;
+  --color-tertiary-container: #FDE6F5;
+  --color-on-tertiary-container: #4F2538;
+  --color-tertiary-fixed: #FDE6F5;
+  --color-tertiary-fixed-dim: #EFC7DD;
 
-  --color-on-surface: #1f1a21;
-  --color-on-surface-variant: #564239;
-  --color-text-secondary: #77717A;
-  --color-outline: #8a7267;
-  --color-outline-variant: #ddc1b4;
-  --color-border-subtle: #ECE8E5;
+  --color-on-surface: #17281D;
+  --color-on-surface-variant: #40544A;
+  --color-text-secondary: #4A5E52;
+  --color-outline: #596D61;
+  --color-outline-variant: #C9D8CF;
+  --color-border-subtle: #E2EBE5;
 
-  --color-inverse-surface: #342e36;
-  --color-inverse-on-surface: #f9edf8;
-  --color-inverse-primary: #ffb691;
+  --color-inverse-surface: #1B2A20;
+  --color-inverse-on-surface: #F5FAF7;
+  --color-inverse-primary: #BFE0E8;
 
-  --color-pastel-warm-cream: #F2EBDD;
-  --color-pastel-peach: #F4E0D2;
-  --color-pastel-sage: #DDE9DD;
-  --color-pastel-powder-blue: #DFEAF5;
-  --color-pastel-lavender: #EAE1F0;
-  --color-pastel-butter-yellow: #F5EDCE;
+  --color-brand-gold: #76551C;
+  --color-pastel-warm-cream: #F5F1E7;
+  --color-pastel-peach: #FDE6F5;
+  --color-pastel-sage: #E7F1EB;
+  --color-pastel-powder-blue: #BFE0E8;
+  --color-pastel-lavender: #F1E9F0;
+  --color-pastel-butter-yellow: #F3E8CC;
 }
 
 @layer base {
@@ -93,4 +94,49 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes pan-india-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.pan-india-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pan-india-marquee 30s linear infinite;
+}
+
+.pan-india-marquee-item {
+  display: flex;
+  width: 100vw;
+  flex: 0 0 100vw;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .pan-india-marquee-track {
+    width: 100%;
+    animation: none;
+    justify-content: center;
+  }
+
+  .pan-india-marquee-item + .pan-india-marquee-item {
+    display: none;
+  }
 }

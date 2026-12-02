@@ -1,10 +1,9 @@
-import CatalogueView from '@/components/CatalogueView';
+import { redirectToCanonicalRoute } from '@/lib/route-helpers';
 
-export default function CollectionsPage() {
-  return (
-    <CatalogueView
-      pageTitle="Curated Seasonal & Executive Collections"
-      pageBreadcrumb="Collections"
-    />
-  );
+export default function CollectionsPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return redirectToCanonicalRoute('/souvenirs', searchParams);
 }

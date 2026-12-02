@@ -134,7 +134,7 @@ export default function ProjectBriefView({
   const [workEmail, setWorkEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [destination, setDestination] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [submissionAttempted, setSubmissionAttempted] = useState(false);
   const [trunkRequested, setTrunkRequested] = useState(false);
 
   const toggleOccasion = (key: string) => {
@@ -152,7 +152,7 @@ export default function ProjectBriefView({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactName.trim() || !companyName.trim() || !workEmail.trim()) return;
-    setSubmitted(true);
+    setSubmissionAttempted(true);
   };
 
   const pageLabel =
@@ -561,18 +561,15 @@ export default function ProjectBriefView({
                   </div>
                 </form>
 
-                {submitted && (
-                  <div className="mt-6 p-4 rounded-xl bg-pastel-sage text-on-surface flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
-                    <div>
+                {submissionAttempted && (
+                  <div className="mt-6 rounded-xl border border-border-subtle bg-canvas-soft p-4 text-on-surface">
+                    <div role="status">
                       <span className="text-[15px] font-semibold block">
-                        Brief Received Successfully for {companyName}!
+                        Request not sent.
                       </span>
                       <p className="text-[13px] mt-1">
-                        An Enterprise Gifting Director has been assigned to your{' '}
-                        <strong>{quantity}</strong> unit scope. Your interactive
-                        deck and initial CAD preview will be prepared for{' '}
-                        {workEmail} within 4 business hours.
+                        Enquiry delivery is not configured. No information has
+                        been sent or stored.
                       </p>
                     </div>
                   </div>
@@ -610,18 +607,12 @@ export default function ProjectBriefView({
                     <div className="flex items-start gap-2">
                       <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                       <span>
-                        [Showroom Address Placeholder, City, Country]
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2 text-text-secondary text-[12px] font-semibold mt-0.5">
-                      <Clock className="w-4 h-4" />
-                      <span>
-                        Mon – Fri: 9:30 AM – 6:30 PM (Private Appointments)
+                        Location and appointment details will be added when confirmed.
                       </span>
                     </div>
                   </div>
                   <Link
-                    href="/about#showroom-booking"
+                    href="/contact"
                     className="mt-2 w-full py-2.5 px-4 rounded-lg bg-surface-container-high text-on-surface text-[13px] font-semibold hover:bg-pastel-warm-cream transition-colors flex items-center justify-center gap-2"
                   >
                     <Calendar className="w-4 h-4" />
@@ -633,52 +624,14 @@ export default function ProjectBriefView({
               {/* Direct Gifting Concierge */}
               <div className="bg-canvas-primary rounded-xl p-5 shadow-sm flex flex-col gap-3">
                 <span className="text-[12px] font-semibold uppercase tracking-wider text-secondary">
-                  Priority Communications
+                  Contact
                 </span>
                 <h3 className="text-[17px] font-semibold text-on-surface">
-                  Direct Gifting Concierge
+                  Contact details pending confirmation
                 </h3>
-                <div className="flex flex-col gap-2.5">
-                  <a
-                    href="tel:+10000000000"
-                    className="p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between group"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-pastel-powder-blue flex items-center justify-center text-primary">
-                        <PhoneCall className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-[14px] font-semibold text-on-surface">
-                          +1 (000) 000-0000
-                        </div>
-                        <div className="text-[12px] text-text-secondary">
-                          Enterprise Desk (Mon–Fri, 9am–6pm)
-                        </div>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-text-secondary group-hover:text-primary transition-colors" />
-                  </a>
-
-                  <a
-                    href="mailto:hello@memorymaker.solution"
-                    className="p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between group"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-pastel-sage flex items-center justify-center text-on-surface">
-                        <MessageSquare className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-[14px] font-semibold text-on-surface">
-                          hello@memorymaker.solution
-                        </div>
-                        <div className="text-[12px] text-text-secondary">
-                          Direct Curation &amp; Urgent Summit Briefs
-                        </div>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-text-secondary group-hover:text-primary transition-colors" />
-                  </a>
-                </div>
+                <p className="text-sm text-text-secondary">
+                  Verified phone and email channels will be added when provided.
+                </p>
               </div>
 
               {/* Executive Sample Trunk */}

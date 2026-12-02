@@ -1,11 +1,9 @@
-import CatalogueView from '@/components/CatalogueView';
+import { redirectToCanonicalRoute } from '@/lib/route-helpers';
 
-export default function CorporateGiftingPage() {
-  return (
-    <CatalogueView
-      initialCategory="Gift Sets"
-      pageTitle="Corporate Gifting & Curated Hampers"
-      pageBreadcrumb="Corporate Gifting"
-    />
-  );
+export default function CorporateGiftingPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return redirectToCanonicalRoute('/souvenirs/corporate-gifting', searchParams);
 }

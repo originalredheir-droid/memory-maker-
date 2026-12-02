@@ -1,11 +1,9 @@
-import CatalogueView from '@/components/CatalogueView';
+import { redirectToCanonicalRoute } from '@/lib/route-helpers';
 
-export default function BagsAndAccessoriesPage() {
-  return (
-    <CatalogueView
-      initialCategory="Bags & Totes"
-      pageTitle="Bags, Totes & Travel Accessories"
-      pageBreadcrumb="Bags & Accessories"
-    />
-  );
+export default function BagsAndAccessoriesPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return redirectToCanonicalRoute('/souvenirs/bags-and-accessories', searchParams);
 }

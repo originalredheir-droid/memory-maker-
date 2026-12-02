@@ -1,11 +1,9 @@
-import CatalogueView from '@/components/CatalogueView';
+import { redirectToCanonicalRoute } from '@/lib/route-helpers';
 
-export default function DrinkwarePage() {
-  return (
-    <CatalogueView
-      initialCategory="Drinkware & Ceramics"
-      pageTitle="Hand-Thrown Ceramics & Thermal Drinkware"
-      pageBreadcrumb="Drinkware"
-    />
-  );
+export default function DrinkwarePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return redirectToCanonicalRoute('/souvenirs/drinkware', searchParams);
 }

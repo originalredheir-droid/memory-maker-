@@ -1,11 +1,9 @@
-import CatalogueView from '@/components/CatalogueView';
+import { redirectToCanonicalRoute } from '@/lib/route-helpers';
 
-export default function StationeryAndOfficePage() {
-  return (
-    <CatalogueView
-      initialCategory="Stationery & Folios"
-      pageTitle="Executive Stationery, Folios & Seed Paper"
-      pageBreadcrumb="Stationery & Office"
-    />
-  );
+export default function StationeryAndOfficePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  return redirectToCanonicalRoute('/souvenirs/stationery-and-office', searchParams);
 }

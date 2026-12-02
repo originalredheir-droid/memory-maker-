@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Globe, Share2, Mail, ChevronDown } from 'lucide-react';
+import Image from 'next/image';
+import { Globe, Share2, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 
 export default function FooterShell() {
@@ -20,33 +21,22 @@ export default function FooterShell() {
   };
 
   return (
-    <footer className="w-full bg-canvas-soft text-on-surface py-10 pb-24 lg:pb-10">
+    <footer className="w-full bg-canvas-soft py-10 text-on-surface">
       <div className="max-w-[1360px] mx-auto px-6">
         {/* Desktop & Tablet Editorial Footer */}
         <div className="hidden md:grid grid-cols-2 lg:grid-cols-5 gap-6 pb-10">
-          <div className="lg:col-span-2 flex flex-col gap-4">
-            <div className="font-serif text-[26px] leading-[34px] font-medium text-on-surface">
-              [MEMORY MAKER LOGO]
-            </div>
+          <div className="flex flex-col gap-4 lg:col-span-2">
+            <Image
+              src="/memory-makers-logo.jpeg"
+              alt="Memory Makers — Souvenirs for every Moment"
+              width={1582}
+              height={1600}
+              sizes="96px"
+              className="h-[96px] w-[96px] rounded-lg object-cover"
+            />
             <p className="text-sm text-text-secondary max-w-sm leading-relaxed">
-              Curated corporate gifting, customised merchandise, and tactile souvenirs crafted to leave a lasting impression.
+              Souvenirs, Events, and Social Work.
             </p>
-            <div className="flex flex-col gap-1 pt-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-on-surface">
-                Showroom Location
-              </span>
-              <span className="text-sm text-text-secondary">
-                [Showroom Address Placeholder, City, Country]
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-xs font-semibold uppercase tracking-wider text-on-surface">
-                Contact Details
-              </span>
-              <span className="text-sm text-text-secondary">
-                hello@memorymaker.solution · +1 (000) 000-0000
-              </span>
-            </div>
           </div>
 
           <div className="flex flex-col gap-2">
@@ -54,37 +44,37 @@ export default function FooterShell() {
               Product Categories
             </h3>
             <Link
-              href="/corporate-gifting"
+              href="/souvenirs/corporate-gifting"
               className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
             >
-              Corporate Gifting
+              Gift Sets
             </Link>
             <Link
-              href="/bags-and-accessories"
+              href="/souvenirs/bags-and-accessories"
               className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
             >
               Bags &amp; Accessories
             </Link>
             <Link
-              href="/drinkware"
+              href="/souvenirs/drinkware"
               className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
             >
               Drinkware
             </Link>
             <Link
-              href="/stationery-and-office"
+              href="/souvenirs/stationery-and-office"
               className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
             >
               Stationery &amp; Office
             </Link>
             <Link
-              href="/awards-and-souvenirs"
+              href="/souvenirs/awards-and-souvenirs"
               className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
             >
               Awards &amp; Souvenirs
             </Link>
             <Link
-              href="/custom-merchandise"
+              href="/souvenirs/custom-merchandise"
               className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
             >
               Custom Merchandise
@@ -93,8 +83,20 @@ export default function FooterShell() {
 
           <div className="flex flex-col gap-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-on-surface mb-1">
-              Explore
+              Divisions &amp; Explore
             </h3>
+            <Link
+              href="/souvenirs"
+              className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
+            >
+              Souvenirs
+            </Link>
+            <Link
+              href="/events"
+              className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
+            >
+              Events
+            </Link>
             <Link
               href="/collections"
               className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
@@ -108,10 +110,10 @@ export default function FooterShell() {
               Our Work
             </Link>
             <Link
-              href="/social-impact"
+              href="/social-work"
               className="text-sm text-on-surface-variant hover:text-on-surface transition-colors"
             >
-              Social Impact
+              Social Work
             </Link>
             <Link
               href="/about"
@@ -159,13 +161,6 @@ export default function FooterShell() {
               >
                 <Share2 className="w-5 h-5" />
               </button>
-              <a
-                href="mailto:hello@memorymaker.solution"
-                aria-label="Email"
-                className="text-on-surface-variant hover:text-on-surface transition-colors"
-              >
-                <Mail className="w-5 h-5" />
-              </a>
             </div>
             {copiedNotice && (
               <span className="text-xs font-medium text-primary">
@@ -177,12 +172,17 @@ export default function FooterShell() {
 
         {/* Mobile Collapsible Footer */}
         <div className="md:hidden space-y-2 pb-6">
-          <div className="flex flex-col items-center text-center mb-5">
-            <span className="font-serif text-xl font-semibold tracking-wider text-on-surface uppercase">
-              [MEMORY MAKER LOGO]
-            </span>
+          <div className="mb-5 flex flex-col items-center text-center">
+            <Image
+              src="/memory-makers-logo.jpeg"
+              alt="Memory Makers — Souvenirs for every Moment"
+              width={1582}
+              height={1600}
+              sizes="88px"
+              className="h-[88px] w-[88px] rounded-lg object-cover"
+            />
             <p className="text-sm text-text-secondary max-w-xs mt-1.5">
-              Curated corporate gifting, customised merchandise, and tactile souvenirs crafted to leave a lasting impression.
+              Souvenirs, Events, and Social Work.
             </p>
           </div>
 
@@ -192,12 +192,12 @@ export default function FooterShell() {
               <ChevronDown className="w-4 h-4 text-outline transition-transform group-open:rotate-180" />
             </summary>
             <div className="flex flex-col pb-3 pl-2 space-y-2 text-sm text-text-secondary">
-              <Link href="/corporate-gifting">Corporate Gifting</Link>
-              <Link href="/custom-merchandise">Custom Merchandise</Link>
-              <Link href="/drinkware">Drinkware</Link>
-              <Link href="/bags-and-accessories">Bags &amp; Accessories</Link>
-              <Link href="/stationery-and-office">Stationery &amp; Office</Link>
-              <Link href="/awards-and-souvenirs">Awards &amp; Souvenirs</Link>
+              <Link href="/souvenirs/corporate-gifting">Gift Sets</Link>
+              <Link href="/souvenirs/custom-merchandise">Custom Merchandise</Link>
+              <Link href="/souvenirs/drinkware">Drinkware</Link>
+              <Link href="/souvenirs/bags-and-accessories">Bags &amp; Accessories</Link>
+              <Link href="/souvenirs/stationery-and-office">Stationery &amp; Office</Link>
+              <Link href="/souvenirs/awards-and-souvenirs">Awards &amp; Souvenirs</Link>
             </div>
           </details>
 
@@ -207,10 +207,12 @@ export default function FooterShell() {
               <ChevronDown className="w-4 h-4 text-outline transition-transform group-open:rotate-180" />
             </summary>
             <div className="flex flex-col pb-3 pl-2 space-y-2 text-sm text-text-secondary">
+              <Link href="/souvenirs">Souvenirs</Link>
+              <Link href="/events">Events</Link>
               <Link href="/collections">Curated Collections</Link>
               <Link href="/our-work">Our Work</Link>
-              <Link href="/social-impact">Social Impact</Link>
-              <Link href="/about">About &amp; Showroom</Link>
+              <Link href="/social-work">Social Work</Link>
+              <Link href="/about">About Memory Makers</Link>
               <Link href="/digital-catalogue">Digital Catalogue</Link>
             </div>
           </details>
@@ -223,20 +225,19 @@ export default function FooterShell() {
             <div className="flex flex-col pb-3 pl-2 space-y-2 text-sm text-text-secondary">
               <Link href="/contact">Contact Us</Link>
               <Link href="/request-a-quote">Request a Quote</Link>
-              <p className="pt-1 text-xs">[Showroom Address Placeholder, City, Country]</p>
-              <p className="text-xs">hello@memorymaker.solution · +1 (000) 000-0000</p>
+              <p className="pt-1 text-xs">Contact details will be added when confirmed.</p>
             </div>
           </details>
         </div>
 
         <div className="pt-6 border-t border-border-subtle flex flex-col sm:flex-row items-center justify-between gap-4 text-text-secondary text-sm">
-          <span>© 2025 Memory Maker (memorymaker.solution). All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Memory Makers. All rights reserved.</span>
           <div className="flex items-center gap-6">
             <Link href="/about" className="hover:text-on-surface transition-colors">
-              Sustainability Commitment
+              About Memory Makers
             </Link>
             <Link href="/contact" className="hover:text-on-surface transition-colors">
-              Terms &amp; Privacy
+              Contact
             </Link>
           </div>
         </div>
