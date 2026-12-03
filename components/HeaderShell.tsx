@@ -194,10 +194,10 @@ export default function HeaderShell() {
               <Link
                 href="/souvenirs"
                 aria-current={isActive('/souvenirs') ? 'page' : undefined}
-                className={`rounded-sm py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                className={`rounded-sm border-b-2 px-1 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isActive('/souvenirs')
-                    ? 'text-primary'
-                    : 'text-on-surface-variant hover:text-primary'
+                    ? 'border-brand-gold text-primary'
+                    : 'border-transparent text-on-surface-variant hover:text-primary'
                 }`}
               >
                 Souvenirs
@@ -233,10 +233,10 @@ export default function HeaderShell() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
-                className={`whitespace-nowrap rounded-sm py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                className={`whitespace-nowrap rounded-sm border-b-2 px-1 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isActive(item.href)
-                    ? 'text-primary'
-                    : 'text-on-surface-variant hover:text-primary'
+                    ? 'border-brand-gold text-primary'
+                    : 'border-transparent text-on-surface-variant hover:text-primary'
                 }`}
               >
                 {item.label}
@@ -245,7 +245,7 @@ export default function HeaderShell() {
             <Link
               href="/contact"
               aria-current={isActive('/contact') ? 'page' : undefined}
-              className="whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="whitespace-nowrap rounded-sm bg-secondary-fixed-dim px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary transition-colors hover:bg-secondary-fixed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Contact
             </Link>
@@ -375,7 +375,7 @@ export default function HeaderShell() {
                 href="/contact"
                 onClick={() => setDrawerOpen(false)}
                 aria-current={isActive('/contact') ? 'page' : undefined}
-                className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-primary px-4 text-base font-semibold text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="mt-3 flex min-h-12 items-center justify-center rounded-sm bg-secondary-fixed-dim px-4 text-base font-semibold text-primary hover:bg-secondary-fixed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Contact
               </Link>

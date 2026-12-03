@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight, CalendarDays, HeartHandshake, Package } from 'lucide-react';
 import { PRODUCTS } from '@/lib/catalog-data';
 import { souvenirProductHref } from '@/lib/catalog-routes';
+import { HOME_EVENT_IMAGE } from '@/lib/division-data';
 import SiteImage from '@/components/SiteImage';
 
 const DIVISIONS = [
@@ -40,55 +40,46 @@ export default function ParentHomeView() {
 
   return (
     <div className="flex w-full flex-col">
-      <section className="relative overflow-hidden bg-canvas-secondary">
-        <div className="mx-auto grid min-h-[560px] max-w-[1360px] items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-12 lg:gap-6 lg:px-12 lg:py-16">
-          <div className="relative z-10 lg:col-span-7">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+      <section className="relative isolate min-h-[560px] overflow-hidden bg-inverse-surface sm:min-h-[640px]">
+        <div className="absolute inset-0">
+          <SiteImage
+            src={HOME_EVENT_IMAGE.image}
+            alt={HOME_EVENT_IMAGE.alt}
+            sizes="100vw"
+            priority
+            className="object-cover object-center"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-inverse-surface/90 via-inverse-surface/65 to-inverse-surface/15"
+        />
+        <div className="relative mx-auto flex min-h-[560px] max-w-[1360px] items-center px-6 py-16 sm:min-h-[640px] sm:px-10 lg:px-12">
+          <div className="max-w-3xl text-inverse-on-surface">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-secondary-fixed-dim">
               <span className="h-px w-10 bg-brand-gold" />
               Memory Makers
             </p>
-            <h1 className="mt-5 max-w-3xl font-serif text-5xl font-medium leading-[1.05] tracking-tight text-on-surface sm:text-6xl lg:text-7xl">
-              Souvenirs for every <span className="text-primary">Moment.</span>
+            <h1 className="mt-5 max-w-3xl font-serif text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+              Souvenirs for every <span className="italic text-secondary-fixed-dim">Moment.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-on-surface-variant">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-inverse-on-surface/90">
               One name, three ways to make moments matter: Souvenirs, Events,
               and Social Work.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/souvenirs"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                href="/events"
+                className="inline-flex items-center gap-2 rounded-sm bg-secondary-fixed-dim px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary-fixed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed-dim"
               >
-                Explore Souvenirs <ArrowRight className="h-4 w-4" />
+                Explore Events <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/events"
-                className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-canvas-primary px-6 py-3 text-sm font-semibold text-on-surface transition-colors hover:bg-pastel-powder-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                href="/souvenirs"
+                className="inline-flex items-center gap-2 rounded-sm border border-inverse-on-surface/60 bg-inverse-surface/25 px-6 py-3 text-sm font-semibold text-inverse-on-surface transition-colors hover:bg-inverse-surface/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed-dim"
               >
-                Discover Events
+                Explore Souvenirs
               </Link>
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:max-w-none">
-            <div
-              aria-hidden="true"
-              className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-pastel-peach"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-5 -left-5 h-28 w-28 rounded-full border border-brand-gold/50"
-            />
-            <div className="relative overflow-hidden rounded-[2rem] border-[10px] border-canvas-primary shadow-[0_24px_70px_rgba(3,65,35,0.12)]">
-              <Image
-                src="/memory-makers-logo.jpeg"
-                alt="Memory Makers logo and tagline, Souvenirs for every Moment"
-                width={1582}
-                height={1600}
-                priority
-                sizes="(max-width: 1024px) 90vw, 36vw"
-                className="h-auto w-full"
-              />
             </div>
           </div>
         </div>

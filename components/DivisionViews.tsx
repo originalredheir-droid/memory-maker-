@@ -3,6 +3,7 @@ import { ArrowRight, CalendarDays, Image as ImageIcon } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
 import SiteImage from '@/components/SiteImage';
 import {
+  EVENT_HERO_IMAGE,
   EVENT_GALLERY,
   SOCIAL_WORK_GALLERY,
   SOCIAL_WORK_INITIATIVES,
@@ -22,45 +23,200 @@ const EVENT_CATEGORIES = [
 
 export function AboutMemoryMakersView() {
   return (
-    <div className="mx-auto max-w-[1360px] px-6 py-12 sm:px-10 sm:py-16 lg:px-12">
-      <nav aria-label="Breadcrumb" className="text-sm text-text-secondary">
-        <Link href="/" className="hover:text-primary">Home</Link>
-        <span aria-hidden="true"> / </span>
-        <span className="text-on-surface">About</span>
-      </nav>
-      <header className="mt-8 max-w-5xl rounded-3xl bg-pastel-warm-cream px-7 py-10 sm:px-12 sm:py-14">
-        <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-          <span className="h-px w-9 bg-brand-gold" />
-          About Memory Makers
-        </p>
-        <h1 className="mt-4 font-serif text-4xl font-medium leading-tight text-on-surface sm:text-6xl">
-          Three divisions, one connected experience
-        </h1>
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-on-surface-variant">
-          Memory Makers brings together Souvenirs, Events, and Social Work.
-          Further company and organisation information will be added when
-          verified details are available.
-        </p>
-      </header>
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
-        {[
-          { label: 'Souvenirs', href: '/souvenirs', summary: 'Browse the existing product catalogue.', surface: 'bg-pastel-warm-cream' },
-          { label: 'Events', href: '/events', summary: 'Explore the Events division.', surface: 'bg-pastel-powder-blue' },
-          { label: 'Social Work', href: '/social-work', summary: 'Visit the dedicated Social Work experience.', surface: 'bg-pastel-peach' },
-        ].map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={`group rounded-2xl border border-border-subtle p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${item.surface}`}
-          >
-            <h2 className="font-serif text-3xl font-medium text-on-surface">{item.label}</h2>
-            <p className="mt-2 text-text-secondary">{item.summary}</p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-              Explore <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
-        ))}
-      </div>
+    <div className="flex flex-col">
+      <section className="bg-canvas-primary px-6 py-4">
+        <nav
+          aria-label="Breadcrumb"
+          className="mx-auto flex max-w-[1200px] items-center gap-2 text-xs font-medium text-text-secondary"
+        >
+          <Link href="/" className="transition-colors hover:text-primary">Home</Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-on-surface">About</span>
+        </nav>
+      </section>
+
+      <section className="relative isolate overflow-hidden bg-primary text-on-primary">
+        <div
+          aria-hidden="true"
+          className="absolute -right-20 -top-32 h-[28rem] w-[28rem] rounded-full border border-secondary-fixed-dim/20"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -right-8 -top-20 h-[24rem] w-[24rem] rounded-full border border-secondary-fixed-dim/20"
+        />
+        <div className="relative mx-auto max-w-[1200px] px-6 py-20 text-center sm:px-10 sm:py-28">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-secondary-fixed-dim">
+            About Memory Makers
+          </p>
+          <h1 className="mx-auto mt-5 max-w-4xl font-serif text-5xl font-medium leading-tight sm:text-6xl lg:text-7xl">
+            Our story, in your words
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-inverse-on-surface/90">
+            Company background and approved brand details will be added here
+            when you share them.
+          </p>
+        </div>
+      </section>
+
+      <section className="px-6 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+              Our story
+            </p>
+            <h2 className="mt-3 font-serif text-4xl font-medium text-on-surface sm:text-5xl">
+              The story behind Memory Makers
+            </h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-text-secondary">
+              This space is reserved for the company introduction and history
+              you will provide. No dates, claims, or achievements are assumed.
+            </p>
+          </div>
+          <div className="flex aspect-[4/3] items-center justify-center border border-dashed border-outline-variant bg-canvas-secondary p-8 text-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+                Image placeholder
+              </p>
+              <p className="mt-3 font-serif text-2xl text-on-surface">
+                Approved brand or story photograph
+              </p>
+              <p className="mt-2 text-sm text-text-secondary">
+                To be supplied with the About details
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-canvas-secondary px-6 py-14 sm:px-10 sm:py-16">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+              At a glance
+            </p>
+            <h2 className="mt-3 font-serif text-3xl font-medium text-on-surface sm:text-4xl">
+              Details to be provided
+            </h2>
+          </div>
+          <div className="mt-8 grid gap-px border border-border-subtle bg-border-subtle sm:grid-cols-3">
+            {['Company details', 'Milestones', 'Team information'].map((label) => (
+              <div key={label} className="bg-canvas-primary px-6 py-8 text-center">
+                <p className="font-serif text-2xl text-primary">To be added</p>
+                <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-text-secondary">
+                  {label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1200px]">
+          <header className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+              Our journey
+            </p>
+            <h2 className="mt-3 font-serif text-3xl font-medium text-on-surface sm:text-4xl">
+              Milestones to be shared
+            </h2>
+          </header>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {['First milestone', 'A moment in the journey', 'What comes next'].map((label) => (
+              <article
+                key={label}
+                className="border-t border-brand-gold/60 bg-canvas-secondary p-6 sm:p-8"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-brand-gold">
+                  To be provided
+                </p>
+                <h3 className="mt-3 font-serif text-2xl text-on-surface">{label}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                  Timeline details will be added from the information you provide.
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-canvas-secondary px-6 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto max-w-[1200px]">
+          <header className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+              What we stand for
+            </p>
+            <h2 className="mt-3 font-serif text-3xl font-medium text-on-surface sm:text-4xl">
+              Our values
+            </h2>
+          </header>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {['Value one', 'Value two', 'Value three', 'Value four'].map((label) => (
+              <article
+                key={label}
+                className="border border-border-subtle bg-canvas-primary p-6 text-center"
+              >
+                <div className="mx-auto flex h-12 w-12 items-center justify-center border border-brand-gold/40">
+                  <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-brand-gold" />
+                </div>
+                <h3 className="mt-4 font-serif text-xl text-on-surface">{label}</h3>
+                <p className="mt-2 text-sm text-text-secondary">
+                  Approved value details to be added.
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-16 sm:px-10 sm:py-20">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-8 md:grid-cols-[0.9fr_1.1fr]">
+          <div className="flex aspect-[4/3] items-center justify-center border border-dashed border-outline-variant bg-pastel-warm-cream p-8 text-center">
+            <p className="font-serif text-2xl text-text-secondary">
+              Team photograph placeholder
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+              The people behind Memory Makers
+            </p>
+            <h2 className="mt-3 font-serif text-3xl font-medium text-on-surface sm:text-4xl">
+              Team profiles to be provided
+            </h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-text-secondary">
+              Names, roles, and biographies will appear here after you share
+              approved details.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border-subtle px-6 py-14 sm:px-10">
+        <div className="mx-auto max-w-[1200px]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+            Explore Memory Makers
+          </p>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {[
+              { label: 'Souvenirs', href: '/souvenirs', summary: 'Browse the existing product catalogue.', surface: 'bg-pastel-warm-cream' },
+              { label: 'Events', href: '/events', summary: 'Explore the Events division.', surface: 'bg-pastel-powder-blue' },
+              { label: 'Social Work', href: '/social-work', summary: 'Visit the dedicated Social Work experience.', surface: 'bg-pastel-peach' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`group border border-border-subtle p-7 transition-colors hover:border-brand-gold/60 ${item.surface}`}
+              >
+                <h2 className="font-serif text-2xl font-medium text-on-surface">{item.label}</h2>
+                <p className="mt-2 text-text-secondary">{item.summary}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  Explore <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -68,36 +224,39 @@ export function AboutMemoryMakersView() {
 export function EventsView() {
   return (
     <div className="flex flex-col">
-      <section className="bg-pastel-powder-blue/40 px-6 py-12 sm:px-10 sm:py-16">
-        <div className="mx-auto grid max-w-[1360px] items-center gap-10 rounded-3xl bg-pastel-powder-blue p-7 sm:p-12 lg:grid-cols-[1.2fr_0.8fr] lg:px-16 lg:py-16">
-          <div>
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            <span className="h-px w-9 bg-brand-gold" />
-            Memory Makers · Events
-          </p>
-          <h1 className="mt-4 max-w-3xl font-serif text-5xl font-medium leading-tight text-on-surface sm:text-7xl">
-            Events
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-on-surface-variant">
-            Memory Makers’ Events division is focused on event management and
-            organisation. Service details and project information will be
-            published when confirmed.
-          </p>
-          <Link
-            href="/contact?division=events"
-            className="mt-7 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-on-primary hover:bg-primary-container"
-          >
-            Events enquiry <ArrowRight className="h-4 w-4" />
-          </Link>
+      <section className="bg-canvas-secondary px-6 py-8 sm:px-10 sm:py-12">
+        <div className="relative isolate mx-auto flex min-h-[480px] max-w-[1360px] items-center overflow-hidden bg-inverse-surface px-7 py-12 sm:px-12 lg:px-16">
+          <div className="absolute inset-0">
+            <SiteImage
+              src={EVENT_HERO_IMAGE.image}
+              alt={EVENT_HERO_IMAGE.alt}
+              priority
+              sizes="(max-width: 1360px) 100vw, 1360px"
+              className="object-cover object-center"
+            />
           </div>
-          <div className="border-l-2 border-brand-gold/60 pl-6 lg:ml-8">
-            <p className="font-serif text-2xl leading-snug text-primary sm:text-3xl">
-              Corporate gatherings, conferences, cultural moments, and more.
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-inverse-surface/90 via-inverse-surface/65 to-inverse-surface/10"
+          />
+          <div className="relative max-w-3xl text-inverse-on-surface">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-secondary-fixed-dim">
+              <span className="h-px w-9 bg-brand-gold" />
+              Memory Makers · Events
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-on-surface-variant">
-              Explore event categories while verified service information and
-              portfolio materials are being prepared.
+            <h1 className="mt-4 font-serif text-5xl font-medium leading-tight sm:text-7xl">
+              Events
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-inverse-on-surface/90">
+              Explore moments from the Memory Makers event archive. Service
+              details and project information will be added when confirmed.
             </p>
+            <Link
+              href="/contact?division=events"
+              className="mt-7 inline-flex items-center gap-2 bg-secondary-fixed-dim px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary-fixed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed-dim"
+            >
+              Events enquiry <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -144,20 +303,33 @@ export function EventsView() {
       </section>
 
       <section className="bg-canvas-secondary px-6 py-14 sm:py-16">
-        <div className="mx-auto max-w-[1200px]">
-          <h2 className="font-serif text-3xl font-medium text-on-surface">
-            Event gallery
+        <div className="mx-auto max-w-[1200px]" aria-labelledby="event-gallery-title">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+            From the archive
+          </p>
+          <h2 id="event-gallery-title" className="mt-2 font-serif text-3xl font-medium text-on-surface sm:text-4xl">
+            Moments from our events
           </h2>
+          <p className="mt-3 max-w-2xl text-text-secondary">
+            A selection of photographs from event setups, programmes, and gatherings.
+          </p>
           {EVENT_GALLERY.length > 0 ? (
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {EVENT_GALLERY.map((item) => (
-                <figure key={item.id} className="overflow-hidden rounded-xl bg-canvas-primary">
-                  <div className="relative aspect-[4/3]">
-                    <SiteImage src={item.image} alt={item.alt} />
+                <figure key={item.id} className="group overflow-hidden border border-border-subtle bg-canvas-primary">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <SiteImage
+                      src={item.image}
+                      alt={item.alt}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
                   </div>
-                  <figcaption className="p-4">
-                    <p className="font-semibold text-on-surface">{item.title}</p>
-                    <p className="mt-1 text-sm text-text-secondary">{item.eventType}</p>
+                  <figcaption className="p-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">
+                      {item.eventType}
+                    </p>
+                    <p className="mt-2 font-serif text-xl text-on-surface">{item.title}</p>
                   </figcaption>
                 </figure>
               ))}
