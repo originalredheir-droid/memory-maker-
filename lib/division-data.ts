@@ -1,9 +1,7 @@
 export interface EventGalleryItem {
   id: string;
-  title: string;
   image: string;
   alt: string;
-  eventType: string;
 }
 
 export const HOME_EVENT_IMAGE = {
@@ -16,64 +14,59 @@ export const EVENT_HERO_IMAGE = {
   alt: 'An outdoor event stage with lighting trusses and a large display.',
 };
 
-export const EVENT_GALLERY: EventGalleryItem[] = [
-  {
-    id: 'cultural-stage',
-    title: 'A cultural programme on stage',
-    image: '/images/events/cultural-stage.webp',
-    alt: 'Performers and guests onstage during a cultural programme.',
-    eventType: 'Cultural programme',
-  },
-  {
-    id: 'conference-session',
-    title: 'A conference session',
-    image: '/images/events/conference-session.webp',
-    alt: 'Speakers seated on a conference stage during a programme.',
-    eventType: 'Conference',
-  },
-  {
-    id: 'exhibition-floor',
-    title: 'An exhibition floor',
-    image: '/images/events/exhibition-floor.webp',
-    alt: 'Visitors gather around a vehicle display at an indoor exhibition.',
-    eventType: 'Exhibition',
-  },
-  {
-    id: 'balloon-festival',
-    title: 'A hot-air balloon at an outdoor event',
-    image: '/images/events/balloon-festival.webp',
-    alt: 'A hot-air balloon rises above a temporary outdoor event site.',
-    eventType: 'Outdoor event',
-  },
-  {
-    id: 'wedding-canopy',
-    title: 'A wedding ceremony setting',
-    image: '/images/events/wedding-canopy.webp',
-    alt: 'A floral canopy and ceremonial seating arranged outdoors.',
-    eventType: 'Wedding',
-  },
-  {
-    id: 'opening-ceremony',
-    title: 'An opening ceremony',
-    image: '/images/events/opening-ceremony.webp',
-    alt: 'Guests take part in a ceremonial lamp lighting onstage.',
-    eventType: 'Ceremony',
-  },
-  {
-    id: 'outdoor-venue',
-    title: 'An outdoor event venue',
-    image: '/images/events/outdoor-venue.webp',
-    alt: 'Temporary event tents and seating arranged beside an outdoor pool.',
-    eventType: 'Venue setup',
-  },
-  {
-    id: 'live-performance',
-    title: 'A live performance',
-    image: '/images/events/live-performance.webp',
-    alt: 'A singer performs on a brightly lit event stage.',
-    eventType: 'Live performance',
-  },
+const EVENT_GALLERY_ALTS = [
+  'Folk dancers perform at an outdoor cultural event.',
+  'An audience gathers at an evening event.',
+  'A hot-air balloon glows at an outdoor night event.',
+  'A colorful stage illuminated for an evening programme.',
+  'Guests pose together on a decorated event stage.',
+  'A guest receives recognition at a formal event.',
+  'A speaker presents to an event audience.',
+  'Attendees gather for a group photo at an event.',
+  'Guests stand together at an evening celebration.',
+  'An outdoor wedding ceremony setup with canopy seating.',
+  'Pink floral decor arranged for a wedding celebration.',
+  'Colorful fabric and floral decor at a celebration.',
+  'An illuminated decorative installation at an evening event.',
+  'Outdoor festival installations viewed from above.',
+  'A decorated procession vehicle at a night event.',
+  'Illuminated decor at an evening celebration.',
+  'Aerial view of an outdoor event site.',
+  'Decorated entrance structures at an outdoor celebration.',
+  'Visitors gather at an indoor exhibition display.',
+  'A conference stage with a presentation screen.',
+  'An exhibition booth inside a convention hall.',
+  'Event participants pose for a group photograph.',
+  'Conference attendees gather onstage for a group photograph.',
+  'Vehicles displayed at an indoor expo.',
+  'Visitors gather around an event display.',
+  'Attendees stand onstage at a conference.',
+  'Guests take part in a stage ceremony.',
+  'Participants gather during an event programme.',
+  'A speaker addresses an audience from the stage.',
+  'An audience attends a conference session.',
+  'A speaker presents at a conference event.',
+  'A hot-air balloon at an outdoor festival.',
+  'A concert stage with colorful evening lighting.',
+  'Guests attend a cultural programme onstage.',
+  'A hot-air balloon rises at an outdoor event.',
+  'A crowd gathers along a route during an event.',
+  'A large outdoor event stage and venue.',
+  'Audience members watch a live event onstage.',
+  'Performers sing on a brightly lit stage.',
+  'Guests attend an evening event gathering.',
 ];
+
+export const EVENT_GALLERY: EventGalleryItem[] = EVENT_GALLERY_ALTS.map(
+  (alt, index) => {
+    const number = String(index + 1).padStart(2, '0');
+    return {
+      id: `event-${number}`,
+      image: `/images/events/gallery/event-${number}.webp`,
+      alt,
+    };
+  }
+);
 
 export interface SocialWorkInitiative {
   id: string;

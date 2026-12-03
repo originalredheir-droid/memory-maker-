@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, CalendarDays, Image as ImageIcon } from 'lucide-react';
+import { ArrowRight, Image as ImageIcon } from 'lucide-react';
 import ContactForm from '@/components/ContactForm';
 import SiteImage from '@/components/SiteImage';
 import {
@@ -8,18 +8,6 @@ import {
   SOCIAL_WORK_GALLERY,
   SOCIAL_WORK_INITIATIVES,
 } from '@/lib/division-data';
-import { SOUVENIR_CATEGORIES } from '@/lib/catalog-routes';
-
-const EVENT_CATEGORIES = [
-  'Corporate Events',
-  'Conferences',
-  'Exhibitions',
-  'College Events',
-  'Cultural Programmes',
-  'Weddings',
-  'Social Events',
-  'Other',
-];
 
 export function AboutMemoryMakersView() {
   return (
@@ -191,32 +179,6 @@ export function AboutMemoryMakersView() {
         </div>
       </section>
 
-      <section className="border-t border-border-subtle px-6 py-14 sm:px-10">
-        <div className="mx-auto max-w-[1200px]">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
-            Explore Memory Makers
-          </p>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
-            {[
-              { label: 'Souvenirs', href: '/souvenirs', summary: 'Browse the existing product catalogue.', surface: 'bg-pastel-warm-cream' },
-              { label: 'Events', href: '/events', summary: 'Explore the Events division.', surface: 'bg-pastel-powder-blue' },
-              { label: 'Social Work', href: '/social-work', summary: 'Visit the dedicated Social Work experience.', surface: 'bg-pastel-peach' },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`group border border-border-subtle p-7 transition-colors hover:border-brand-gold/60 ${item.surface}`}
-              >
-                <h2 className="font-serif text-2xl font-medium text-on-surface">{item.label}</h2>
-                <p className="mt-2 text-text-secondary">{item.summary}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                  Explore <ArrowRight className="h-4 w-4" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
@@ -224,144 +186,49 @@ export function AboutMemoryMakersView() {
 export function EventsView() {
   return (
     <div className="flex flex-col">
-      <section className="bg-canvas-secondary px-6 py-8 sm:px-10 sm:py-12">
-        <div className="relative isolate mx-auto flex min-h-[480px] max-w-[1360px] items-center overflow-hidden bg-inverse-surface px-7 py-12 sm:px-12 lg:px-16">
-          <div className="absolute inset-0">
-            <SiteImage
-              src={EVENT_HERO_IMAGE.image}
-              alt={EVENT_HERO_IMAGE.alt}
-              priority
-              sizes="(max-width: 1360px) 100vw, 1360px"
-              className="object-cover object-center"
-            />
-          </div>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-inverse-surface/90 via-inverse-surface/65 to-inverse-surface/10"
+      <section
+        aria-label="Events"
+        className="relative isolate h-[55vh] min-h-[360px] max-h-[720px] overflow-hidden bg-inverse-surface"
+      >
+        <div className="absolute inset-0">
+          <SiteImage
+            src={EVENT_HERO_IMAGE.image}
+            alt={EVENT_HERO_IMAGE.alt}
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
           />
-          <div className="relative max-w-3xl text-inverse-on-surface">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-secondary-fixed-dim">
-              <span className="h-px w-9 bg-brand-gold" />
-              Memory Makers · Events
-            </p>
-            <h1 className="mt-4 font-serif text-5xl font-medium leading-tight sm:text-7xl">
-              Events
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-inverse-on-surface/90">
-              Explore moments from the Memory Makers event archive. Service
-              details and project information will be added when confirmed.
-            </p>
-            <Link
-              href="/contact?division=events"
-              className="mt-7 inline-flex items-center gap-2 bg-secondary-fixed-dim px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary-fixed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed-dim"
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-inverse-surface/70 via-inverse-surface/10 to-transparent"
+        />
+        <h1 className="relative mx-auto flex h-full max-w-[1360px] items-end px-5 pb-8 font-serif text-5xl font-medium text-inverse-on-surface sm:px-10 sm:pb-10 sm:text-7xl">
+          Events
+        </h1>
+      </section>
+
+      <section aria-label="Event photo gallery" className="w-full bg-canvas-primary">
+        <div
+          role="list"
+          aria-label="Event photographs"
+          className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+        >
+          {EVENT_GALLERY.map((item) => (
+            <div
+              key={item.id}
+              role="listitem"
+              className="relative aspect-[4/3] overflow-hidden bg-canvas-secondary"
             >
-              Events enquiry <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-[1200px] px-6 py-14 sm:py-16">
-        <div className="flex items-center gap-3">
-          <CalendarDays className="h-7 w-7 text-primary" aria-hidden="true" />
-          <div>
-            <h2 className="font-serif text-3xl font-medium text-on-surface">
-              Event categories
-            </h2>
-            <p className="mt-1 text-sm text-text-secondary">
-              Categories are listed for discovery; specific services and experience are pending confirmation.
-            </p>
-          </div>
-        </div>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {EVENT_CATEGORIES.map((category) => (
-            <li
-              key={category}
-              className="rounded-xl border border-border-subtle bg-canvas-primary font-medium text-on-surface transition-colors hover:border-brand-gold/60 hover:bg-pastel-warm-cream"
-            >
-              <Link
-                href={`/contact?division=events&eventType=${encodeURIComponent(category)}`}
-                className="block rounded-xl p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-              >
-                {category}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="bg-canvas-primary px-6 py-12">
-        <div className="mx-auto max-w-[1200px] rounded-2xl border-l-4 border-brand-gold bg-canvas-soft p-6 sm:p-8">
-          <h2 className="font-serif text-2xl font-medium text-on-surface">
-            Event planning and organisation
-          </h2>
-          <p className="mt-2 max-w-3xl leading-relaxed text-text-secondary">
-            Service scope, planning process, and responsibilities will be
-            documented after they are confirmed by the client.
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-canvas-secondary px-6 py-14 sm:py-16">
-        <div className="mx-auto max-w-[1200px]" aria-labelledby="event-gallery-title">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
-            From the archive
-          </p>
-          <h2 id="event-gallery-title" className="mt-2 font-serif text-3xl font-medium text-on-surface sm:text-4xl">
-            Moments from our events
-          </h2>
-          <p className="mt-3 max-w-2xl text-text-secondary">
-            A selection of photographs from event setups, programmes, and gatherings.
-          </p>
-          {EVENT_GALLERY.length > 0 ? (
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {EVENT_GALLERY.map((item) => (
-                <figure key={item.id} className="group overflow-hidden border border-border-subtle bg-canvas-primary">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <SiteImage
-                      src={item.image}
-                      alt={item.alt}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <figcaption className="p-5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">
-                      {item.eventType}
-                    </p>
-                    <p className="mt-2 font-serif text-xl text-on-surface">{item.title}</p>
-                  </figcaption>
-                </figure>
-              ))}
+              <SiteImage
+                src={item.image}
+                alt={item.alt}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className="object-cover"
+              />
             </div>
-          ) : (
-            <div className="mt-5 flex min-h-48 flex-col items-center justify-center rounded-xl border border-dashed border-outline-variant bg-canvas-primary p-8 text-center">
-              <ImageIcon className="h-8 w-8 text-text-secondary" aria-hidden="true" />
-              <p className="mt-3 font-semibold text-on-surface">Event photographs coming soon</p>
-              <p className="mt-1 max-w-lg text-sm text-text-secondary">
-                No verified event portfolio images are available in this repository.
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-[1200px] px-6 py-14 sm:py-16">
-        <h2 className="font-serif text-3xl font-medium text-on-surface">
-          Souvenirs catalogue categories
-        </h2>
-        <ul className="mt-5 flex flex-wrap gap-3">
-          {SOUVENIR_CATEGORIES.map((category) => (
-            <li key={category.slug}>
-              <Link
-                href={`/souvenirs/${category.slug}`}
-                className="inline-flex items-center gap-2 rounded-full bg-canvas-soft px-4 py-2 text-sm font-medium text-on-surface hover:bg-pastel-warm-cream"
-              >
-                {category.label} <ArrowRight className="h-4 w-4" />
-              </Link>
-            </li>
           ))}
-        </ul>
+        </div>
       </section>
     </div>
   );

@@ -96,7 +96,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <HeaderShell />
-      <main className="min-h-screen w-full bg-canvas-primary pt-[92px] lg:pt-[104px]">
+      <main className="min-h-screen w-full bg-canvas-primary pt-[104px] lg:pt-[116px]">
         {children}
       </main>
       <FooterShell />

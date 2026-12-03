@@ -141,7 +141,7 @@ export default function HeaderShell() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-brand-sky shadow-[0_1px_12px_rgba(3,65,35,0.08)] backdrop-blur-xl">
-        <div className="h-7 overflow-hidden bg-primary text-on-primary">
+        <div className="h-10 overflow-hidden bg-primary text-on-primary">
           <p className="sr-only">
             Pan-India delivery.
           </p>
@@ -156,7 +156,7 @@ export default function HeaderShell() {
                   {Array.from({ length: 8 }, (_, item) => (
                     <span
                       key={item}
-                      className="pan-india-marquee-item text-[10px] font-semibold uppercase tracking-[0.2em]"
+                      className="pan-india-marquee-item text-xs font-semibold uppercase tracking-[0.2em]"
                     >
                       PAN-INDIA DELIVERY
                       <span className="ml-8 text-secondary-fixed-dim">✦</span>
