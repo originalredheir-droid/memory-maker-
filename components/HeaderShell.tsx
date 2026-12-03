@@ -140,7 +140,7 @@ export default function HeaderShell() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-canvas-primary/95 shadow-[0_1px_12px_rgba(3,65,35,0.08)] backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-brand-sky shadow-[0_1px_12px_rgba(3,65,35,0.08)] backdrop-blur-xl">
         <div className="h-7 overflow-hidden bg-primary text-on-primary">
           <p className="sr-only">
             Pan-India delivery.
@@ -268,7 +268,7 @@ export default function HeaderShell() {
           </button>
         </div>
 
-        <div className="flex h-16 items-center justify-between bg-primary px-4 text-on-primary lg:hidden">
+        <div className="flex h-16 items-center justify-between bg-brand-sky px-4 text-primary lg:hidden">
           <Link
             href="/"
             aria-label="Memory Makers home"
@@ -283,7 +283,7 @@ export default function HeaderShell() {
               sizes="40px"
               className="h-10 w-10 rounded object-cover"
             />
-            <span className="font-serif text-[15px] font-semibold text-on-primary">
+            <span className="font-serif text-[15px] font-semibold text-primary">
               Memory Makers
             </span>
           </Link>
@@ -292,7 +292,7 @@ export default function HeaderShell() {
               type="button"
               aria-label="Search catalogue"
               onClick={openCatalogueSearch}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-fixed-dim"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-primary hover:bg-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             >
               <Search className="h-5 w-5" />
             </button>
@@ -302,7 +302,7 @@ export default function HeaderShell() {
               aria-expanded={drawerOpen}
               aria-controls={drawerOpen ? 'main-navigation-drawer' : undefined}
               onClick={() => setDrawerOpen((open) => !open)}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-fixed-dim"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-primary hover:bg-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             >
               {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

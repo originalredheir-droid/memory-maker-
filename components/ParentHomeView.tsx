@@ -1,104 +1,200 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { PRODUCTS } from '@/lib/catalog-data';
-import { souvenirProductHref } from '@/lib/catalog-routes';
-import { HOME_EVENT_IMAGE } from '@/lib/division-data';
-import SiteImage from '@/components/SiteImage';
+import HomeHeroCarousel from '@/components/HomeHeroCarousel';
+
+const GIFT_COLLECTIONS = [
+  {
+    title: 'Corporate Gifts',
+    category: 'For teams and clients',
+    href: '/souvenirs/corporate-gifting',
+    imagePlaceholder: 'Large corporate-gifting image placeholder',
+    layout: 'sm:col-span-2 lg:col-span-6 lg:row-span-2 lg:min-h-[640px]',
+    surface: 'bg-primary text-inverse-on-surface',
+  },
+  {
+    title: 'Wedding Gifts',
+    category: 'For celebrations together',
+    href: '/souvenirs',
+    imagePlaceholder: 'Wedding-gifting image placeholder',
+    layout: 'sm:col-span-2 lg:col-span-4',
+    surface: 'bg-pastel-warm-cream text-on-surface',
+  },
+  {
+    title: 'Festive Gifts',
+    category: 'For the season of giving',
+    href: '/souvenirs?occasion=Festive%20%26%20Year-End',
+    imagePlaceholder: 'Festive-gifting image placeholder',
+    layout: 'lg:col-span-2',
+    surface: 'bg-pastel-sage text-on-surface',
+  },
+  {
+    title: 'Gifts for Moments',
+    category: 'For moments worth remembering',
+    href: '/souvenirs',
+    imagePlaceholder: 'Occasion-gifting image placeholder',
+    layout: 'lg:col-span-2',
+    surface: 'bg-brand-sky text-on-surface',
+  },
+];
 
 export default function ParentHomeView() {
-  const featuredProducts = PRODUCTS.slice(0, 3);
-
   return (
     <div className="flex w-full flex-col">
-      <section className="relative isolate min-h-[560px] overflow-hidden bg-inverse-surface sm:min-h-[640px]">
-        <div className="absolute inset-0">
-          <SiteImage
-            src={HOME_EVENT_IMAGE.image}
-            alt={HOME_EVENT_IMAGE.alt}
-            sizes="100vw"
-            priority
-            className="object-cover object-center"
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-inverse-surface/90 via-inverse-surface/65 to-inverse-surface/15"
-        />
-        <div className="relative mx-auto flex min-h-[560px] max-w-[1360px] items-center px-6 py-16 sm:min-h-[640px] sm:px-10 lg:px-12">
-          <div className="max-w-3xl text-inverse-on-surface">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-secondary-fixed-dim">
-              <span className="h-px w-10 bg-brand-gold" />
-              Memory Makers
-            </p>
-            <h1 className="mt-5 max-w-3xl font-serif text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-              Souvenirs for every <span className="italic text-secondary-fixed-dim">Moment.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-inverse-on-surface/90">
-              One name, three ways to make moments matter: Souvenirs, Events,
-              and Social Work.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/events"
-                className="inline-flex items-center gap-2 rounded-sm bg-secondary-fixed-dim px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary-fixed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed-dim"
+      <HomeHeroCarousel />
+      <div aria-hidden="true" className="h-14 bg-canvas-primary sm:h-20" />
+
+      <section
+        aria-labelledby="story-numbers-title"
+        className="bg-primary px-5 py-16 text-inverse-on-surface sm:px-6 sm:py-20"
+      >
+        <div className="mx-auto max-w-[1200px]">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.24em] text-secondary-fixed-dim">
+            Memory Makers, by the numbers
+          </p>
+          <h2
+            id="story-numbers-title"
+            className="mt-3 text-center font-serif text-3xl font-medium sm:text-4xl"
+          >
+            Our story in numbers
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-primary-fixed">
+            Verified milestones will be added when the figures are confirmed.
+          </p>
+          <div className="mt-10 grid grid-cols-2 gap-0 border-y border-primary-fixed/25 sm:grid-cols-4">
+            {['Celebrations', 'Gifts', 'Places', 'Years'].map((label) => (
+              <div
+                key={label}
+                className="flex min-h-40 flex-col items-center justify-center border-b border-primary-fixed/25 px-4 py-8 text-center [&:nth-child(3)]:border-b-0 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"
               >
-                Explore Events <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/souvenirs"
-                className="inline-flex items-center gap-2 rounded-sm border border-inverse-on-surface/60 bg-inverse-surface/25 px-6 py-3 text-sm font-semibold text-inverse-on-surface transition-colors hover:bg-inverse-surface/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed-dim"
-              >
-                Explore Souvenirs
-              </Link>
-            </div>
+                <span className="font-serif text-4xl text-inverse-on-surface" aria-hidden="true">
+                  —
+                </span>
+                <span className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-fixed-dim">
+                  {label}
+                </span>
+                <span className="mt-2 text-sm text-primary-fixed">
+                  Figure to be confirmed
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-canvas-secondary px-5 py-14 sm:px-6 sm:py-20" aria-labelledby="souvenirs-preview">
+      <section
+        aria-labelledby="celebrity-moments-title"
+        className="px-5 py-16 sm:px-6 sm:py-20"
+      >
         <div className="mx-auto max-w-[1200px]">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                Souvenirs catalogue
-              </p>
-              <h2
-                id="souvenirs-preview"
-                className="mt-2 font-serif text-3xl font-medium text-on-surface sm:text-4xl"
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.24em] text-brand-gold">
+            Event moments
+          </p>
+          <h2
+            id="celebrity-moments-title"
+            className="mt-3 text-center font-serif text-3xl font-medium text-on-surface sm:text-4xl"
+          >
+            Faces and moments to remember
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center leading-relaxed text-text-secondary">
+            Approved celebrity and event photographs will be added here with
+            confirmed captions.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            {['Portrait', 'Event moment', 'Event moment'].map((label, index) => (
+              <div
+                key={`${label}-${index}`}
+                className="flex aspect-[4/3] items-end border border-border-subtle bg-canvas-secondary p-5"
               >
-                Discover existing products
-              </h2>
-            </div>
-            <Link
-              href="/souvenirs"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-            >
-              Browse all products <ArrowRight className="h-4 w-4" />
-            </Link>
+                <span className="border-l-2 border-brand-gold pl-3 text-sm font-medium text-on-surface-variant">
+                  Approved {label.toLowerCase()} pending
+                </span>
+              </div>
+            ))}
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProducts.map((product) => (
+        </div>
+      </section>
+
+      <section
+        className="bg-canvas-primary px-5 py-16 sm:px-6 sm:py-20"
+        aria-labelledby="souvenirs-preview"
+      >
+        <div className="mx-auto max-w-[1200px]">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              Find your gift
+            </p>
+            <h2
+              id="souvenirs-preview"
+              className="mt-2 font-serif text-3xl font-medium text-on-surface sm:text-4xl"
+            >
+              Gifts for life’s moments
+            </h2>
+            <p className="mt-3 leading-relaxed text-text-secondary">
+              Explore thoughtful gifting for teams, celebrations, and every
+              moment worth remembering.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:min-h-[640px] lg:grid-cols-10 lg:grid-rows-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            {GIFT_COLLECTIONS.map((collection) => (
               <Link
-                key={product.slug}
-                href={souvenirProductHref(product)}
-                className="group overflow-hidden rounded-sm border border-border-subtle bg-canvas-primary transition-shadow duration-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                key={collection.title}
+                href={collection.href}
+                className={`group relative isolate flex min-h-[280px] flex-col justify-end overflow-hidden p-5 transition-shadow duration-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-6 ${collection.layout} ${collection.surface}`}
               >
-                <div className={`relative aspect-[4/3] ${product.pastelBg}`}>
-                  <SiteImage
-                    src={product.image}
-                    alt={product.title}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">
-                    {product.category}
-                  </p>
-                  <h3 className="mt-1 font-serif text-xl font-medium text-on-surface transition-colors group-hover:text-primary">
-                    {product.title}
-                  </h3>
-                </div>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-5 bottom-24 flex items-center justify-center border border-dashed border-current/30 px-4 text-center text-xs font-semibold uppercase tracking-[0.16em] opacity-70 sm:inset-6 sm:bottom-28"
+                >
+                  {collection.imagePlaceholder}
+                </span>
+                <span className="relative z-10">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] opacity-75">
+                    {collection.category}
+                  </span>
+                  <span className="mt-2 flex items-end justify-between gap-3">
+                    <span className="font-serif text-2xl font-medium sm:text-3xl">
+                      {collection.title}
+                    </span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="mb-1 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1"
+                    />
+                  </span>
+                  <span className="mt-3 inline-block border-b border-current/50 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em]">
+                    Explore collection
+                  </span>
+                </span>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="trusted-brands-title"
+        className="px-5 py-16 sm:px-6 sm:py-20"
+      >
+        <div className="mx-auto max-w-[1200px]">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.24em] text-brand-gold">
+            Trusted by
+          </p>
+          <h2
+            id="trusted-brands-title"
+            className="mt-3 text-center font-serif text-3xl font-medium text-on-surface sm:text-4xl"
+          >
+            Brands and partners
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-text-secondary">
+            Partner names and logos will appear here once approved for publication.
+          </p>
+          <div className="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
+            {[0, 1, 2, 3].map((slot) => (
+              <div
+                key={slot}
+                className="flex min-h-24 items-center justify-center border border-border-subtle px-3 text-center text-xs font-semibold uppercase tracking-wider text-text-secondary"
+              >
+                Approved partner logo pending
+              </div>
             ))}
           </div>
         </div>
