@@ -1,39 +1,56 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import HomeHeroCarousel from '@/components/HomeHeroCarousel';
+import SiteImage from '@/components/SiteImage';
+import StoryNumbers from '@/components/StoryNumbers';
 
 const GIFT_COLLECTIONS = [
   {
     title: 'Corporate Gifts',
     category: 'For teams and clients',
     href: '/souvenirs/corporate-gifting',
-    imagePlaceholder: 'Large corporate-gifting image placeholder',
+    image: '/images/home/corporate-gifts.webp',
+    alt: 'A corporate gift box with branded accessories and drinkware.',
     layout: 'sm:col-span-2 lg:col-span-6 lg:row-span-2 lg:min-h-[640px]',
-    surface: 'bg-primary text-inverse-on-surface',
   },
   {
     title: 'Wedding Gifts',
     category: 'For celebrations together',
     href: '/souvenirs',
-    imagePlaceholder: 'Wedding-gifting image placeholder',
+    image: '/images/home/wedding-gifts.webp',
+    alt: 'Decorative wedding favors with flowers and keepsake boxes.',
     layout: 'sm:col-span-2 lg:col-span-4',
-    surface: 'bg-pastel-warm-cream text-on-surface',
   },
   {
     title: 'Festive Gifts',
     category: 'For the season of giving',
     href: '/souvenirs?occasion=Festive%20%26%20Year-End',
-    imagePlaceholder: 'Festive-gifting image placeholder',
+    image: '/images/home/festive-gifts.webp',
+    alt: 'A festive gift hamper with sweets, nuts, and decorative packaging.',
     layout: 'lg:col-span-2',
-    surface: 'bg-pastel-sage text-on-surface',
   },
   {
     title: 'Gifts for Moments',
     category: 'For moments worth remembering',
     href: '/souvenirs',
-    imagePlaceholder: 'Occasion-gifting image placeholder',
+    image: '/images/home/moments-gifts.webp',
+    alt: 'Canvas bags arranged as thoughtful gifts for everyday moments.',
     layout: 'lg:col-span-2',
-    surface: 'bg-brand-sky text-on-surface',
+  },
+];
+
+const EVENT_MOMENTS = [
+  {
+    image: '/images/home/event-moments/stage-guest.webp',
+    alt: 'A guest in a bright pink outfit stands with an attendee at a stage event.',
+  },
+  {
+    image: '/images/home/event-moments/award-moment.webp',
+    alt: 'A guest holds an award during a stage event.',
+  },
+  {
+    image: '/images/home/event-moments/event-team.webp',
+    alt: 'Event participants pose together in front of a decorated stage.',
   },
 ];
 
@@ -43,43 +60,7 @@ export default function ParentHomeView() {
       <HomeHeroCarousel />
       <div aria-hidden="true" className="h-14 bg-canvas-primary sm:h-20" />
 
-      <section
-        aria-labelledby="story-numbers-title"
-        className="bg-primary px-5 py-16 text-inverse-on-surface sm:px-6 sm:py-20"
-      >
-        <div className="mx-auto max-w-[1200px]">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.24em] text-secondary-fixed-dim">
-            Memory Makers, by the numbers
-          </p>
-          <h2
-            id="story-numbers-title"
-            className="mt-3 text-center font-serif text-3xl font-medium sm:text-4xl"
-          >
-            Our story in numbers
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-primary-fixed">
-            Verified milestones will be added when the figures are confirmed.
-          </p>
-          <div className="mt-10 grid grid-cols-2 gap-0 border-y border-primary-fixed/25 sm:grid-cols-4">
-            {['Celebrations', 'Gifts', 'Places', 'Years'].map((label) => (
-              <div
-                key={label}
-                className="flex min-h-40 flex-col items-center justify-center border-b border-primary-fixed/25 px-4 py-8 text-center [&:nth-child(3)]:border-b-0 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"
-              >
-                <span className="font-serif text-4xl text-inverse-on-surface" aria-hidden="true">
-                  —
-                </span>
-                <span className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-secondary-fixed-dim">
-                  {label}
-                </span>
-                <span className="mt-2 text-sm text-primary-fixed">
-                  Figure to be confirmed
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <StoryNumbers />
 
       <section
         aria-labelledby="celebrity-moments-title"
@@ -95,20 +76,19 @@ export default function ParentHomeView() {
           >
             Faces and moments to remember
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center leading-relaxed text-text-secondary">
-            Approved celebrity and event photographs will be added here with
-            confirmed captions.
-          </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {['Portrait', 'Event moment', 'Event moment'].map((label, index) => (
-              <div
-                key={`${label}-${index}`}
-                className="flex aspect-[4/3] items-end border border-border-subtle bg-canvas-secondary p-5"
+            {EVENT_MOMENTS.map((item) => (
+              <figure
+                key={item.image}
+                className="relative aspect-[4/3] overflow-hidden border border-border-subtle bg-canvas-secondary"
               >
-                <span className="border-l-2 border-brand-gold pl-3 text-sm font-medium text-on-surface-variant">
-                  Approved {label.toLowerCase()} pending
-                </span>
-              </div>
+                <SiteImage
+                  src={item.image}
+                  alt={item.alt}
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </figure>
             ))}
           </div>
         </div>
@@ -139,14 +119,18 @@ export default function ParentHomeView() {
               <Link
                 key={collection.title}
                 href={collection.href}
-                className={`group relative isolate flex min-h-[280px] flex-col justify-end overflow-hidden p-5 transition-shadow duration-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-6 ${collection.layout} ${collection.surface}`}
+                className={`group relative isolate flex min-h-[280px] flex-col justify-end overflow-hidden bg-inverse-surface p-5 text-inverse-on-surface transition-shadow duration-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-6 ${collection.layout}`}
               >
+                <SiteImage
+                  src={collection.image}
+                  alt={collection.alt}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
                 <span
                   aria-hidden="true"
-                  className="absolute inset-5 bottom-24 flex items-center justify-center border border-dashed border-current/30 px-4 text-center text-xs font-semibold uppercase tracking-[0.16em] opacity-70 sm:inset-6 sm:bottom-28"
-                >
-                  {collection.imagePlaceholder}
-                </span>
+                  className="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/30 to-transparent"
+                />
                 <span className="relative z-10">
                   <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] opacity-75">
                     {collection.category}

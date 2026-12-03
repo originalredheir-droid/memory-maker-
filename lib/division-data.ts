@@ -5,8 +5,8 @@ export interface EventGalleryItem {
 }
 
 export const HOME_EVENT_IMAGE = {
-  image: '/images/events/home-event-team.webp',
-  alt: 'A group of people gathered onstage at an event programme.',
+  image: '/images/events/home-event-dsc-1451.webp',
+  alt: 'Event participants pose together in front of a decorated stage.',
 };
 
 export const EVENT_HERO_IMAGE = {

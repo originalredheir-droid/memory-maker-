@@ -140,17 +140,17 @@ export default function HeaderShell() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-brand-sky shadow-[0_1px_12px_rgba(3,65,35,0.08)] backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-50 bg-brand-sky shadow-[0_1px_12px_rgba(3,65,35,0.08)] backdrop-blur-xl">
         <div className="h-10 overflow-hidden bg-primary text-on-primary">
           <p className="sr-only">
             Pan-India delivery.
           </p>
-          <div className="overflow-hidden" aria-hidden="true">
-            <div className="pan-india-marquee-track">
+          <div className="h-full overflow-hidden" aria-hidden="true">
+            <div className="pan-india-marquee-track h-full items-center">
               {[0, 1].map((group) => (
                 <div
                   key={group}
-                  className="pan-india-marquee-group"
+                  className="pan-india-marquee-group h-full"
                   aria-hidden={group === 1 ? 'true' : undefined}
                 >
                   {Array.from({ length: 8 }, (_, item) => (

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { HOME_EVENT_IMAGE } from '@/lib/division-data';
 import SiteImage from '@/components/SiteImage';
 
@@ -17,11 +17,20 @@ const SLIDES = [
     alt: HOME_EVENT_IMAGE.alt,
     imagePosition: 'object-center',
   },
+  {
+    image: '/images/home/home-carousel.webp',
+    alt: 'A display of corporate gifts including bags, drinkware, stationery, and accessories.',
+    imagePosition: 'object-center',
+  },
+  {
+    image: '/images/home/souvenir-carousel.webp',
+    alt: 'A curated gift box with stationery, a mug, and accessories.',
+    imagePosition: 'object-center',
+  },
 ];
 
 export default function HomeHeroCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [autoRotateEnabled, setAutoRotateEnabled] = useState(false);
 
   useEffect(() => {
@@ -34,18 +43,14 @@ export default function HomeHeroCarousel() {
   }, []);
 
   useEffect(() => {
-    if (!autoRotateEnabled || isPaused) return;
+    if (!autoRotateEnabled) return;
 
     const intervalId = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % SLIDES.length);
     }, 4000);
 
     return () => window.clearInterval(intervalId);
-  }, [activeIndex, autoRotateEnabled, isPaused]);
-
-  const showPrevious = () =>
-    setActiveIndex((index) => (index - 1 + SLIDES.length) % SLIDES.length);
-  const showNext = () => setActiveIndex((index) => (index + 1) % SLIDES.length);
+  }, [activeIndex, autoRotateEnabled]);
 
   return (
     <section
@@ -75,7 +80,7 @@ export default function HomeHeroCarousel() {
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-r from-inverse-surface/90 via-inverse-surface/65 to-inverse-surface/15"
       />
-      <div className="relative mx-auto flex min-h-[560px] max-w-[1360px] items-center px-5 py-16 pb-24 sm:min-h-[640px] sm:px-10 sm:py-16 lg:px-12">
+      <div className="relative mx-auto flex min-h-[560px] max-w-[1360px] items-center px-5 py-16 sm:min-h-[640px] sm:px-10 lg:px-12">
         <div className="max-w-3xl text-inverse-on-surface">
           <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-secondary-fixed-dim">
             <span className="h-px w-10 bg-brand-gold" />
@@ -104,41 +109,6 @@ export default function HomeHeroCarousel() {
             </Link>
           </div>
         </div>
-      </div>
-      <div
-        role="group"
-        className="absolute bottom-4 right-4 flex items-center gap-1 rounded-sm bg-inverse-surface/80 p-1 text-inverse-on-surface backdrop-blur-sm sm:bottom-6 sm:right-6"
-        aria-label="Carousel controls"
-      >
-        <button
-          type="button"
-          onClick={showPrevious}
-          aria-label="Show previous slide"
-          className="flex h-10 w-10 items-center justify-center rounded-sm transition-colors hover:bg-inverse-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-fixed-dim"
-        >
-          <ChevronLeft className="h-5 w-5" />
-        </button>
-        <span className="min-w-12 text-center text-xs tabular-nums" aria-hidden="true">
-          {String(activeIndex + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
-        </span>
-        <button
-          type="button"
-          onClick={showNext}
-          aria-label="Show next slide"
-          className="flex h-10 w-10 items-center justify-center rounded-sm transition-colors hover:bg-inverse-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-fixed-dim"
-        >
-          <ChevronRight className="h-5 w-5" />
-        </button>
-        {autoRotateEnabled && (
-          <button
-            type="button"
-            onClick={() => setIsPaused((paused) => !paused)}
-            aria-label={isPaused ? 'Play automatic slides' : 'Pause automatic slides'}
-            className="flex h-10 w-10 items-center justify-center rounded-sm transition-colors hover:bg-inverse-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-fixed-dim"
-          >
-            {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-          </button>
-        )}
       </div>
     </section>
   );
