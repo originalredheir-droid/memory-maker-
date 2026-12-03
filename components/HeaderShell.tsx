@@ -143,20 +143,27 @@ export default function HeaderShell() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border-subtle bg-canvas-primary/95 shadow-[0_1px_12px_rgba(3,65,35,0.08)] backdrop-blur-xl">
         <div className="h-7 overflow-hidden bg-primary text-on-primary">
           <p className="sr-only">
-            Pan India. Souvenirs for every Moment. Memory Makers.
+            Pan-India delivery.
           </p>
           <div className="overflow-hidden" aria-hidden="true">
             <div className="pan-india-marquee-track">
-              <span className="pan-india-marquee-item whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.24em]">
-                Pan India <span className="mx-3 text-secondary-fixed-dim">✦</span>
-                Souvenirs for every Moment <span className="mx-3 text-secondary-fixed-dim">✦</span>
-                Memory Makers
-              </span>
-              <span className="pan-india-marquee-item whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.24em]">
-                Pan India <span className="mx-3 text-secondary-fixed-dim">✦</span>
-                Souvenirs for every Moment <span className="mx-3 text-secondary-fixed-dim">✦</span>
-                Memory Makers
-              </span>
+              {[0, 1].map((group) => (
+                <div
+                  key={group}
+                  className="pan-india-marquee-group"
+                  aria-hidden={group === 1 ? 'true' : undefined}
+                >
+                  {Array.from({ length: 8 }, (_, item) => (
+                    <span
+                      key={item}
+                      className="pan-india-marquee-item text-[10px] font-semibold uppercase tracking-[0.2em]"
+                    >
+                      PAN-INDIA DELIVERY
+                      <span className="ml-8 text-secondary-fixed-dim">✦</span>
+                    </span>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -261,11 +268,11 @@ export default function HeaderShell() {
           </button>
         </div>
 
-        <div className="flex h-16 items-center justify-between px-4 lg:hidden">
+        <div className="flex h-16 items-center justify-between bg-primary px-4 text-on-primary lg:hidden">
           <Link
             href="/"
             aria-label="Memory Makers home"
-            className="flex items-center gap-2 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="flex items-center gap-2 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed-dim"
           >
             <Image
               src="/memory-makers-logo.jpeg"
@@ -276,7 +283,7 @@ export default function HeaderShell() {
               sizes="40px"
               className="h-10 w-10 rounded object-cover"
             />
-            <span className="font-serif text-[15px] font-semibold text-primary">
+            <span className="font-serif text-[15px] font-semibold text-on-primary">
               Memory Makers
             </span>
           </Link>
@@ -285,7 +292,7 @@ export default function HeaderShell() {
               type="button"
               aria-label="Search catalogue"
               onClick={openCatalogueSearch}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface hover:bg-canvas-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-fixed-dim"
             >
               <Search className="h-5 w-5" />
             </button>
@@ -295,7 +302,7 @@ export default function HeaderShell() {
               aria-expanded={drawerOpen}
               aria-controls={drawerOpen ? 'main-navigation-drawer' : undefined}
               onClick={() => setDrawerOpen((open) => !open)}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-on-surface hover:bg-canvas-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-fixed-dim"
             >
               {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

@@ -112,12 +112,21 @@
   animation: pan-india-marquee 30s linear infinite;
 }
 
-.pan-india-marquee-item {
+.pan-india-marquee-group {
   display: flex;
-  width: 100vw;
-  flex: 0 0 100vw;
+  flex: 0 0 max-content;
+  min-width: 100vw;
   align-items: center;
-  justify-content: center;
+  justify-content: space-around;
+  gap: 2rem;
+  padding: 0 1.5rem;
+}
+
+.pan-india-marquee-item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -136,7 +145,20 @@
     justify-content: center;
   }
 
-  .pan-india-marquee-item + .pan-india-marquee-item {
+  .pan-india-marquee-group {
+    width: 100%;
+    min-width: 0;
+    flex-basis: 100%;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .pan-india-marquee-item:not(:first-child) {
+    display: none;
+  }
+
+  .pan-india-marquee-group + .pan-india-marquee-group {
     display: none;
   }
 }
