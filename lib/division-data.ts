@@ -67,6 +67,9 @@ const EXCLUDED_EVENT_GALLERY_IDS = new Set([
   'event-34',
   'event-39',
   'event-40',
+  'event-added-03',
+  'event-added-12',
+  'event-added-14',
 ]);
 
 const ADDITIONAL_EVENT_GALLERY_ALTS = [
@@ -107,7 +110,7 @@ export const EVENT_GALLERY: EventGalleryItem[] = [
       image: `/images/events/gallery/event-added-${number}.webp`,
       alt,
     };
-  }),
+  }).filter((item) => !EXCLUDED_EVENT_GALLERY_IDS.has(item.id)),
 ];
 
 export interface SocialWorkInitiative {

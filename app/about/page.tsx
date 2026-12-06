@@ -4,7 +4,7 @@ import { AboutMemoryMakersView } from '@/components/DivisionViews';
 export const metadata: Metadata = {
   title: 'About Memory Makers',
   description:
-    'Learn about the three divisions represented on the Memory Makers website.',
+    'Discover the story behind Memory Makers, with details about souvenirs and events.',
   alternates: { canonical: '/about' },
 };
 
