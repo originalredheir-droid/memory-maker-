@@ -42,9 +42,8 @@ export default async function ContactPage({
             Contact Memory Makers
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-text-secondary">
-            Public contact details and company information will be added when
-            you provide them. This form is not connected; messages are not sent
-            or stored.
+            Reach Memory Makers in Bhopal by email or phone. This form is not
+            connected; messages entered here are not sent or stored.
           </p>
           {params.eventType && (
             <p className="mx-auto mt-4 inline-flex border border-brand-gold/40 bg-canvas-secondary px-4 py-2 text-sm text-on-surface">
@@ -77,26 +76,46 @@ export default async function ContactPage({
               Visit &amp; connect
             </p>
             <h2 className="mt-2 font-serif text-2xl sm:text-3xl">
-              Contact details
+              Memory Makers
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-inverse-on-surface/90">
-              The public contact information you provide will be placed here.
+              Contact our team or visit us in Bhopal.
             </p>
             <dl className="mt-7 divide-y divide-inverse-on-surface/20 border-y border-inverse-on-surface/20">
-              {['Email', 'Phone', 'Address'].map((label) => (
-                <div key={label} className="py-4">
-                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary-fixed-dim">
-                    {label}
-                  </dt>
-                  <dd className="mt-1 text-sm text-inverse-on-surface/90">
-                    Details to be provided
-                  </dd>
-                </div>
-              ))}
+              <div className="py-4">
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary-fixed-dim">
+                  Email
+                </dt>
+                <dd className="mt-1 text-sm text-inverse-on-surface/90">
+                  <a
+                    href="mailto:Memorymakersbpl@gmail.com"
+                    className="break-all underline-offset-4 hover:underline"
+                  >
+                    Memorymakersbpl@gmail.com
+                  </a>
+                </dd>
+              </div>
+              <div className="py-4">
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary-fixed-dim">
+                  Phone
+                </dt>
+                <dd className="mt-1 text-sm text-inverse-on-surface/90">
+                  <a href="tel:+917000016941" className="underline-offset-4 hover:underline">
+                    7000016941
+                  </a>
+                </dd>
+              </div>
+              <div className="py-4">
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary-fixed-dim">
+                  Address
+                </dt>
+                <dd className="mt-1 text-sm not-italic leading-relaxed text-inverse-on-surface/90">
+                  Maa Parvati Nagar, Kolar Road
+                  <br />
+                  Bhopal, Madhya Pradesh
+                </dd>
+              </div>
             </dl>
-            <div className="mt-6 border border-dashed border-inverse-on-surface/30 p-5 text-sm text-inverse-on-surface/80">
-              Location or map placeholder
-            </div>
           </aside>
         </div>
       </div>

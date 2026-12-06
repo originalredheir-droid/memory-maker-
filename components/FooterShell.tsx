@@ -225,7 +225,8 @@ export default function FooterShell() {
             <div className="flex flex-col space-y-2 pb-3 pl-2 text-sm text-primary-fixed">
               <Link href="/contact">Contact Us</Link>
               <Link href="/request-a-quote">Request a Quote</Link>
-              <p className="pt-1 text-xs text-primary-fixed">Contact details will be added when confirmed.</p>
+              <a href="mailto:Memorymakersbpl@gmail.com">Memorymakersbpl@gmail.com</a>
+              <a href="tel:+917000016941">7000016941</a>
             </div>
           </details>
         </div>

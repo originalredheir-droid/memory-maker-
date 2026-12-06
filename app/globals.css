@@ -130,6 +130,35 @@
   white-space: nowrap;
 }
 
+.client-logo-marquee {
+  overflow: hidden;
+}
+
+.client-logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pan-india-marquee 30s linear infinite;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.client-logo-marquee-group {
+  display: flex;
+  flex: 0 0 max-content;
+  align-items: center;
+  gap: 3rem;
+  padding: 0 1.5rem;
+  list-style: none;
+}
+
+.client-logo-marquee-item {
+  display: flex;
+  flex: 0 0 9rem;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -160,6 +189,26 @@
   }
 
   .pan-india-marquee-group + .pan-india-marquee-group {
+    display: none;
+  }
+
+  .client-logo-marquee-track {
+    width: 100%;
+    animation: none;
+    justify-content: center;
+  }
+
+  .client-logo-marquee-group {
+    width: 100%;
+    min-width: 0;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .client-logo-marquee-group[aria-hidden='true'] {
     display: none;
   }
 }

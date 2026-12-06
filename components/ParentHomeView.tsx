@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 import HomeHeroCarousel from '@/components/HomeHeroCarousel';
 import SiteImage from '@/components/SiteImage';
 import StoryNumbers from '@/components/StoryNumbers';
@@ -52,6 +53,21 @@ const EVENT_MOMENTS = [
     image: '/images/home/event-moments/event-team.webp',
     alt: 'Event participants pose together in front of a decorated stage.',
   },
+];
+
+const CLIENT_LOGOS = [
+  { name: 'REC', image: '/images/clients/REC_logo.svg' },
+  { name: 'Chhattisgarh', image: '/images/clients/CHHATISGARLOGO.svg' },
+  {
+    name: 'Madhya Pradesh Tourism',
+    image: '/images/clients/Madhya Pradesh Tourism Logo Vector.svg',
+  },
+  { name: 'Indian Oil', image: '/images/clients/Indian_Oil_Logo.svg' },
+  { name: 'BSNL', image: '/images/clients/BSNL_logo_with_slogan.svg' },
+  { name: 'LIC', image: '/images/clients/LIC.svg' },
+  { name: 'Dabur', image: '/images/clients/Dabur-Logo.wine.svg' },
+  { name: 'Airtel', image: '/images/clients/Bharti_Airtel_Logo.svg' },
+  { name: 'Coca-Cola', image: '/images/clients/Coca-Cola_logo.svg' },
 ];
 
 export default function ParentHomeView() {
@@ -168,18 +184,37 @@ export default function ParentHomeView() {
           >
             Brands and partners
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-text-secondary">
-            Partner names and logos will appear here once approved for publication.
-          </p>
-          <div className="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
-            {[0, 1, 2, 3].map((slot) => (
-              <div
-                key={slot}
-                className="flex min-h-24 items-center justify-center border border-border-subtle px-3 text-center text-xs font-semibold uppercase tracking-wider text-text-secondary"
-              >
-                Approved partner logo pending
-              </div>
-            ))}
+          <div
+            role="group"
+            aria-label="Client brands"
+            className="client-logo-marquee mt-8"
+          >
+            <div className="client-logo-marquee-track">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  aria-hidden={copy === 1 ? true : undefined}
+                  className="client-logo-marquee-group"
+                >
+                  {CLIENT_LOGOS.map((logo) => (
+                    <div
+                      key={logo.name}
+                      className="client-logo-marquee-item"
+                    >
+                      <Image
+                        src={logo.image}
+                        alt={copy === 0 ? logo.name : ''}
+                        width={160}
+                        height={72}
+                        sizes="160px"
+                        aria-hidden={copy === 1 ? true : undefined}
+                        className="h-14 w-36 object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

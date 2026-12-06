@@ -6,7 +6,7 @@ const STORY_METRICS = [
   { label: 'Celebrations', value: 1100 },
   { label: 'Gifts', value: 5000 },
   { label: 'Places', value: 120 },
-  { label: 'Years', value: 17 },
+  { label: 'Years', value: 8 },
 ];
 
 export default function StoryNumbers() {
