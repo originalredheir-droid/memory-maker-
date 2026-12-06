@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { SocialWorkView } from '@/components/DivisionViews';
 
 export const metadata: Metadata = {
-  title: 'Social Work | Memory Makers',
-  description: 'The dedicated Social Work experience from Memory Makers.',
+  title: 'Shubh Shree Seva Samiti | Social Work | Memory Makers',
+  description:
+    'Learn about Shubh Shree Seva Samiti’s work in education, women’s empowerment, community development, and social welfare.',
   alternates: { canonical: '/social-work' },
 };
 

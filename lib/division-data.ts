@@ -126,5 +126,42 @@ export interface SocialWorkGalleryItem {
   caption: string;
 }
 
-export const SOCIAL_WORK_INITIATIVES: SocialWorkInitiative[] = [];
+export const SOCIAL_WORK_INITIATIVES: SocialWorkInitiative[] = [
+  {
+    id: 'child-education',
+    title: 'Child Education & Development',
+    summary:
+      'Promoting quality education, learning opportunities, awareness, and holistic development for children, especially those from underprivileged backgrounds.',
+  },
+  {
+    id: 'women-empowerment',
+    title: 'Women Empowerment',
+    summary:
+      'Supporting skill development, vocational training, awareness, livelihood opportunities, and financial independence for women.',
+  },
+  {
+    id: 'community-development',
+    title: 'Social Welfare & Community Development',
+    summary:
+      'Organizing social awareness campaigns, community outreach, health and hygiene activities, and initiatives focused on community welfare.',
+  },
+  {
+    id: 'skill-development',
+    title: 'Skill Development & Livelihood Promotion',
+    summary:
+      'Encouraging skill enhancement, vocational education, employment-oriented training, and sustainable livelihoods.',
+  },
+  {
+    id: 'institutional-projects',
+    title: 'Government & Non-Government Projects',
+    summary:
+      'Participating in institutional projects, social development assignments, welfare schemes, and government and non-government tenders.',
+  },
+  {
+    id: 'awareness-activities',
+    title: 'Awareness & Social Activities',
+    summary:
+      'Conducting social campaigns, educational activities, workshops, seminars, and community engagement to promote awareness.',
+  },
+];
 export const SOCIAL_WORK_GALLERY: SocialWorkGalleryItem[] = [];
