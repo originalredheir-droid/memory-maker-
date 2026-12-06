@@ -27,7 +27,7 @@ export default function FooterShell() {
         <div className="hidden md:grid grid-cols-2 lg:grid-cols-5 gap-6 pb-10">
           <div className="flex flex-col gap-4 lg:col-span-2">
             <Image
-              src="/memory-makers-logo.jpeg"
+              src="/images/brand/memory-makers-logo.jpeg"
               alt="Memory Makers — Souvenirs for every Moment"
               width={1582}
               height={1600}
@@ -174,7 +174,7 @@ export default function FooterShell() {
         <div className="md:hidden space-y-2 pb-6">
           <div className="mb-5 flex flex-col items-center text-center">
             <Image
-              src="/memory-makers-logo.jpeg"
+              src="/images/brand/memory-makers-logo.jpeg"
               alt="Memory Makers — Souvenirs for every Moment"
               width={1582}
               height={1600}

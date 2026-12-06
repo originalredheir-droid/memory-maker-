@@ -172,7 +172,7 @@ export default function HeaderShell() {
             className="flex shrink-0 items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             <Image
-              src="/memory-makers-logo.jpeg"
+              src="/images/brand/memory-makers-logo.jpeg"
               alt=""
               width={1582}
               height={1600}
@@ -272,7 +272,7 @@ export default function HeaderShell() {
             className="flex items-center gap-2 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-fixed-dim"
           >
             <Image
-              src="/memory-makers-logo.jpeg"
+              src="/images/brand/memory-makers-logo.jpeg"
               alt=""
               width={1582}
               height={1600}

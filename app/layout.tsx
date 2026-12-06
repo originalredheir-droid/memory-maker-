@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/memory-makers-social-share.png',
+        url: '/images/brand/memory-makers-social-share.png',
         width: 1200,
         height: 630,
         alt: 'Memory Makers: souvenirs, events, and social work',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'Memory Makers | Souvenirs, Events & Social Work',
     description:
       'Discover corporate gifts and souvenirs, event services, and community work from Memory Makers in Bhopal, India.',
-    images: ['/images/memory-makers-social-share.png'],
+    images: ['/images/brand/memory-makers-social-share.png'],
   },
 };
 
@@ -55,7 +55,7 @@ const structuredData = {
       '@id': 'https://memorymakers.solutions/#organization',
       name: 'Memory Makers',
       url: 'https://memorymakers.solutions',
-      logo: 'https://memorymakers.solutions/memory-makers-logo.jpeg',
+      logo: 'https://memorymakers.solutions/images/brand/memory-makers-logo.jpeg',
       email: 'Memorymakersbpl@gmail.com',
       telephone: '+91-7000016941',
       address: {

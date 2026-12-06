@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 const SOCIAL_IMAGE = {
-  url: '/images/memory-makers-social-share.png',
+  url: '/images/brand/memory-makers-social-share.png',
   width: 1200,
   height: 630,
 };
