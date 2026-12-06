@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { ArrowRight, Image as ImageIcon } from 'lucide-react';
-import ContactForm from '@/components/ContactForm';
 import SiteImage from '@/components/SiteImage';
 import {
   EVENT_HERO_IMAGE,
@@ -240,8 +239,37 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
   if (page === 'contact') {
     return (
       <div className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
-        <PageIntro eyebrow="Social Work" title="Contact" description="This contact form is not yet connected to a submission service. Messages entered here will not be sent." />
-        <ContactForm division="Social Work" />
+        <PageIntro
+          eyebrow="Social Work"
+          title="Contact"
+          description="Please use the contact details below to get in touch."
+        />
+        <div className="mt-8 border-t border-border-subtle pt-8">
+          <dl className="divide-y divide-border-subtle">
+            <div className="py-4">
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Email</dt>
+              <dd className="mt-1 text-sm text-on-surface">
+                <a href="mailto:Memorymakersbpl@gmail.com" className="break-all underline-offset-4 hover:underline">
+                  Memorymakersbpl@gmail.com
+                </a>
+              </dd>
+            </div>
+            <div className="py-4">
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Phone</dt>
+              <dd className="mt-1 text-sm text-on-surface">
+                <a href="tel:+917000016941" className="underline-offset-4 hover:underline">7000016941</a>
+              </dd>
+            </div>
+            <div className="py-4">
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Address</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-on-surface">
+                Maa Parvati Nagar, Kolar Road
+                <br />
+                Bhopal, Madhya Pradesh
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
     );
   }
