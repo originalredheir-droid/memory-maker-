@@ -26,7 +26,7 @@ export default async function ContactPage({
       </nav>
       <div className="mx-auto max-w-[1200px] px-6 pb-16 sm:pb-20">
         <header className="py-8 text-center sm:py-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-pink">
             Get in touch
           </p>
           <h1 className="mt-3 font-serif text-4xl font-medium text-on-surface sm:text-6xl">
@@ -36,7 +36,7 @@ export default async function ContactPage({
             Reach Memory Makers in Bhopal by email or phone.
           </p>
           {params.eventType && (
-            <p className="mx-auto mt-4 inline-flex border border-brand-gold/40 bg-canvas-secondary px-4 py-2 text-sm text-on-surface">
+            <p className="mx-auto mt-4 inline-flex border border-brand-pink/40 bg-canvas-secondary px-4 py-2 text-sm text-on-surface">
               Event category selected: <span className="ml-1 font-semibold">{params.eventType}</span>
             </p>
           )}

@@ -11,13 +11,12 @@ export const metadata: Metadata = {
 export default async function SouvenirsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; occasion?: string; q?: string }>;
+  searchParams: Promise<{ category?: string; q?: string }>;
 }) {
   const params = await searchParams;
   return (
     <CatalogueView
       initialCategory={params.category ?? ''}
-      initialOccasion={params.occasion ?? ''}
       initialSearch={params.q ?? ''}
       pageTitle="Souvenirs & Custom Merchandise"
       pageBreadcrumb="Souvenirs"

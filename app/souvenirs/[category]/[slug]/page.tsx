@@ -24,7 +24,7 @@ export async function generateMetadata({
 
   return {
     title: `${product.title} | Souvenirs | Memory Makers`,
-    description: product.description,
+    description: `${product.title} from Memory Makers Souvenirs. Enquire on WhatsApp.`,
     alternates: { canonical: souvenirProductHref(product) },
   };
 }

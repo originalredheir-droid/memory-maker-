@@ -24,7 +24,7 @@ export default function TrustedBrands() {
       className="px-5 py-16 sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-[1200px]">
-        <p className="text-center text-xs font-semibold uppercase tracking-[0.24em] text-brand-gold">
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.24em] text-brand-pink">
           Trusted by
         </p>
         <h2

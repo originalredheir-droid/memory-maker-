@@ -83,7 +83,7 @@ export default function HomeHeroCarousel() {
       <div className="relative mx-auto flex min-h-[560px] max-w-[1360px] items-center px-5 py-16 sm:min-h-[640px] sm:px-10 lg:px-12">
         <div className="max-w-3xl text-inverse-on-surface">
           <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-secondary-fixed-dim">
-            <span className="h-px w-10 bg-brand-gold" />
+            <span className="h-px w-10 bg-brand-pink" />
             Memory Makers
           </p>
           <h1 className="mt-5 max-w-3xl font-serif text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">

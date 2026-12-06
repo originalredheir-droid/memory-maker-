@@ -5,7 +5,7 @@ import { useState } from 'react';
 export default function ContactForm({
   division = 'Memory Makers',
   reference,
-  className = 'mt-8 space-y-5 rounded-2xl border border-brand-gold/30 bg-canvas-secondary p-6 shadow-sm sm:p-8',
+  className = 'mt-8 space-y-5 rounded-2xl border border-brand-pink/30 bg-canvas-secondary p-6 shadow-sm sm:p-8',
 }: {
   division?: string;
   reference?: string;

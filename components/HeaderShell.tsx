@@ -108,10 +108,7 @@ export default function HeaderShell() {
       products: PRODUCTS.filter(
         (product) =>
           product.title.toLowerCase().includes(query) ||
-          product.category.toLowerCase().includes(query) ||
-          product.material.toLowerCase().includes(query) ||
-          product.sku.toLowerCase().includes(query) ||
-          product.description.toLowerCase().includes(query)
+          product.category.toLowerCase().includes(query)
       ).slice(0, 6),
       cases: CASE_STUDIES.filter(
         (item) =>
@@ -203,7 +200,7 @@ export default function HeaderShell() {
                 aria-current={isActive('/souvenirs') ? 'page' : undefined}
                 className={`rounded-sm border-b-2 px-1 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isActive('/souvenirs')
-                    ? 'border-brand-gold text-primary'
+                    ? 'border-brand-pink text-primary'
                     : 'border-transparent text-on-surface-variant hover:text-primary'
                 }`}
               >
@@ -242,7 +239,7 @@ export default function HeaderShell() {
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 className={`whitespace-nowrap rounded-sm border-b-2 px-1 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isActive(item.href)
-                    ? 'border-brand-gold text-primary'
+                    ? 'border-brand-pink text-primary'
                     : 'border-transparent text-on-surface-variant hover:text-primary'
                 }`}
               >
@@ -472,14 +469,8 @@ export default function HeaderShell() {
                           <SiteImage src={product.image} alt={product.title} sizes="56px" />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs text-text-secondary">
-                            {product.category} · {product.sku}
-                          </p>
                           <p className="truncate text-sm font-semibold text-on-surface">
                             {product.title}
-                          </p>
-                          <p className="text-xs font-medium text-primary">
-                            MOQ {product.moq} · {product.leadLabel}
                           </p>
                         </div>
                       </Link>

@@ -115,7 +115,7 @@ export default function DigitalCatalogueView() {
           <div className="grid grid-cols-12 gap-8 items-end">
             <div className="col-span-12 lg:col-span-8 flex flex-col gap-5">
               <div className="flex items-center gap-3">
-                <span className="h-px w-9 bg-brand-gold" />
+                <span className="h-px w-9 bg-brand-pink" />
                 <span className="text-[12px] font-semibold uppercase tracking-widest text-primary">
                   2025 Edition · Interactive Lookbook
                 </span>

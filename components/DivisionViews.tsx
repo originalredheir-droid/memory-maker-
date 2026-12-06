@@ -38,14 +38,14 @@ export function AboutMemoryMakersView() {
             We capture special moments, create beautiful experiences, and turn
             them into memories to cherish.
           </p>
-          <div aria-hidden="true" className="mx-auto mt-10 h-px w-20 bg-brand-gold" />
+          <div aria-hidden="true" className="mx-auto mt-10 h-px w-20 bg-brand-pink" />
         </div>
       </section>
 
       <section className="px-6 py-16 sm:px-10 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <header>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-pink">
               Our story
             </p>
             <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-on-surface sm:text-5xl">
@@ -70,7 +70,7 @@ export function AboutMemoryMakersView() {
       <section className="border-y border-border-subtle bg-canvas-secondary px-6 py-16 sm:px-10 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-pink">
               Souvenirs &amp; gifts
             </p>
             <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-on-surface sm:text-5xl">
@@ -84,12 +84,12 @@ export function AboutMemoryMakersView() {
             </p>
             <Link
               href="/souvenirs"
-              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-brand-gold"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-brand-pink"
             >
               Explore the Souvenirs catalogue <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="flex flex-col justify-center border-l-2 border-brand-gold py-2 pl-6 sm:pl-10">
+          <div className="flex flex-col justify-center border-l-2 border-brand-pink py-2 pl-6 sm:pl-10">
             <p className="font-serif text-3xl leading-snug text-on-surface sm:text-4xl">
               “Because moments may pass, but memories and the gifts that remind
               us of them last forever.”
@@ -105,7 +105,7 @@ export function AboutMemoryMakersView() {
         <div className="mx-auto max-w-[1200px]">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <header>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-pink">
                 Events
               </p>
               <h2 className="mt-4 font-serif text-4xl font-medium leading-tight text-on-surface sm:text-5xl">
@@ -121,7 +121,7 @@ export function AboutMemoryMakersView() {
               </p>
               <Link
                 href="/events"
-                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-brand-gold"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-brand-pink"
               >
                 Explore event moments <ArrowRight className="h-4 w-4" />
               </Link>

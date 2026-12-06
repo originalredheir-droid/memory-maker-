@@ -28,7 +28,7 @@ export default async function SouvenirCategoryPage({
   searchParams,
 }: {
   params: Promise<{ category: string }>;
-  searchParams: Promise<{ occasion?: string; q?: string }>;
+  searchParams: Promise<{ q?: string }>;
 }) {
   const [{ category: slug }, query] = await Promise.all([params, searchParams]);
   const category = categoryBySlug(slug);
@@ -37,7 +37,6 @@ export default async function SouvenirCategoryPage({
   return (
     <CatalogueView
       initialCategory={category.label}
-      initialOccasion={query.occasion ?? ''}
       initialSearch={query.q ?? ''}
       pageTitle={category.label}
       pageBreadcrumb={`Souvenirs / ${category.label}`}
