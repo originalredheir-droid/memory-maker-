@@ -1,12 +1,11 @@
-import type { Metadata } from 'next';
 import { EventsView } from '@/components/DivisionViews';
+import { createPageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = {
-  title: 'Events | Memory Makers',
-  description:
-    'Explore the Events division of Memory Makers and its event categories.',
-  alternates: { canonical: '/events' },
-};
+export const metadata = createPageMetadata(
+  'Events | Memory Makers',
+  'Explore event planning and production by Memory Makers in Bhopal, from corporate gatherings to celebrations and live events.',
+  '/events'
+);
 
 export default function EventsPage() {
   return <EventsView />;

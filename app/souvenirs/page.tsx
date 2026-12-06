@@ -1,12 +1,11 @@
-import type { Metadata } from 'next';
 import CatalogueView from '@/components/CatalogueView';
+import { createPageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = {
-  title: 'Souvenirs Catalogue | Memory Makers',
-  description:
-    'Browse the Memory Makers Souvenirs catalogue, including categories and product details.',
-  alternates: { canonical: '/souvenirs' },
-};
+export const metadata = createPageMetadata(
+  'Corporate Gifts & Souvenirs | Memory Makers',
+  'Explore corporate gifts, custom merchandise, and souvenirs from Memory Makers. Browse the catalogue and enquire about products.',
+  '/souvenirs'
+);
 
 export default async function SouvenirsPage({
   searchParams,

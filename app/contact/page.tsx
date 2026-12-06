@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import { createPageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = {
-  title: 'Contact Memory Makers',
-  description: 'Contact Memory Makers about Souvenirs, Events, or Social Work.',
-  alternates: { canonical: '/contact' },
-};
+export const metadata = createPageMetadata(
+  'Contact Memory Makers',
+  'Contact Memory Makers in Bhopal about corporate gifts, custom souvenirs, event services, or community work.',
+  '/contact'
+);
 
 export default async function ContactPage({
   searchParams,

@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
+import { createPageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = {
-  title: 'Request a Quote | Memory Makers',
-  description: 'Submit a product or project enquiry to Memory Makers.',
-  alternates: { canonical: '/request-a-quote' },
-};
+export const metadata = createPageMetadata(
+  'Request a Quote | Memory Makers',
+  'Enquire about corporate gifts, souvenirs, or custom merchandise from Memory Makers in Bhopal.',
+  '/request-a-quote'
+);
 
 export default async function RequestQuotePage({
   searchParams,

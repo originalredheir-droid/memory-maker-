@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
 import DigitalCatalogueView from '@/components/DigitalCatalogueView';
+import { createPageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = {
-  title: 'Digital Catalogue | Memory Makers',
-  description: 'Browse the Memory Makers digital product catalogue.',
-  alternates: { canonical: '/digital-catalogue' },
-};
+export const metadata = createPageMetadata(
+  'Digital Catalogue | Memory Makers',
+  'Browse the Memory Makers digital catalogue for corporate gifts, souvenirs, and custom merchandise.',
+  '/digital-catalogue'
+);
 
 export default function DigitalCataloguePage() {
   return <DigitalCatalogueView />;

@@ -19,29 +19,76 @@ const sourceSans = Source_Sans_3({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://memorymakers.solutions'),
+  applicationName: 'Memory Makers',
   title: 'Memory Makers | Souvenirs, Events & Social Work',
   description:
-    'Explore Memory Makers through its Souvenirs, Events, and Social Work divisions.',
+    'Discover corporate gifts and souvenirs, event services, and community work from Memory Makers in Bhopal, India.',
   openGraph: {
     title: 'Memory Makers | Souvenirs, Events & Social Work',
-    description: 'Explore the three divisions of Memory Makers.',
+    description:
+      'Discover corporate gifts and souvenirs, event services, and community work from Memory Makers in Bhopal, India.',
     siteName: 'Memory Makers',
     type: 'website',
+    images: [
+      {
+        url: '/images/memory-makers-social-share.png',
+        width: 1200,
+        height: 630,
+        alt: 'Memory Makers: souvenirs, events, and social work',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Memory Makers | Souvenirs, Events & Social Work',
-    description: 'Explore the three divisions of Memory Makers.',
+    description:
+      'Discover corporate gifts and souvenirs, event services, and community work from Memory Makers in Bhopal, India.',
+    images: ['/images/memory-makers-social-share.png'],
   },
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://memorymakers.solutions/#organization',
+      name: 'Memory Makers',
+      url: 'https://memorymakers.solutions',
+      logo: 'https://memorymakers.solutions/memory-makers-logo.jpeg',
+      email: 'Memorymakersbpl@gmail.com',
+      telephone: '+91-7000016941',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Bhopal',
+        addressRegion: 'Madhya Pradesh',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://memorymakers.solutions/#website',
+      url: 'https://memorymakers.solutions',
+      name: 'Memory Makers',
+      publisher: { '@id': 'https://memorymakers.solutions/#organization' },
+      inLanguage: 'en-IN',
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${sourceSans.variable}`}>
+    <html lang="en-IN" className={`${playfair.variable} ${sourceSans.variable}`}>
       <body
         suppressHydrationWarning
         className="bg-canvas-primary font-sans text-on-surface antialiased selection:bg-pastel-peach"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
+        />
         <AppShell>{children}</AppShell>
       </body>
     </html>

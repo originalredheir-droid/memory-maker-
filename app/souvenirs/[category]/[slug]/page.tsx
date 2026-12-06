@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import ProductDetailView from '@/components/ProductDetailView';
 import { PRODUCTS } from '@/lib/catalog-data';
 import { souvenirProductHref } from '@/lib/catalog-routes';
+import { createPageMetadata } from '@/lib/page-metadata';
 
 export function generateStaticParams() {
   return PRODUCTS.map((product) => ({
@@ -22,11 +23,11 @@ export async function generateMetadata({
   );
   if (!product) notFound();
 
-  return {
-    title: `${product.title} | Souvenirs | Memory Makers`,
-    description: `${product.title} from Memory Makers Souvenirs. Enquire on WhatsApp.`,
-    alternates: { canonical: souvenirProductHref(product) },
-  };
+  return createPageMetadata(
+    `${product.title} | Souvenirs | Memory Makers`,
+    `${product.title} from Memory Makers Souvenirs. Enquire on WhatsApp.`,
+    souvenirProductHref(product)
+  );
 }
 
 export default async function SouvenirProductPage({

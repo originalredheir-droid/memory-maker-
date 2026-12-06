@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
 import OurWorkView from '@/components/OurWorkView';
+import { createPageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = {
-  title: 'Our Work | Memory Makers',
-  description: 'Explore work presented by Memory Makers.',
-  alternates: { canonical: '/our-work' },
-};
+export const metadata = createPageMetadata(
+  'Our Work | Memory Makers',
+  'See selected event moments and gifting work from Memory Makers.',
+  '/our-work'
+);
 
 export default function OurWorkPage() {
   return <OurWorkView />;

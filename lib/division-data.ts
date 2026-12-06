@@ -131,37 +131,165 @@ export const SOCIAL_WORK_INITIATIVES: SocialWorkInitiative[] = [
     id: 'child-education',
     title: 'Child Education & Development',
     summary:
-      'Promoting quality education, learning opportunities, awareness, and holistic development for children, especially those from underprivileged backgrounds.',
+      'Learning activities and support that help children build confidence and new skills.',
   },
   {
     id: 'women-empowerment',
     title: 'Women Empowerment',
     summary:
-      'Supporting skill development, vocational training, awareness, livelihood opportunities, and financial independence for women.',
+      'Creating opportunities for women through skill-building, awareness, and livelihood support.',
   },
   {
     id: 'community-development',
     title: 'Social Welfare & Community Development',
     summary:
-      'Organizing social awareness campaigns, community outreach, health and hygiene activities, and initiatives focused on community welfare.',
+      'Working with local people on outreach, awareness, health, and community welfare.',
   },
   {
     id: 'skill-development',
     title: 'Skill Development & Livelihood Promotion',
     summary:
-      'Encouraging skill enhancement, vocational education, employment-oriented training, and sustainable livelihoods.',
+      'Practical training and livelihood opportunities for people in the community.',
   },
   {
     id: 'institutional-projects',
     title: 'Government & Non-Government Projects',
     summary:
-      'Participating in institutional projects, social development assignments, welfare schemes, and government and non-government tenders.',
+      'Taking part in social development work with government and non-government partners.',
   },
   {
     id: 'awareness-activities',
     title: 'Awareness & Social Activities',
     summary:
-      'Conducting social campaigns, educational activities, workshops, seminars, and community engagement to promote awareness.',
+      'Community conversations, workshops, and activities that share useful information.',
   },
 ];
-export const SOCIAL_WORK_GALLERY: SocialWorkGalleryItem[] = [];
+
+export const SOCIAL_WORK_GALLERY: SocialWorkGalleryItem[] = [
+  {
+    id: 'community-outreach-01',
+    image: '/images/social-work/gallery/story-01.webp',
+    alt: 'Neighbours gather during an outdoor community outreach activity.',
+    caption: 'Neighbours gather during an outreach activity.',
+  },
+  {
+    id: 'community-event-02',
+    image: '/images/social-work/gallery/story-02.webp',
+    alt: 'A mother and child at a community event.',
+    caption: 'A family joins a community gathering.',
+  },
+  {
+    id: 'community-event-03',
+    image: '/images/social-work/gallery/story-03.webp',
+    alt: 'Families gather around a child during a community celebration.',
+    caption: 'Families come together for a celebration.',
+  },
+  {
+    id: 'community-celebration-04',
+    image: '/images/social-work/gallery/story-04.webp',
+    alt: 'A child celebrates with neighbours gathered around a cake.',
+    caption: 'A moment of celebration with the community.',
+  },
+  {
+    id: 'learning-materials-05',
+    image: '/images/social-work/gallery/story-05.webp',
+    alt: 'Children receive books during an education outreach activity.',
+    caption: 'Books are shared with children.',
+  },
+  {
+    id: 'neighbourhood-outreach-06',
+    image: '/images/social-work/gallery/story-06.webp',
+    alt: 'Community members gather along a neighborhood street.',
+    caption: 'Neighbours meet during a local outreach visit.',
+  },
+  {
+    id: 'community-team-07',
+    image: '/images/social-work/gallery/story-07.webp',
+    alt: 'A group of community members stands together outdoors.',
+    caption: 'Community members gather outdoors.',
+  },
+  {
+    id: 'neighbourhood-visit-08',
+    image: '/images/social-work/gallery/story-08.webp',
+    alt: 'Women walk together through a neighborhood lane.',
+    caption: 'A neighborhood visit with local women.',
+  },
+  {
+    id: 'children-drawing-09',
+    image: '/images/social-work/gallery/story-09.webp',
+    alt: 'Children sit together and draw on paper.',
+    caption: 'Children take part in a drawing activity.',
+  },
+  {
+    id: 'children-learning-10',
+    image: '/images/social-work/gallery/story-10.webp',
+    alt: 'Children work on learning activities indoors.',
+    caption: 'Children learn together indoors.',
+  },
+  {
+    id: 'community-support-11',
+    image: '/images/social-work/gallery/story-11.webp',
+    alt: 'A woman shares items with a child and other community members.',
+    caption: 'Community members share support with one another.',
+  },
+  {
+    id: 'food-outreach-12',
+    image: '/images/social-work/gallery/story-12.webp',
+    alt: 'A woman carries a tray during an outdoor community activity.',
+    caption: 'A volunteer carries a tray during an outreach activity.',
+  },
+  {
+    id: 'meal-service-13',
+    image: '/images/social-work/gallery/story-13.webp',
+    alt: 'Volunteers prepare and serve meals indoors.',
+    caption: 'Volunteers prepare food for sharing.',
+  },
+  {
+    id: 'community-support-14',
+    image: '/images/social-work/gallery/story-14.webp',
+    alt: 'A woman hands an item to another community member outdoors.',
+    caption: 'A neighbour shares support during an outdoor visit.',
+  },
+  {
+    id: 'team-gathering-15',
+    image: '/images/social-work/gallery/story-15.webp',
+    alt: 'A group stands together at a community site.',
+    caption: 'The group gathers after a community activity.',
+  },
+  {
+    id: 'evening-outreach-16',
+    image: '/images/social-work/gallery/story-16.webp',
+    alt: 'A woman speaks with community members during an evening visit.',
+    caption: 'A conversation during an evening outreach visit.',
+  },
+  {
+    id: 'family-outreach-17',
+    image: '/images/social-work/gallery/story-17.webp',
+    alt: 'Children and adults gather during a community activity.',
+    caption: 'Children and adults take part in a shared activity.',
+  },
+  {
+    id: 'community-meeting-18',
+    image: '/images/social-work/gallery/story-18.webp',
+    alt: 'Community members sit together for an indoor meeting.',
+    caption: 'Community members meet indoors.',
+  },
+  {
+    id: 'outdoor-gathering-19',
+    image: '/images/social-work/gallery/story-19.webp',
+    alt: 'Families gather outdoors during a community activity.',
+    caption: 'Families come together outdoors.',
+  },
+  {
+    id: 'community-learning-20',
+    image: '/images/social-work/gallery/story-20.webp',
+    alt: 'Children and adults gather for a community learning activity.',
+    caption: 'A learning activity brings children and adults together.',
+  },
+  {
+    id: 'community-activity-22',
+    image: '/images/social-work/gallery/story-22.webp',
+    alt: 'Community members gather indoors during a shared activity.',
+    caption: 'A shared activity with community members.',
+  },
+];
