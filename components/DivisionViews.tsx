@@ -5,7 +5,6 @@ import {
   EVENT_HERO_IMAGE,
   EVENT_GALLERY,
   SOCIAL_WORK_GALLERY,
-  SOCIAL_WORK_INITIATIVES,
 } from '@/lib/division-data';
 
 export function AboutMemoryMakersView() {
@@ -233,91 +232,9 @@ export function EventsView() {
   );
 }
 
-export type SocialWorkPageName = 'home' | 'about' | 'initiatives' | 'gallery' | 'contact';
+export type SocialWorkPageName = 'home' | 'gallery';
 
 export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
-  if (page === 'contact') {
-    return (
-      <div className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
-        <PageIntro
-          eyebrow="Social Work"
-          title="Contact"
-          description="Please use the contact details below to get in touch."
-        />
-        <div className="mt-8 border-t border-border-subtle pt-8">
-          <dl className="divide-y divide-border-subtle">
-            <div className="py-4">
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Email</dt>
-              <dd className="mt-1 text-sm text-on-surface">
-                <a href="mailto:Memorymakersbpl@gmail.com" className="break-all underline-offset-4 hover:underline">
-                  Memorymakersbpl@gmail.com
-                </a>
-              </dd>
-            </div>
-            <div className="py-4">
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Phone</dt>
-              <dd className="mt-1 text-sm text-on-surface">
-                <a href="tel:+917000016941" className="underline-offset-4 hover:underline">7000016941</a>
-              </dd>
-            </div>
-            <div className="py-4">
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Address</dt>
-              <dd className="mt-1 text-sm leading-relaxed text-on-surface">
-                Maa Parvati Nagar, Kolar Road
-                <br />
-                Bhopal, Madhya Pradesh
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    );
-  }
-
-  if (page === 'about') {
-    return (
-      <div className="mx-auto max-w-4xl px-6 py-12 sm:py-16">
-        <PageIntro
-          eyebrow="Social Work"
-          title="About"
-          description="Organisation identity, background, governance, and relationship details will be added once they have been confirmed. No legal or organisational relationship is assumed here."
-        />
-        <ContentReadyPanel title="Organisation information pending confirmation" />
-      </div>
-    );
-  }
-
-  if (page === 'initiatives') {
-    return (
-      <div className="mx-auto max-w-[1200px] px-6 py-12 sm:py-16">
-        <PageIntro
-          eyebrow="Social Work"
-          title="Initiatives"
-          description="This page is ready for verified initiative information. No programme names, statuses, beneficiaries, or impact figures are published without confirmation."
-        />
-        {SOCIAL_WORK_INITIATIVES.length > 0 ? (
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SOCIAL_WORK_INITIATIVES.map((initiative) => (
-              <article
-                key={initiative.id}
-                className="rounded-xl border border-border-subtle bg-canvas-secondary p-6"
-              >
-                <h2 className="font-serif text-xl font-semibold text-on-surface">
-                  {initiative.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                  {initiative.summary}
-                </p>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <ContentReadyPanel title="Initiative information will be added when approved" />
-        )}
-      </div>
-    );
-  }
-
   if (page === 'gallery') {
     return (
       <div className="mx-auto max-w-[1200px] px-6 py-12 sm:py-16">
@@ -367,41 +284,18 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
             A dedicated place for verified information about Memory Makers’
             Social Work division. More details will be added when confirmed.
           </p>
-          <Link
-            href="/social-work/about"
-            className="mt-7 inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-on-primary hover:bg-primary-container"
-          >
-            About Social Work <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
 
-      <section className="mx-auto grid w-full max-w-[1200px] gap-5 px-6 py-14 sm:grid-cols-2 lg:grid-cols-3">
-        {[
-          { title: 'About', href: '/social-work/about', text: 'Organisation context will be added when verified.' },
-          { title: 'Initiatives', href: '/social-work/initiatives', text: 'Initiative details are being prepared for review.' },
-          { title: 'Gallery', href: '/social-work/gallery', text: 'Approved photographs will be added when available.' },
-        ].map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="rounded-2xl border border-border-subtle bg-canvas-primary p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            <h2 className="font-serif text-2xl font-semibold text-on-surface">{item.title}</h2>
-            <p className="mt-2 text-text-secondary">{item.text}</p>
-            <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-              Visit page <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
-        ))}
+      <section className="mx-auto w-full max-w-[1200px] px-6 py-14">
         <Link
-          href="/social-work/contact"
-          className="rounded-2xl border border-border-subtle bg-pastel-sage p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          href="/social-work/gallery"
+          className="block max-w-sm rounded-2xl border border-border-subtle bg-canvas-primary p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
         >
-          <h2 className="font-serif text-2xl font-semibold text-on-surface">Contact</h2>
-          <p className="mt-2 text-text-secondary">The enquiry form is not yet connected.</p>
+          <h2 className="font-serif text-2xl font-semibold text-on-surface">Gallery</h2>
+          <p className="mt-2 text-text-secondary">Approved photographs will be added when available.</p>
           <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-            Contact Social Work <ArrowRight className="h-4 w-4" />
+            Visit page <ArrowRight className="h-4 w-4" />
           </span>
         </Link>
       </section>

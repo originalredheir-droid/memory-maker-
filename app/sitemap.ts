@@ -15,10 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/digital-catalogue',
     '/our-work',
     '/social-work',
-    '/social-work/about',
-    '/social-work/initiatives',
     '/social-work/gallery',
-    '/social-work/contact',
   ];
 
   return [

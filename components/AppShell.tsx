@@ -8,10 +8,7 @@ import FooterShell from '@/components/FooterShell';
 
 const SOCIAL_WORK_LINKS = [
   { href: '/social-work', label: 'Home' },
-  { href: '/social-work/about', label: 'About' },
-  { href: '/social-work/initiatives', label: 'Initiatives' },
   { href: '/social-work/gallery', label: 'Gallery' },
-  { href: '/social-work/contact', label: 'Contact' },
 ];
 
 function SocialWorkNavigation() {
