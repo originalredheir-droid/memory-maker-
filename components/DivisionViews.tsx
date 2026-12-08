@@ -208,22 +208,22 @@ export type SocialWorkPageName = 'home' | 'gallery';
 export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
   if (page === 'gallery') {
     return (
-      <div className="flex flex-col bg-[#FBF8F3] text-[#342D27]">
-        <section className="bg-[#F1EAE0] px-6 py-12 text-[#342D27] sm:px-10 sm:py-16">
+      <div className="flex flex-col bg-[#F6EEDD] text-[#354B3F]">
+        <section className="bg-[#F1D9C6] px-6 py-12 text-[#354B3F] sm:px-10 sm:py-16">
           <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A0F11]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#49643F]">
                 Shubh Shree Seva Samiti
               </p>
               <h1 className="mt-3 font-serif text-4xl font-medium sm:text-5xl">
                 Social Work Gallery
               </h1>
-              <p className="mt-4 max-w-2xl leading-relaxed text-[#594F45]">
+              <p className="mt-4 max-w-2xl leading-relaxed text-[#5B6257]">
                 Photos from the people, places, and activities behind our community work.
               </p>
               <Link
                 href="/social-work"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#9A0F11] transition-colors hover:text-[#721013]"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#49643F] transition-colors hover:text-[#354C31]"
               >
                 Back to Social Work <ArrowRight className="h-4 w-4" />
               </Link>
@@ -233,7 +233,7 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
               alt="Shubh Shree Seva Samiti logo"
               width={160}
               height={160}
-              className="hidden h-32 w-32 bg-white object-contain p-2 sm:block"
+              className="hidden h-32 w-32 bg-[#DDEAD8] object-contain p-2 sm:block"
             />
           </div>
         </section>
@@ -243,9 +243,9 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
               {SOCIAL_WORK_GALLERY.map((item) => (
                 <figure
                   key={item.id}
-                  className="overflow-hidden rounded-2xl border border-[#6B5A4A]/15 bg-white shadow-sm"
+                  className="overflow-hidden rounded-2xl border border-[#71836E]/30 bg-[#F1EBDD] shadow-sm"
                 >
-                  <div className="relative aspect-[4/3] bg-[#F1EAE0]">
+                  <div className="relative aspect-[4/3] bg-[#DDEAD8]">
                     <SiteImage
                       src={item.image}
                       alt={item.alt}
@@ -253,27 +253,27 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   </div>
-                  <figcaption className="p-4 text-sm text-[#594F45]">
+                  <figcaption className="p-4 text-sm text-[#536153]">
                     {item.caption}
                   </figcaption>
                 </figure>
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl border border-[#6B5A4A]/15 bg-white px-6 py-12 text-center shadow-sm sm:px-10">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F1EAE0] text-[#9A0F11]">
+            <div className="rounded-3xl border border-[#71836E]/30 bg-[#DEEAF0] px-6 py-12 text-center shadow-sm sm:px-10">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F1D9C6] text-[#49643F]">
                 <ImageIcon className="h-7 w-7" aria-hidden="true" />
               </div>
-              <h2 className="mt-5 font-serif text-3xl font-medium text-[#342D27]">
+              <h2 className="mt-5 font-serif text-3xl font-medium text-[#354B3F]">
                 Community photos will be added here
               </h2>
-              <p className="mx-auto mt-3 max-w-xl leading-relaxed text-[#594F45]">
+              <p className="mx-auto mt-3 max-w-xl leading-relaxed text-[#536153]">
                 Project photographs will be added here as they are shared. In
                 the meantime, learn about the Samiti’s work and areas of focus.
               </p>
               <Link
                 href="/social-work"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#9A0F11] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#721013]"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#49643F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#354C31]"
               >
                 Explore our work <ArrowRight className="h-4 w-4" />
               </Link>
@@ -285,36 +285,36 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
   }
 
   return (
-    <div className="flex flex-col bg-[#FBF8F3] text-[#342D27]">
-      <section className="bg-[#F1EAE0] px-5 py-10 sm:px-10 sm:py-16">
+    <div className="flex flex-col bg-[#F6EEDD] text-[#354B3F]">
+      <section className="bg-[#F1D9C6] px-5 py-10 sm:px-10 sm:py-16">
         <div className="mx-auto grid max-w-[1200px] items-center gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
           <div className="py-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A0F11]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#49643F]">
               Shubh Shree Seva Samiti · Bhopal
             </p>
-            <h1 className="mt-4 max-w-xl font-serif text-4xl font-medium leading-tight sm:text-6xl">
+            <h1 className="mt-4 max-w-xl font-serif text-4xl font-medium leading-tight text-[#354B3F] sm:text-6xl">
               Showing up for our community.
             </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#594F45] sm:text-lg">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#5B6257] sm:text-lg">
               Education, outreach, and social welfare—built around people.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="#focus-areas"
-                className="inline-flex items-center gap-2 bg-[#9A0F11] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#721013]"
+                className="inline-flex items-center gap-2 bg-[#49643F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#354C31]"
               >
                 Explore our work <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/social-work/gallery"
-                className="inline-flex items-center gap-2 border border-[#6B5A4A]/30 px-5 py-3 text-sm font-semibold text-[#51483F] transition-colors hover:border-[#9A0F11] hover:text-[#9A0F11]"
+                className="inline-flex items-center gap-2 border border-[#71836E]/45 px-5 py-3 text-sm font-semibold text-[#49643F] transition-colors hover:border-[#49643F] hover:text-[#354C31]"
               >
                 Photo stories
               </Link>
             </div>
           </div>
           <div className="grid grid-cols-[1.35fr_0.85fr] items-end gap-3 sm:gap-4">
-            <figure className="relative aspect-[4/5] overflow-hidden bg-[#E8E2D9]">
+            <figure className="relative aspect-[4/5] overflow-hidden bg-[#D5E4D2]">
               <SiteImage
                 src="/images/social-work/gallery/story-05.webp"
                 alt="Children receive books during an education outreach activity."
@@ -323,7 +323,7 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
                 sizes="(max-width: 1024px) 65vw, 40vw"
               />
             </figure>
-            <figure className="relative mb-8 aspect-[3/4] overflow-hidden bg-[#E8E2D9] sm:mb-12">
+            <figure className="relative mb-8 aspect-[3/4] overflow-hidden bg-[#D5E4D2] sm:mb-12">
               <SiteImage
                 src="/images/social-work/gallery/story-02.webp"
                 alt="A mother and child at a community event."
@@ -335,7 +335,7 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
         </div>
       </section>
 
-      <section id="field-film" className="px-5 py-12 sm:px-10 sm:py-16">
+      <section id="field-film" className="bg-[#DDEAD8] px-5 py-12 sm:px-10 sm:py-16">
         <div className="mx-auto grid max-w-[1200px] items-center gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12">
           <video
             className="aspect-video w-full bg-black"
@@ -352,25 +352,25 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
             Your browser does not support HTML video.
           </video>
           <div className="py-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A0F11]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#546D49]">
               From the field
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-medium text-[#342D27] sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-medium text-[#354B3F] sm:text-4xl">
               A closer look.
             </h2>
           </div>
         </div>
       </section>
 
-      <section className="bg-white px-5 py-12 sm:px-10 sm:py-16">
+      <section className="bg-[#DEEAF0] px-5 py-12 sm:px-10 sm:py-16">
         <div className="mx-auto max-w-[1200px]">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-serif text-3xl font-medium text-[#342D27] sm:text-4xl">
+            <h2 className="font-serif text-3xl font-medium text-[#354B3F] sm:text-4xl">
               Moments from the community
             </h2>
             <Link
               href="/social-work/gallery"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#9A0F11] transition-colors hover:text-[#721013]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#49643F] transition-colors hover:text-[#354C31]"
             >
               See all photos <ArrowRight className="h-4 w-4" />
             </Link>
@@ -379,7 +379,7 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
             {SOCIAL_WORK_MOMENTS.map((item, index) => (
               <figure
                 key={item.id}
-                className={`relative overflow-hidden bg-[#E8E2D9] ${
+                className={`relative overflow-hidden bg-[#D6E4E9] ${
                   index === 0
                     ? 'aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[420px]'
                     : 'aspect-[4/3]'
@@ -403,10 +403,10 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
       <section id="focus-areas" className="px-5 py-12 sm:px-10 sm:py-16">
         <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
           <header>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A0F11]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#546D49]">
               Our work
             </p>
-            <h2 className="mt-3 max-w-sm font-serif text-3xl font-medium text-[#342D27] sm:text-4xl">
+            <h2 className="mt-3 max-w-sm font-serif text-3xl font-medium text-[#354B3F] sm:text-4xl">
               Supporting people and communities.
             </h2>
           </header>
@@ -415,23 +415,23 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
               {FEATURED_SOCIAL_WORK_AREAS.map((initiative) => (
                 <article
                   key={initiative.id}
-                  className="border-t border-[#6B5A4A]/25 py-4"
+                  className="border-t border-[#71836E]/25 py-4"
                 >
-                  <h3 className="font-serif text-lg font-medium text-[#342D27] sm:text-xl">
+                  <h3 className="font-serif text-lg font-medium text-[#354B3F] sm:text-xl">
                     {initiative.title}
                   </h3>
                 </article>
               ))}
             </div>
-            <details className="mt-4 border-t border-[#6B5A4A]/25 py-4">
-              <summary className="w-fit cursor-pointer text-sm font-semibold text-[#9A0F11] marker:text-[#9A0F11] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A0F11]">
+            <details className="mt-4 border-t border-[#71836E]/35 py-4">
+              <summary className="w-fit cursor-pointer text-sm font-semibold text-[#49643F] marker:text-[#49643F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#49643F]">
                 More work areas
               </summary>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {MORE_SOCIAL_WORK_AREAS.map((initiative) => (
                   <li
                     key={initiative.id}
-                    className="border-l-2 border-[#9A0F11]/50 pl-3 text-sm text-[#594F45]"
+                    className="border-l-2 border-[#829A71] pl-3 text-sm text-[#536153]"
                   >
                     {initiative.title}
                   </li>
@@ -442,20 +442,20 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
         </div>
       </section>
 
-      <section className="bg-[#F1EAE0] px-5 py-10 sm:px-10 sm:py-14">
+      <section className="bg-[#F1DFCE] px-5 py-10 sm:px-10 sm:py-14">
         <div className="mx-auto grid max-w-[1200px] gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A0F11]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#546D49]">
               11 years of service
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium text-[#342D27] sm:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-medium text-[#354B3F] sm:text-4xl">
               Connect with the Samiti
             </h2>
           </div>
           <address className="grid gap-3 not-italic sm:grid-cols-3">
             <a
               href="mailto:ngoshubhshreesrwasamiti@gmail.com"
-              className="break-words border border-[#6B5A4A]/15 bg-white p-4 text-sm font-semibold text-[#721013] transition-colors hover:bg-[#FBF8F3]"
+              className="break-words border border-[#71836E]/30 bg-[#F9F1E4] p-4 text-sm font-semibold text-[#354C31] transition-colors hover:bg-[#F4E9D7]"
             >
               Email
               <span className="mt-2 block font-normal">
@@ -464,12 +464,12 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
             </a>
             <a
               href="tel:7000016941"
-              className="border border-[#6B5A4A]/15 bg-white p-4 text-sm font-semibold text-[#721013] transition-colors hover:bg-[#FBF8F3]"
+              className="border border-[#71836E]/30 bg-[#F9F1E4] p-4 text-sm font-semibold text-[#354C31] transition-colors hover:bg-[#F4E9D7]"
             >
               Phone
               <span className="mt-2 block font-normal">7000016941</span>
             </a>
-            <p className="border border-[#6B5A4A]/15 bg-white p-4 text-sm font-semibold text-[#721013]">
+            <p className="border border-[#71836E]/30 bg-[#F9F1E4] p-4 text-sm font-semibold text-[#354C31]">
               Address
               <span className="mt-2 block font-normal">
                 Shree Krishna housing society, Chunabhatti Kolar Road
