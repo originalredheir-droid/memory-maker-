@@ -1,4 +1,4 @@
-import { PRODUCTS, type ProductItem } from '@/lib/catalog-data';
+import { CATALOGUE_PRODUCTS, type CatalogueProduct } from '@/lib/catalog-data';
 
 export interface SouvenirCategory {
   slug: string;
@@ -7,7 +7,7 @@ export interface SouvenirCategory {
 
 export const SOUVENIR_CATEGORIES: SouvenirCategory[] = Array.from(
   new Map(
-    PRODUCTS.map((product) => [
+    CATALOGUE_PRODUCTS.map((product) => [
       product.categorySlug,
       { slug: product.categorySlug, label: product.category },
     ])
@@ -19,13 +19,13 @@ export function souvenirCategoryHref(categorySlug: string) {
 }
 
 export function souvenirProductHref(
-  product: Pick<ProductItem, 'categorySlug' | 'slug'>
+  product: Pick<CatalogueProduct, 'categorySlug' | 'slug'>
 ) {
   return `${souvenirCategoryHref(product.categorySlug)}/${product.slug}`;
 }
 
 export function productBySlug(slug: string) {
-  return PRODUCTS.find((product) => product.slug === slug);
+  return CATALOGUE_PRODUCTS.find((product) => product.slug === slug);
 }
 
 export function categoryBySlug(slug: string) {

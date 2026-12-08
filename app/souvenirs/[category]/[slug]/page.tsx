@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProductDetailView from '@/components/ProductDetailView';
-import { PRODUCTS } from '@/lib/catalog-data';
+import { CATALOGUE_PRODUCTS } from '@/lib/catalog-data';
 import { souvenirProductHref } from '@/lib/catalog-routes';
 import { createPageMetadata } from '@/lib/page-metadata';
 
 export function generateStaticParams() {
-  return PRODUCTS.map((product) => ({
+  return CATALOGUE_PRODUCTS.map((product) => ({
     category: product.categorySlug,
     slug: product.slug,
   }));
@@ -18,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ category: string; slug: string }>;
 }): Promise<Metadata> {
   const { category, slug } = await params;
-  const product = PRODUCTS.find(
+  const product = CATALOGUE_PRODUCTS.find(
     (item) => item.categorySlug === category && item.slug === slug
   );
   if (!product) notFound();
@@ -36,7 +36,7 @@ export default async function SouvenirProductPage({
   params: Promise<{ category: string; slug: string }>;
 }) {
   const { category, slug } = await params;
-  const product = PRODUCTS.find(
+  const product = CATALOGUE_PRODUCTS.find(
     (item) => item.categorySlug === category && item.slug === slug
   );
   if (!product) notFound();

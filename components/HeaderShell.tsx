@@ -12,7 +12,7 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import { CASE_STUDIES, PRODUCTS } from '@/lib/catalog-data';
+import { CASE_STUDIES, CATALOGUE_PRODUCTS } from '@/lib/catalog-data';
 import { souvenirCategoryHref, souvenirProductHref } from '@/lib/catalog-routes';
 import SiteImage from './SiteImage';
 
@@ -99,13 +99,13 @@ export default function HeaderShell() {
     const query = searchQuery.trim().toLowerCase();
     if (!query) {
       return {
-        products: PRODUCTS.slice(0, 4),
+        products: CATALOGUE_PRODUCTS.slice(0, 4),
         cases: CASE_STUDIES.slice(0, 2),
       };
     }
 
     return {
-      products: PRODUCTS.filter(
+      products: CATALOGUE_PRODUCTS.filter(
         (product) =>
           product.title.toLowerCase().includes(query) ||
           product.category.toLowerCase().includes(query)

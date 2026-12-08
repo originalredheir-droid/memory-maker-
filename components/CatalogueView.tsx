@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { ChevronRight, MessageCircle, Search } from 'lucide-react';
-import { PRODUCTS, type ProductItem } from '@/lib/catalog-data';
+import { ChevronRight, Search, ShoppingBag } from 'lucide-react';
+import { CATALOGUE_PRODUCTS, type CatalogueProduct } from '@/lib/catalog-data';
 import {
   SOUVENIR_CATEGORIES,
   souvenirCategoryHref,
@@ -30,7 +30,7 @@ export default function CatalogueView({
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return PRODUCTS.filter((product) => {
+    return CATALOGUE_PRODUCTS.filter((product) => {
       const matchesCategory =
         !initialCategory || product.category === initialCategory;
       const matchesSearch =
@@ -42,41 +42,40 @@ export default function CatalogueView({
     });
   }, [initialCategory, searchQuery]);
 
-  const renderProductCard = (product: ProductItem) => (
+  const renderProductCard = (product: CatalogueProduct) => (
     <article
       key={product.slug}
-      className="flex flex-col overflow-hidden rounded-xl border border-border-subtle bg-canvas-primary shadow-sm transition-shadow hover:shadow-md"
+      className="flex flex-col overflow-hidden rounded-none border border-border-subtle bg-canvas-primary"
     >
-      <Link
-        href={souvenirProductHref(product)}
-        aria-label={`View ${product.title}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-canvas-secondary"
-      >
-        <SiteImage
-          src={product.image}
-          alt={product.title}
-          className="object-contain p-4 transition-transform duration-300 hover:scale-[1.03]"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        />
-      </Link>
-      <div className="flex flex-1 flex-col items-start gap-4 p-4">
+      <div className="relative aspect-[4/3] overflow-hidden bg-white">
         <Link
           href={souvenirProductHref(product)}
-          className="font-serif text-lg font-medium leading-snug text-on-surface transition-colors hover:text-primary"
+          aria-label={`View ${product.title}`}
+          className="absolute inset-0"
         >
-          {product.title}
+          <SiteImage
+            src={product.image}
+            alt={product.title}
+            className="object-contain p-2 transition-transform duration-300 hover:scale-[1.03] sm:p-4"
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+          />
         </Link>
         <a
           href={productEnquiryHref(product.title)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Enquire about ${product.title} on WhatsApp`}
-          className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="absolute bottom-0 right-0 z-10 inline-flex h-11 w-11 items-center justify-center bg-primary text-on-primary transition-colors hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          Enquire on WhatsApp
+          <ShoppingBag className="h-5 w-5" aria-hidden="true" />
         </a>
       </div>
+      <Link
+        href={souvenirProductHref(product)}
+        className="block min-h-16 flex-1 p-2.5 font-serif text-sm font-medium leading-snug text-on-surface transition-colors hover:text-primary sm:p-4 sm:text-lg"
+      >
+        {product.title}
+      </Link>
     </article>
   );
 
@@ -152,12 +151,12 @@ export default function CatalogueView({
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1200px] px-6 py-8 sm:py-12">
+      <section className="mx-auto max-w-[1200px] px-3 py-8 sm:px-6 sm:py-12">
         <p className="mb-5 text-sm text-text-secondary" aria-live="polite">
           {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}
         </p>
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             {filteredProducts.map(renderProductCard)}
           </div>
         ) : (

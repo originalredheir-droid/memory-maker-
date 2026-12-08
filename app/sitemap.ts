@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { PRODUCTS } from '@/lib/catalog-data';
+import { CATALOGUE_PRODUCTS } from '@/lib/catalog-data';
 import { SOUVENIR_CATEGORIES, souvenirProductHref } from '@/lib/catalog-routes';
 
 const SITE_URL = 'https://memorymakers.solutions';
@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SOUVENIR_CATEGORIES.map((category) => ({
       url: `${SITE_URL}/souvenirs/${category.slug}`,
     })),
-    ...PRODUCTS.map((product) => ({
+    ...CATALOGUE_PRODUCTS.map((product) => ({
       url: `${SITE_URL}${souvenirProductHref(product)}`,
     })),
   ];

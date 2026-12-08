@@ -27,6 +27,7 @@ Only images used by the app belong in `public/images`. Keep them in the matching
 - `public/images/clients/` — trusted partner logos
 - `public/images/events/` — event feature images and gallery photos
 - `public/images/home/` — homepage gifts and event moments
+- `public/images/products/` — souvenir and wedding gift product photos
 - `public/images/social-work/` — Samiti logo and gallery photos
 - `public/videos/` — videos used on the site
 

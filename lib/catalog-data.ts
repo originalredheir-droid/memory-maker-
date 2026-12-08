@@ -3,18 +3,24 @@ export interface GlazeOption {
   hex: string;
 }
 
-export interface ProductItem {
+export interface CatalogueProduct {
   slug: string;
-  sku: string;
   title: string;
+  category: string;
+  categorySlug: string;
+  image: string;
+}
+
+export interface ProductItem extends CatalogueProduct {
+  sku: string;
   category:
     | 'Bags & Totes'
     | 'Drinkware & Ceramics'
     | 'Stationery & Folios'
     | 'Awards & Souvenirs'
     | 'Gift Sets'
-    | 'Custom Merchandise';
-  categorySlug: string;
+    | 'Custom Merchandise'
+    | 'Wedding Gifts';
   occasions: string[];
   material: string;
   customisation: string[];
@@ -26,7 +32,6 @@ export interface ProductItem {
   leadLabel: string;
   description: string;
   longDescription: string;
-  image: string;
   gallery: string[];
   glazes?: GlazeOption[];
   brandingRange: string;
@@ -681,6 +686,42 @@ export const PRODUCTS: ProductItem[] = [
       ],
     },
   },
+];
+
+export const WEDDING_GIFT_PRODUCTS: CatalogueProduct[] = [
+  {
+    slug: 'floral-bloom-hamper',
+    title: 'Floral Bloom Hamper',
+    category: 'Wedding Gifts',
+    categorySlug: 'wedding-gifts',
+    image: '/images/products/wedding-gifts/floral-bloom-hamper.webp',
+  },
+  {
+    slug: 'floral-rose-ceramic-storage-jar',
+    title: 'Floral Rose Ceramic Storage Jar',
+    category: 'Wedding Gifts',
+    categorySlug: 'wedding-gifts',
+    image: '/images/products/wedding-gifts/floral-rose-ceramic-storage-jar.webp',
+  },
+  {
+    slug: 'regal-glow-three-wick-candle-bowl',
+    title: 'Regal Glow Three-Wick Candle Bowl',
+    category: 'Wedding Gifts',
+    categorySlug: 'wedding-gifts',
+    image: '/images/products/wedding-gifts/regal-glow-three-wick-candle-bowl.webp',
+  },
+  {
+    slug: 'premium-brass-diya-gift-set',
+    title: 'Premium Brass Diya Gift Set',
+    category: 'Wedding Gifts',
+    categorySlug: 'wedding-gifts',
+    image: '/images/products/wedding-gifts/premium-brass-diya-gift-set.webp',
+  },
+];
+
+export const CATALOGUE_PRODUCTS: CatalogueProduct[] = [
+  ...PRODUCTS,
+  ...WEDDING_GIFT_PRODUCTS,
 ];
 
 export const CASE_STUDIES: CaseStudyItem[] = [

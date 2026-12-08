@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { ChevronRight, MessageCircle } from 'lucide-react';
-import type { ProductItem } from '@/lib/catalog-data';
+import type { CatalogueProduct } from '@/lib/catalog-data';
 import { souvenirCategoryHref } from '@/lib/catalog-routes';
 import { productEnquiryHref } from '@/lib/whatsapp';
 import SiteImage from './SiteImage';
 
 interface ProductDetailViewProps {
-  product: ProductItem;
+  product: CatalogueProduct;
 }
 
 export default function ProductDetailView({ product }: ProductDetailViewProps) {
@@ -33,7 +33,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
       </nav>
 
       <main className="mx-auto grid max-w-[1200px] items-center gap-8 px-6 pb-16 pt-3 sm:gap-12 sm:pb-24 lg:grid-cols-2">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-canvas-secondary">
+        <div className="relative aspect-[4/3] overflow-hidden bg-canvas-secondary">
           <SiteImage
             src={product.image}
             alt={product.title}

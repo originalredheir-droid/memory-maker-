@@ -17,7 +17,7 @@ const GIFT_COLLECTIONS = [
   {
     title: 'Wedding Gifts',
     category: 'For celebrations together',
-    href: '/souvenirs',
+    href: '/souvenirs/wedding-gifts',
     image: '/images/home/wedding-gifts.webp',
     alt: 'Decorative wedding favors with flowers and keepsake boxes.',
     layout: 'sm:col-span-2 lg:col-span-4',
