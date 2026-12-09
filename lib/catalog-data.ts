@@ -719,9 +719,147 @@ export const WEDDING_GIFT_PRODUCTS: CatalogueProduct[] = [
   },
 ];
 
+export const ADDITIONAL_CATALOGUE_PRODUCTS: CatalogueProduct[] = [
+  {
+    slug: 'zipper-wallet',
+    title: 'Zipper Wallet',
+    category: 'Bags & Totes',
+    categorySlug: 'bags-and-accessories',
+    image: '/images/products/bags-and-accessories/zipper-wallet.webp',
+  },
+  {
+    slug: 'quartz-stone-ganesha',
+    title: 'Quartz Stone Ganesha',
+    category: 'Festive & Traditional Gifts',
+    categorySlug: 'festive-traditional-gifts',
+    image: '/images/products/festive-traditional-gifts/quartz-stone-ganesha.webp',
+  },
+  {
+    slug: 'marble-sitting-ganesha-on-chowki',
+    title: 'Marble Sitting Ganesha on Chowki',
+    category: 'Festive & Traditional Gifts',
+    categorySlug: 'festive-traditional-gifts',
+    image: '/images/products/festive-traditional-gifts/marble-sitting-ganesha-on-chowki.webp',
+  },
+  {
+    slug: 'premium-whiskey-glass-tumbler-350-ml',
+    title: 'Premium Whiskey Glass Tumbler, 350 ml',
+    category: 'Drinkware & Ceramics',
+    categorySlug: 'drinkware',
+    image: '/images/products/drinkware/premium-whiskey-glass-tumbler-350-ml.webp',
+  },
+  {
+    slug: 'copper-tumbler-with-lid',
+    title: 'Copper Tumbler with Lid',
+    category: 'Drinkware & Ceramics',
+    categorySlug: 'drinkware',
+    image: '/images/products/drinkware/copper-tumbler-with-lid.webp',
+  },
+  {
+    slug: 'ceramic-coffee-mugs',
+    title: 'Ceramic Coffee Mugs',
+    category: 'Drinkware & Ceramics',
+    categorySlug: 'drinkware',
+    image: '/images/products/drinkware/ceramic-coffee-mugs.webp',
+  },
+  {
+    slug: 'topzip-crossbody-sling-bag',
+    title: 'Top-Zip Crossbody Sling Bag',
+    category: 'Bags & Totes',
+    categorySlug: 'bags-and-accessories',
+    image: '/images/products/bags-and-accessories/topzip-crossbody-sling-bag.webp',
+  },
+  {
+    slug: 'stainless-steel-water-bottle-1-l',
+    title: 'Stainless Steel Water Bottle, 1 L',
+    category: 'Drinkware & Ceramics',
+    categorySlug: 'drinkware',
+    image: '/images/products/drinkware/stainless-steel-water-bottle-1-l.webp',
+  },
+  {
+    slug: 'canvas-tote-bag-for-women',
+    title: 'Canvas Tote Bag for Women',
+    category: 'Bags & Totes',
+    categorySlug: 'bags-and-accessories',
+    image: '/images/products/bags-and-accessories/canvas-tote-bag-for-women.webp',
+  },
+  {
+    slug: 'star-trophy',
+    title: 'Star Trophy',
+    category: 'Awards & Souvenirs',
+    categorySlug: 'awards-and-souvenirs',
+    image: '/images/products/awards-and-souvenirs/star-trophy.webp',
+  },
+  {
+    slug: 'brass-deepak-with-lakshmi',
+    title: 'Brass Deepak with Lakshmi',
+    category: 'Festive & Traditional Gifts',
+    categorySlug: 'festive-traditional-gifts',
+    image: '/images/products/festive-traditional-gifts/brass-deepak-with-lakshmi.webp',
+  },
+  {
+    slug: 'tea-for-one-set-of-3',
+    title: 'Tea for One Set (3 Pieces)',
+    category: 'Drinkware & Ceramics',
+    categorySlug: 'drinkware',
+    image: '/images/products/drinkware/tea-for-one-set-of-3.webp',
+  },
+  {
+    slug: 'wonderful-crystal-trophy',
+    title: 'Wonderful Crystal Trophy',
+    category: 'Awards & Souvenirs',
+    categorySlug: 'awards-and-souvenirs',
+    image: '/images/products/awards-and-souvenirs/wonderful-crystal-trophy.webp',
+  },
+  {
+    slug: 'drinking-glass-set-of-6',
+    title: 'Drinking Glass Set of 6',
+    category: 'Drinkware & Ceramics',
+    categorySlug: 'drinkware',
+    image: '/images/products/drinkware/drinking-glass-set-of-6.webp',
+  },
+  {
+    slug: 'best-employee-award-trophy',
+    title: 'Best Employee Award Trophy',
+    category: 'Awards & Souvenirs',
+    categorySlug: 'awards-and-souvenirs',
+    image: '/images/products/awards-and-souvenirs/best-employee-award-trophy.webp',
+  },
+  {
+    slug: 'brown-croc-textured-leatherette-laptop-bag',
+    title: 'Brown Croc-Textured Leatherette Laptop Bag',
+    category: 'Bags & Totes',
+    categorySlug: 'bags-and-accessories',
+    image:
+      '/images/products/bags-and-accessories/brown-croc-textured-leatherette-laptop-bag.webp',
+  },
+  {
+    slug: 'brass-deepak-tree',
+    title: 'Brass Deepak Tree',
+    category: 'Festive & Traditional Gifts',
+    categorySlug: 'festive-traditional-gifts',
+    image: '/images/products/festive-traditional-gifts/brass-deepak-tree.webp',
+  },
+  {
+    slug: 'gift-bag-medium-pack-of-10',
+    title: 'Medium Gift Bags (Pack of 10)',
+    category: 'Gift Sets',
+    categorySlug: 'corporate-gifting',
+    image: '/images/products/corporate-gifting/medium-gift-bags-pack-of-10.webp',
+  },
+  {
+    slug: 'visiting-card-holder',
+    title: 'Visiting Card Holder',
+    category: 'Stationery & Folios',
+    categorySlug: 'stationery-and-office',
+    image: '/images/products/stationery-and-office/visiting-card-holder.webp',
+  },
+];
+
 export const CATALOGUE_PRODUCTS: CatalogueProduct[] = [
   ...PRODUCTS,
   ...WEDDING_GIFT_PRODUCTS,
+  ...ADDITIONAL_CATALOGUE_PRODUCTS,
 ];
 
 export const CASE_STUDIES: CaseStudyItem[] = [
