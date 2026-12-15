@@ -1,9 +1,9 @@
 import { SocialWorkView } from '@/components/DivisionViews';
-import { createPageMetadata } from '@/lib/page-metadata';
+import { createSocialWorkMetadata } from '@/lib/social-work-content';
 
-export const metadata = createPageMetadata(
-  'Shubh Shree Seva Samiti | Social Work | Memory Makers',
-  'Meet Shubh Shree Seva Samiti through real photos, a video from the field, and an overview of its community work in Bhopal.',
+export const metadata = createSocialWorkMetadata(
+  'Shubh Shree Seva Samiti | Social Work',
+  'Learn about Shubh Shree Seva Samiti, its community programmes, and social welfare activities in Bhopal.',
   '/social-work'
 );
 

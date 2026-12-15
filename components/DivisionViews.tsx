@@ -1,18 +1,16 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowRight, Image as ImageIcon } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import SiteImage from '@/components/SiteImage';
+import SocialWorkGallery from '@/components/SocialWorkGallery';
+import SocialWorkHeroCarousel from '@/components/SocialWorkHeroCarousel';
 import TrustedBrands from '@/components/TrustedBrands';
 import {
   EVENT_HERO_IMAGE,
   EVENT_GALLERY,
-  SOCIAL_WORK_INITIATIVES,
   SOCIAL_WORK_GALLERY,
 } from '@/lib/division-data';
+import { SOCIAL_WORK_PROGRAM_DETAILS } from '@/lib/social-work-content';
 
-const SOCIAL_WORK_LOGO = '/images/social-work/shubh-shree-seva-samiti.svg';
-const FEATURED_SOCIAL_WORK_AREAS = SOCIAL_WORK_INITIATIVES.slice(0, 4);
-const MORE_SOCIAL_WORK_AREAS = SOCIAL_WORK_INITIATIVES.slice(4);
 const SOCIAL_WORK_MOMENTS = SOCIAL_WORK_GALLERY.filter((item) =>
   ['children-drawing-09', 'meal-service-13', 'family-outreach-17'].includes(item.id)
 );
@@ -177,6 +175,27 @@ export function EventsView() {
         </h1>
       </section>
 
+      <section
+        aria-labelledby="events-introduction"
+        className="bg-canvas-secondary px-5 py-9 sm:px-10 sm:py-11"
+      >
+        <div className="mx-auto max-w-[1200px]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Event moments
+          </p>
+          <h2
+            id="events-introduction"
+            className="mt-2 font-serif text-2xl font-medium text-on-surface sm:text-3xl"
+          >
+            Gatherings, celebrations, and shared experiences.
+          </h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-text-secondary">
+            Browse photographs from cultural programmes, conferences,
+            celebrations, and live performances.
+          </p>
+        </div>
+      </section>
+
       <section aria-label="Event photo gallery" className="w-full bg-canvas-primary">
         <div
           role="list"
@@ -207,135 +226,59 @@ export type SocialWorkPageName = 'home' | 'gallery';
 
 export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
   if (page === 'gallery') {
-    return (
-      <div className="flex flex-col bg-[#F6EEDD] text-[#354B3F]">
-        <section className="bg-[#F1D9C6] px-6 py-12 text-[#354B3F] sm:px-10 sm:py-16">
-          <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-8">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#49643F]">
-                Shubh Shree Seva Samiti
-              </p>
-              <h1 className="mt-3 font-serif text-4xl font-medium sm:text-5xl">
-                Social Work Gallery
-              </h1>
-              <p className="mt-4 max-w-2xl leading-relaxed text-[#5B6257]">
-                Photos from the people, places, and activities behind our community work.
-              </p>
-              <Link
-                href="/social-work"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#49643F] transition-colors hover:text-[#354C31]"
-              >
-                Back to Social Work <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-            <Image
-              src={SOCIAL_WORK_LOGO}
-              alt="Shubh Shree Seva Samiti logo"
-              width={160}
-              height={160}
-              className="hidden h-32 w-32 bg-[#DDEAD8] object-contain p-2 sm:block"
-            />
-          </div>
-        </section>
-        <section className="mx-auto w-full max-w-[1200px] px-6 py-12 sm:py-16">
-          {SOCIAL_WORK_GALLERY.length > 0 ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {SOCIAL_WORK_GALLERY.map((item) => (
-                <figure
-                  key={item.id}
-                  className="overflow-hidden rounded-2xl border border-[#71836E]/30 bg-[#F1EBDD] shadow-sm"
-                >
-                  <div className="relative aspect-[4/3] bg-[#DDEAD8]">
-                    <SiteImage
-                      src={item.image}
-                      alt={item.alt}
-                      className="object-contain"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                  </div>
-                  <figcaption className="p-4 text-sm text-[#536153]">
-                    {item.caption}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-3xl border border-[#71836E]/30 bg-[#DEEAF0] px-6 py-12 text-center shadow-sm sm:px-10">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F1D9C6] text-[#49643F]">
-                <ImageIcon className="h-7 w-7" aria-hidden="true" />
-              </div>
-              <h2 className="mt-5 font-serif text-3xl font-medium text-[#354B3F]">
-                Community photos will be added here
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl leading-relaxed text-[#536153]">
-                Project photographs will be added here as they are shared. In
-                the meantime, learn about the Samiti’s work and areas of focus.
-              </p>
-              <Link
-                href="/social-work"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#49643F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#354C31]"
-              >
-                Explore our work <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          )}
-        </section>
-      </div>
-    );
+    return <SocialWorkGallery />;
   }
 
   return (
-    <div className="flex flex-col bg-[#F6EEDD] text-[#354B3F]">
-      <section className="bg-[#F1D9C6] px-5 py-10 sm:px-10 sm:py-16">
-        <div className="mx-auto grid max-w-[1200px] items-center gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
-          <div className="py-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#49643F]">
-              Shubh Shree Seva Samiti · Bhopal
+    <div className="flex flex-col bg-[#F2E9D7] text-[#22342A]">
+      <SocialWorkHeroCarousel />
+
+      <section className="bg-[#263C2E] px-5 py-12 text-[#F6EBD4] sm:px-10 sm:py-16">
+        <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D8A478]">
+              About Shubh Shree Seva Samiti
             </p>
-            <h1 className="mt-4 max-w-xl font-serif text-4xl font-medium leading-tight text-[#354B3F] sm:text-6xl">
-              Showing up for our community.
-            </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#5B6257] sm:text-lg">
-              Education, outreach, and social welfare—built around people.
+            <h2 className="mt-3 font-serif text-3xl font-medium leading-tight sm:text-4xl">
+              Empowering people. Transforming lives. Building a better society.
+            </h2>
+          </div>
+          <div className="space-y-4 text-base leading-relaxed text-[#EEE3CA]">
+            <p>
+              Shubh Shree Seva Samiti is a social welfare organization
+              committed to meaningful and sustainable change. Its supplied
+              profile describes work for underprivileged, disadvantaged, and
+              marginalized communities, with a belief that everyone deserves
+              opportunity, education, dignity, and a better quality of life.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="#focus-areas"
-                className="inline-flex items-center gap-2 bg-[#49643F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#354C31]"
-              >
-                Explore our work <ArrowRight className="h-4 w-4" />
+            <p>
+              The organization states that it has 11 years of experience in
+              social service. Its work spans child education and development,
+              women&apos;s empowerment, social welfare, skill development, and
+              community-based initiatives.
+            </p>
+            <p>
+              Teamwork, transparency, accountability, and community
+              participation are identified in the profile as important to its
+              approach. Explore the programs, read the organization&apos;s
+              background, or view community photo stories.
+            </p>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm font-semibold text-[#D8A478]">
+              <Link href="/social-work/about" className="underline underline-offset-4 hover:text-white">
+                About the organization
               </Link>
-              <Link
-                href="/social-work/gallery"
-                className="inline-flex items-center gap-2 border border-[#71836E]/45 px-5 py-3 text-sm font-semibold text-[#49643F] transition-colors hover:border-[#49643F] hover:text-[#354C31]"
-              >
-                Photo stories
+              <Link href="/social-work/programs" className="underline underline-offset-4 hover:text-white">
+                Our programs
+              </Link>
+              <Link href="/social-work/gallery" className="underline underline-offset-4 hover:text-white">
+                Community gallery
               </Link>
             </div>
-          </div>
-          <div className="grid grid-cols-[1.35fr_0.85fr] items-end gap-3 sm:gap-4">
-            <figure className="relative aspect-[4/5] overflow-hidden bg-[#D5E4D2]">
-              <SiteImage
-                src="/images/social-work/gallery/story-05.webp"
-                alt="Children receive books during an education outreach activity."
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 65vw, 40vw"
-              />
-            </figure>
-            <figure className="relative mb-8 aspect-[3/4] overflow-hidden bg-[#D5E4D2] sm:mb-12">
-              <SiteImage
-                src="/images/social-work/gallery/story-02.webp"
-                alt="A mother and child at a community event."
-                className="object-cover"
-                sizes="(max-width: 1024px) 40vw, 25vw"
-              />
-            </figure>
           </div>
         </div>
       </section>
 
-      <section id="field-film" className="bg-[#DDEAD8] px-5 py-12 sm:px-10 sm:py-16">
+      <section id="field-film" className="bg-[#B8CDAE] px-5 py-12 sm:px-10 sm:py-16">
         <div className="mx-auto grid max-w-[1200px] items-center gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12">
           <video
             className="aspect-video w-full bg-black"
@@ -352,25 +295,60 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
             Your browser does not support HTML video.
           </video>
           <div className="py-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#546D49]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#344E30]">
               From the field
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-medium text-[#354B3F] sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-medium text-[#22342A] sm:text-4xl">
               A closer look.
             </h2>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#DEEAF0] px-5 py-12 sm:px-10 sm:py-16">
+      <section className="px-5 py-12 sm:px-10 sm:py-16">
+        <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#344E30]">
+              Our purpose
+            </p>
+            <h2 className="mt-3 font-serif text-3xl font-medium text-[#22342A] sm:text-4xl">
+              Empowering people, transforming lives.
+            </h2>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <article>
+              <h3 className="font-serif text-xl font-medium text-[#22342A]">Mission</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#435447]">
+                Promote education, empower women, support children, develop
+                communities, and work on social welfare initiatives.
+              </p>
+            </article>
+            <article>
+              <h3 className="font-serif text-xl font-medium text-[#22342A]">Vision</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#435447]">
+                An educated, healthy, empowered, and self-reliant society where
+                everyone has equal opportunity and dignity.
+              </p>
+            </article>
+            <Link
+              href="/social-work/about"
+              className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#354B2F] hover:text-[#263A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#354B2F]"
+            >
+              About the organization <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#B2C9D0] px-5 py-12 sm:px-10 sm:py-16">
         <div className="mx-auto max-w-[1200px]">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-serif text-3xl font-medium text-[#354B3F] sm:text-4xl">
+            <h2 className="font-serif text-3xl font-medium text-[#22342A] sm:text-4xl">
               Moments from the community
             </h2>
             <Link
               href="/social-work/gallery"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#49643F] transition-colors hover:text-[#354C31]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#354B2F] transition-colors hover:text-[#263A2C]"
             >
               See all photos <ArrowRight className="h-4 w-4" />
             </Link>
@@ -379,7 +357,7 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
             {SOCIAL_WORK_MOMENTS.map((item, index) => (
               <figure
                 key={item.id}
-                className={`relative overflow-hidden bg-[#D6E4E9] ${
+                className={`relative overflow-hidden bg-[#AFC7CE] ${
                   index === 0
                     ? 'aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[420px]'
                     : 'aspect-[4/3]'
@@ -401,61 +379,93 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
       </section>
 
       <section id="focus-areas" className="px-5 py-12 sm:px-10 sm:py-16">
-        <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
-          <header>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#546D49]">
-              Our work
-            </p>
-            <h2 className="mt-3 max-w-sm font-serif text-3xl font-medium text-[#354B3F] sm:text-4xl">
-              Supporting people and communities.
-            </h2>
-          </header>
-          <div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {FEATURED_SOCIAL_WORK_AREAS.map((initiative) => (
-                <article
-                  key={initiative.id}
-                  className="border-t border-[#71836E]/25 py-4"
-                >
-                  <h3 className="font-serif text-lg font-medium text-[#354B3F] sm:text-xl">
-                    {initiative.title}
-                  </h3>
-                </article>
-              ))}
+        <div className="mx-auto max-w-[1200px]">
+          <header className="mb-7 grid gap-4 md:grid-cols-[0.7fr_1.3fr] md:items-end md:gap-12">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#344E30]">
+                Our work
+              </p>
+              <h2 className="mt-3 max-w-sm font-serif text-3xl font-medium text-[#22342A] sm:text-4xl">
+                Supporting people and communities.
+              </h2>
             </div>
-            <details className="mt-4 border-t border-[#71836E]/35 py-4">
-              <summary className="w-fit cursor-pointer text-sm font-semibold text-[#49643F] marker:text-[#49643F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#49643F]">
-                More work areas
-              </summary>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {MORE_SOCIAL_WORK_AREAS.map((initiative) => (
-                  <li
-                    key={initiative.id}
-                    className="border-l-2 border-[#829A71] pl-3 text-sm text-[#536153]"
+            <p className="max-w-3xl leading-relaxed text-[#435447]">
+              The areas below are taken from the organization&apos;s supplied
+              profile. Learn about each focus area and explore related community
+              photographs; verified outcome figures have not been provided.
+            </p>
+          </header>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SOCIAL_WORK_PROGRAM_DETAILS.map((program) => (
+              <article
+                key={program.id}
+                className="overflow-hidden border border-[#53694F]/30 bg-[#F1E9D5]"
+              >
+                <figure className="relative aspect-[4/3] bg-[#B8CDAE]">
+                  <SiteImage
+                    src={program.image.image}
+                    alt={program.image.alt}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                </figure>
+                <div className="p-5">
+                  <h3 className="font-serif text-xl font-medium text-[#22342A]">
+                    {program.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#435447]">
+                    {program.introduction}
+                  </p>
+                  <Link
+                    href={`/social-work/programs#${program.id}`}
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#354B2F] hover:text-[#263A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#354B2F]"
                   >
-                    {initiative.title}
-                  </li>
-                ))}
-              </ul>
-            </details>
+                    Program details <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#F1DFCE] px-5 py-10 sm:px-10 sm:py-14">
+      <section className="bg-[#B8CDAE] px-5 py-10 sm:px-10 sm:py-14">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#344E30]">
+              Support community work
+            </p>
+            <h2 className="mt-2 max-w-2xl font-serif text-3xl font-medium text-[#22342A] sm:text-4xl">
+              Your contribution can help sustain social welfare activities.
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#435447]">
+              Donation methods and documents will be published only after
+              official details have been verified.
+            </p>
+          </div>
+          <Link
+            href="/social-work/donate-and-partner"
+            className="inline-flex w-fit shrink-0 items-center gap-2 bg-[#354B2F] px-5 py-3 text-sm font-semibold text-white hover:bg-[#263A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22342A]"
+          >
+            Donate &amp; Partner <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
+      <section className="bg-[#DDAF8D] px-5 py-10 sm:px-10 sm:py-14">
         <div className="mx-auto grid max-w-[1200px] gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#546D49]">
-              11 years of service
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#344E30]">
+              11 years of social service, as stated
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium text-[#354B3F] sm:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-medium text-[#22342A] sm:text-4xl">
               Connect with the Samiti
             </h2>
           </div>
           <address className="grid gap-3 not-italic sm:grid-cols-3">
             <a
               href="mailto:ngoshubhshreesrwasamiti@gmail.com"
-              className="break-words border border-[#71836E]/30 bg-[#F9F1E4] p-4 text-sm font-semibold text-[#354C31] transition-colors hover:bg-[#F4E9D7]"
+              className="break-words border border-[#53694F]/30 bg-[#EFE2C8] p-4 text-sm font-semibold text-[#263A2C] transition-colors hover:bg-[#D7B996]"
             >
               Email
               <span className="mt-2 block font-normal">
@@ -463,16 +473,16 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
               </span>
             </a>
             <a
-              href="tel:7000016941"
-              className="border border-[#71836E]/30 bg-[#F9F1E4] p-4 text-sm font-semibold text-[#354C31] transition-colors hover:bg-[#F4E9D7]"
+              href="tel:+917000016941"
+              className="border border-[#53694F]/30 bg-[#EFE2C8] p-4 text-sm font-semibold text-[#263A2C] transition-colors hover:bg-[#D7B996]"
             >
               Phone
               <span className="mt-2 block font-normal">7000016941</span>
             </a>
-            <p className="border border-[#71836E]/30 bg-[#F9F1E4] p-4 text-sm font-semibold text-[#354C31]">
+            <p className="border border-[#53694F]/30 bg-[#EFE2C8] p-4 text-sm font-semibold text-[#263A2C]">
               Address
               <span className="mt-2 block font-normal">
-                Shree Krishna housing society, Chunabhatti Kolar Road
+                Shree Krishna Housing Society, Chunabhatti, Kolar Road, Bhopal.
               </span>
             </p>
           </address>

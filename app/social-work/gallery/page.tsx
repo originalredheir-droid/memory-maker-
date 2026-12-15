@@ -1,9 +1,9 @@
 import { SocialWorkView } from '@/components/DivisionViews';
-import { createPageMetadata } from '@/lib/page-metadata';
+import { createSocialWorkMetadata } from '@/lib/social-work-content';
 
-export const metadata = createPageMetadata(
+export const metadata = createSocialWorkMetadata(
   'Social Work Gallery | Shubh Shree Seva Samiti',
-  'Photographs of the people, places, and community activities connected to Shubh Shree Seva Samiti.',
+  'Accessible photo stories of the people, places, and community activities connected to Shubh Shree Seva Samiti.',
   '/social-work/gallery'
 );
 
