@@ -113,54 +113,6 @@ export const SOCIAL_WORK_PROGRAM_DETAILS = [
   },
 ] as const;
 
-export const REPORT_DOCUMENT_GROUPS = [
-  {
-    title: 'Annual reports',
-    description: 'Year-wise organizational and programme summaries.',
-    entries: ['Annual organizational report'],
-  },
-  {
-    title: 'Audited financial statements',
-    description: 'Financial statements and audit documents for the relevant years.',
-    entries: ['Audited financial statement'],
-  },
-  {
-    title: 'Activity reports',
-    description: 'Records of activities and programme work.',
-    entries: ['Activity report'],
-  },
-  {
-    title: 'Registration certificates',
-    description: 'Organization registration and related legal documents.',
-    entries: ['Society registration certificate'],
-  },
-  {
-    title: 'Tax-related certificates',
-    description: 'Tax-related certificates, if held and verified.',
-    entries: ['Organization PAN', '12A / 12AB', '80G'],
-  },
-  {
-    title: 'CSR documentation',
-    description: 'CSR-related documentation, if applicable and verified.',
-    entries: ['CSR-1', 'NGO Darpan'],
-  },
-  {
-    title: 'Organizational policies',
-    description: 'Current policies approved for public sharing.',
-    entries: ['Organizational policies'],
-  },
-];
-
-export const DONATION_DOCUMENTS = [
-  'Society Registration Certificate',
-  'Organization PAN',
-  '12A / 12AB',
-  '80G',
-  'CSR-1',
-  'NGO Darpan',
-  'FCRA (if applicable)',
-];
-
 export function createSocialWorkMetadata(title: string, description: string, path: string): Metadata {
   return {
     title,

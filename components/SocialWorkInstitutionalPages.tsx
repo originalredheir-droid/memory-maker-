@@ -2,12 +2,9 @@ import Link from 'next/link';
 import { ArrowRight, FileText } from 'lucide-react';
 import SiteImage from '@/components/SiteImage';
 import {
-  DONATION_DOCUMENTS,
-  REPORT_DOCUMENT_GROUPS,
   SOCIAL_WORK_CONTACT,
   SOCIAL_WORK_PROGRAM_DETAILS,
 } from '@/lib/social-work-content';
-import { CsrEnquiryForm, GeneralEnquiryForm } from '@/components/SocialWorkEnquiryForms';
 import SocialWorkGallery from '@/components/SocialWorkGallery';
 
 const SECTION_CLASS = 'px-5 py-12 sm:px-8 sm:py-16';
@@ -308,46 +305,6 @@ export function SocialWorkProgramsPage() {
   );
 }
 
-export function SocialWorkReportsPage() {
-  return (
-    <>
-      <PageIntro
-        eyebrow="Reports & transparency"
-        title="Documents and reporting."
-        description="Official reports and certificates will be published here after they are supplied and approved for public sharing. No document or registration status is implied by this page."
-      />
-      <section className={SECTION_CLASS}>
-        <div className={CONTAINER_CLASS}>
-          <div className="mb-7 border-l-4 border-[#354B2F] bg-[#B8CDAE] p-4 leading-relaxed text-[#22342A]">
-            Documents have not yet been provided for publication. Items marked
-            pending are not links and cannot currently be viewed or downloaded.
-          </div>
-          <div className="space-y-8">
-            {REPORT_DOCUMENT_GROUPS.map((group) => (
-              <section key={group.title} aria-labelledby={`reports-${group.title.replaceAll(' ', '-')}`}>
-                <h2
-                  id={`reports-${group.title.replaceAll(' ', '-')}`}
-                  className="font-serif text-2xl font-medium text-[#22342A]"
-                >
-                  {group.title}
-                </h2>
-                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#435447]">
-                  {group.description}
-                </p>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {group.entries.map((entry) => (
-                    <PendingDocument key={entry} title={entry} />
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
 function DonationMethodCard({
   title,
   description,
@@ -369,31 +326,6 @@ function DonationMethodCard({
           </div>
         ))}
       </dl>
-    </article>
-  );
-}
-
-function DonationDocumentCard({ title }: { title: string }) {
-  return (
-    <article className="border border-[#53694F]/30 bg-[#F1E9D5] p-4">
-      <h3 className="font-semibold text-[#22342A]">{title}</h3>
-      <dl className="mt-3 space-y-2 text-sm text-[#435447]">
-        <div>
-          <dt className="inline font-medium text-[#22342A]">Registration number: </dt>
-          <dd className="inline">Not supplied / pending verification</dd>
-        </div>
-        <div>
-          <dt className="inline font-medium text-[#22342A]">Status: </dt>
-          <dd className="inline">Not verified</dd>
-        </div>
-        <div>
-          <dt className="inline font-medium text-[#22342A]">Validity: </dt>
-          <dd className="inline">To be confirmed, where applicable</dd>
-        </div>
-      </dl>
-      <p className="mt-3 border-t border-[#53694F]/20 pt-3 text-xs leading-relaxed text-[#495A49]">
-        Document pending from organization. No certificate is represented as held.
-      </p>
     </article>
   );
 }
@@ -421,10 +353,10 @@ export function SocialWorkDonatePartnerPage() {
                 Donate Now
               </a>
               <a
-                href="#csr-partnership"
+                href="#contact"
                 className="border border-[#354B2F] px-5 py-3 text-sm font-semibold text-[#22342A] hover:bg-[#B8CDAE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22342A]"
               >
-                Become a CSR Partner
+                Contact the Samiti
               </a>
             </div>
           </div>
@@ -493,10 +425,10 @@ export function SocialWorkDonatePartnerPage() {
           <p className={KICKER_CLASS}>Donation methods</p>
           <h2 className={H2_CLASS}>Official details will be added after verification.</h2>
           <p className="mt-4 max-w-3xl border-l-4 border-[#354B2F] bg-[#F2E9D7] p-4 leading-relaxed text-[#22342A]">
-            Please do not transfer money using unverified information. Account,
-            UPI, and QR details are not yet available on this website.
+            Please do not transfer money using unverified information. Bank
+            account and QR code details are not yet available on this website.
           </p>
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-4 sm:grid-cols-2">
             <DonationMethodCard
               title="Bank transfer"
               description="Banking details have not been supplied or verified."
@@ -506,14 +438,6 @@ export function SocialWorkDonatePartnerPage() {
                 ['Account number', 'Not provided'],
                 ['IFSC', 'Not provided'],
                 ['Branch', 'Not provided'],
-              ]}
-            />
-            <DonationMethodCard
-              title="UPI donation"
-              description="No UPI payment details are active on this page."
-              details={[
-                ['UPI ID', 'Not provided; pending verification'],
-                ['Payment status', 'Not available'],
               ]}
             />
             <DonationMethodCard
@@ -528,28 +452,14 @@ export function SocialWorkDonatePartnerPage() {
         </div>
       </section>
 
-      <section className={SECTION_CLASS}>
-        <div className={CONTAINER_CLASS}>
-          <p className={KICKER_CLASS}>Registration &amp; tax documentation</p>
-          <h2 className={H2_CLASS}>Verification before representation.</h2>
-          <p className="mt-4 max-w-3xl leading-relaxed text-[#435447]">
-            The following cards are document placeholders only. This website
-            does not confirm that the Samiti holds any listed registration or
-            certificate. Tax treatment and eligibility for domestic or foreign
-            donations have not been verified.
-          </p>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {DONATION_DOCUMENTS.map((document) => (
-              <DonationDocumentCard key={document} title={document} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#B8CDAE] px-5 py-12 sm:px-8 sm:py-16">
+      <section id="financial-transparency" className="bg-[#B8CDAE] px-5 py-12 sm:px-8 sm:py-16">
         <div className={CONTAINER_CLASS}>
           <p className={KICKER_CLASS}>Financial transparency</p>
-          <h2 className={H2_CLASS}>Reports will be shared when approved.</h2>
+          <h2 className={H2_CLASS}>Annual financial reports</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-[#435447]">
+            Financial and organizational reporting will be published here when
+            supplied and approved for sharing.
+          </p>
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               'Annual financial reports',
@@ -561,42 +471,11 @@ export function SocialWorkDonatePartnerPage() {
               <PendingDocument key={title} title={title} />
             ))}
           </div>
-          <Link
-            href="/social-work/reports"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#354B2F] hover:text-[#263A2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#354B2F]"
-          >
-            Visit Reports &amp; Transparency <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
-      <section id="csr-partnership" className="scroll-mt-24 px-5 py-12 sm:px-8 sm:py-16">
-        <div className={`${CONTAINER_CLASS} grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12`}>
-          <div>
-            <p className={KICKER_CLASS}>CSR &amp; institutional partnerships</p>
-            <h2 className={H2_CLASS}>Explore areas for collaboration.</h2>
-            <p className="mt-4 leading-relaxed text-[#435447]">
-              Organizations and institutions may enquire about possible
-              collaboration around education initiatives, women&apos;s
-              empowerment, skill development, community welfare, and social
-              development projects.
-            </p>
-            <p className="mt-4 border-l-2 border-[#5A704A] bg-[#F2E9D7] p-3 text-sm leading-relaxed text-[#435447]">
-              An enquiry does not confirm CSR-1 status, project eligibility, or
-              implementation eligibility. These details require verification.
-            </p>
-          </div>
-          <div>
-            <h3 className="mb-4 font-serif text-2xl font-medium text-[#22342A]">
-              CSR partnership enquiry
-            </h3>
-            <CsrEnquiryForm />
-          </div>
         </div>
       </section>
 
       <section id="contact" className="scroll-mt-24 border-y border-[#53694F]/20 bg-[#B2C9D0] px-5 py-12 sm:px-8 sm:py-16">
-        <div className={`${CONTAINER_CLASS} grid gap-8 lg:grid-cols-2 lg:gap-12`}>
+        <div className={CONTAINER_CLASS}>
           <div>
             <p className={KICKER_CLASS}>Contact &amp; connect</p>
             <h2 className={H2_CLASS}>Speak with the organization.</h2>
@@ -624,16 +503,6 @@ export function SocialWorkDonatePartnerPage() {
                 profiles: pending confirmation. No external link is active.
               </p>
             </address>
-          </div>
-          <div className="border border-[#53694F]/30 bg-[#F2E9D7] p-5 sm:p-7">
-            <h3 className="font-serif text-2xl font-medium text-[#22342A]">
-              General enquiry
-            </h3>
-            <p className="mb-5 mt-2 text-sm leading-relaxed text-[#435447]">
-              For now, use the official contact details above to reach the
-              organization. This form is a layout preview only.
-            </p>
-            <GeneralEnquiryForm />
           </div>
         </div>
       </section>

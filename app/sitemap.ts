@@ -18,7 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/social-work/about',
     '/social-work/programs',
     '/social-work/gallery',
-    '/social-work/reports',
     '/social-work/donate-and-partner',
   ];
 

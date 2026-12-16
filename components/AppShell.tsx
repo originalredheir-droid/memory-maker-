@@ -12,7 +12,6 @@ const SOCIAL_WORK_LINKS = [
   { href: '/social-work/about', label: 'About' },
   { href: '/social-work/programs', label: 'Our Work' },
   { href: '/social-work/gallery', label: 'Gallery' },
-  { href: '/social-work/reports', label: 'Reports' },
 ];
 
 function SocialWorkNavigation() {
