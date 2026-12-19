@@ -82,15 +82,6 @@ const FEATURED_PRODUCTS = [
       'https://lh3.googleusercontent.com/aida-public/AB6AXuA5pSdHonCbYcE7T0hoj6-aqUWhBxcsin_b_OHeaToEory4bQRtVc5dOPA9xLXvbOODwlKieYvX1f3LoGqMUWaCBdDv-Y0uMO8Gv7Bvid6i_GgFIKMrSlyJWRd93XHLnsOmuEx9wZxT_s52wFDB-o-luEUzwmiYAqRhzt67h-Wp0AQSAlNgpqPxrr0i-iDz9XjOHh1PATtfg_orwYjwNGjByPlMOXQWATrzp0GsE566CtcCffpoaH0_',
   },
   {
-    category: 'Drinkware',
-    title: 'Pastel Ceramic Mugs',
-    desc: 'Matte stoneware mugs in curated pastel glazes with subtle logo etching.',
-    bg: 'bg-pastel-sage',
-    detailHref: '/products/matte-pastel-stoneware-mug',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDyUVrTd0Q046yCuEPOmfg2Q35U24rKmQlMUf2k2-gEFiRXoHWZC0TJU97z5bFgve5uPV46RjfEj8em-esekZTpug-vBsdkgEvKfAnSpoH7rvx9VzvBVt2-EjQERTPL8zTgLr2W3JajL9peWbTGsumPgymk5jHOgHp7sA9BsU6S76QpJEcZiuF7kJ4H16vfgKLTv_Sj-wyQrmLom8sZikRZnXjmN21OYxYoWOz3ajpNSHGmCQzcoTcG',
-  },
-  {
     category: 'Awards & Recognition',
     title: 'Wooden Appreciation Plaque',
     desc: 'Sculpted walnut and brushed brass recognition plaque for milestone awards.',
