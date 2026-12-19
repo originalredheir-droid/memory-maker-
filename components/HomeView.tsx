@@ -91,15 +91,6 @@ const FEATURED_PRODUCTS = [
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDyUVrTd0Q046yCuEPOmfg2Q35U24rKmQlMUf2k2-gEFiRXoHWZC0TJU97z5bFgve5uPV46RjfEj8em-esekZTpug-vBsdkgEvKfAnSpoH7rvx9VzvBVt2-EjQERTPL8zTgLr2W3JajL9peWbTGsumPgymk5jHOgHp7sA9BsU6S76QpJEcZiuF7kJ4H16vfgKLTv_Sj-wyQrmLom8sZikRZnXjmN21OYxYoWOz3ajpNSHGmCQzcoTcG',
   },
   {
-    category: 'Stationery & Office',
-    title: 'Executive Notebook & Pen Set',
-    desc: 'Textured vegan-leather folio paired with a balanced metal rollerball pen.',
-    bg: 'bg-pastel-powder-blue',
-    detailHref: '/products/executive-vegan-leather-folio-suite',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDPTeqQIJ-KIdICXfFePSpMT-1cL0WjXbxIRbN-SeDGAbAd_bj1Worbhvvxf-XFjqssM5T3kW7n9pzZB8PrTiagbofJDNbryhbX9zc_VFe2KPIMCdbuT8jenKRwbR73dhZancHmuNc5QFhGMucjmAKO8FbVVxxATt2xLGqIbKazt96NwpgP-oSi3OF0XRpuIOMpEhPxlmcDjZUXh-lB9YWVM6RXFqEPzpj3QF2-Pua71udATPXBqHxo',
-  },
-  {
     category: 'Awards & Recognition',
     title: 'Wooden Appreciation Plaque',
     desc: 'Sculpted walnut and brushed brass recognition plaque for milestone awards.',

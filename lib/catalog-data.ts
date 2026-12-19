@@ -194,62 +194,6 @@ export const PRODUCTS: ProductItem[] = [
     },
   },
   {
-    slug: 'executive-vegan-leather-folio-suite',
-    sku: 'MM-ST-042',
-    title: 'Executive Vegan Leather Folio & Pen Suite',
-    category: 'Stationery & Folios',
-    categorySlug: 'stationery-and-office',
-    occasions: ['Employee Welcome', 'Leadership Retreat', 'Client Appreciation'],
-    material: 'Vegan Leatherette',
-    customisation: ['Blind Debossing', 'Metallic Foil Stamping'],
-    badge: 'Foil Debossed',
-    pastelBg: 'bg-pastel-sage',
-    moq: 25,
-    moqLabel: '25 units',
-    leadDays: 12,
-    leadLabel: '12 days',
-    description:
-      'Grain vegan leather cover with metallic magnetic clasp, 100gsm fountain paper, and weighted brass ballpoint.',
-    longDescription:
-      'Structured executive stationery suite combining a tactile grain folio, Smyth-sewn 192-page notebook, and balanced metal rollerball inside a presentation case.',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCYUXV6GZ7Is3OWY3JBy60EBvlHR_T7oxD4m60meCgpjnnQ_jINU3JqOEs5N6ide6Jp70R-tn0IuUAFsspaYTxYm3SRRi9iEBsBf8NwAftzw5mq7AtrV1w2p38ZJhEEAoteWI5K2JXXLRDvrOgkajn0Pn9uorJUSC9SOJ4uXPW-Iu-DZsY08YXkiP4ZiSjS7gqBNYksizVKBxYdNlV2MRvmjPBNv5802FT7WsXzp48',
-    gallery: [
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCYUXV6GZ7Is3OWY3JBy60EBvlHR_T7oxD4m60meCgpjnnQ_jINU3JqOEs5N6ide6Jp70R-tn0IuUAFsspaYTxYm3SRRi9iEBsBf8NwAftzw5mq7AtrV1w2p38ZJhEEAoteWI5K2JXXLRDvrOgkajn0Pn9uorJUSC9SOJ4uXPW-Iu-DZsY08YXkiP4ZiSjS7gqBNYksizVKBxYdNlV2MRvmjPBNv5802FT7WsXzp48',
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCE2GgjK5BOD7ZQz351-_UphUjWowL4QFtXd0scKWfAi7YwdRZQtAtWNt-ezOnucchK_Y9KxRb-brGa9HtGftSfPb2ztnMa6FuAG-0S5rjdR5DCnvRry8huzcS7NyWmHuaB2ZM5xInxu5zAjDuev_Yw__IPFriF92dqtxWwQBY45Ee6YvW9AhmiaIN7RYHR1SqVHu5D_KwBLmToKfV-yI0JUludPlZtJm05nG9gsQGIFPX1RnKaNSiE',
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBn7T79CTLMHpDeo9dHnM1ibAyd-RYb9nNpRezOvjBueRu_K02b97o_zA-E3hCmqhYyRiF0AYD_hYaoDvEmSsV-kjogkhqeUkB09BBRGAc8wDDkipXAFcVIqYcuIjNxrZEL_cQDHipD_8qeBRW2XmIpPcn07EnPBrqHgaZp8yqSlLMuHQ-rVUxE6pR7pq8bP2xtM9sZM1iLfJxPoc8oz0eaN6XRppm_5ZEZkVrxHEY',
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCVPVmJVe1HYNPfIyU2-ZqyJ5OrZTAKe_xJyRc34ibuMU2eACWQe77A67Vb-hYnRKz35pdF37rDf6JVID3qmZz7wL_yFSRTGkHtuzAHWsxPK2ApR-MEbzoFrX7g4vUFmCiisVScfiieIFf0Bk13EBB2pOhHoR8CddOwY72J2gSiTyEOkW3Zs0PYVguFLVr_Kmy9i0-95qGsVZQn2116lbAJGhDOn1GW4-aHJRM-BMQ',
-    ],
-    glazes: [
-      { name: 'Botanical Sage', hex: '#7A8C7B' },
-      { name: 'Midnight Navy', hex: '#28364A' },
-      { name: 'Warm Saddle Amber', hex: '#B46936' },
-      { name: 'Graphite Charcoal', hex: '#343338' },
-    ],
-    brandingRange: 'Blind Deboss Crest, Gold/Copper Foil Stamp, Laser Pen Clip',
-    packagingNote: 'Rigid presentation sleeve with satin pull-tab',
-    specs: {
-      material: [
-        { label: 'Cover Material', value: 'Phthalate-Free Fine Grain PU' },
-        { label: 'Paper Stock', value: '100 GSM Acid-Free Ivory' },
-        { label: 'Pen Body', value: 'Weighted Lacquered Brass' },
-        { label: 'Binding', value: 'Lay-Flat Smyth-Sewn Spine' },
-      ],
-      dimensions: [
-        { label: 'Folio Size', value: '235 mm × 175 mm (A5+)' },
-        { label: 'Pages', value: '192 Ruled or Dotted Leaves' },
-        { label: 'Pen Refill', value: 'Standard Schmidt Rollerball' },
-        { label: 'Box Weight', value: '680 g complete suite' },
-      ],
-      care: [
-        { label: 'Refillable', value: 'Yes, accepts standard A5 inserts' },
-        { label: 'Bookmark', value: 'Double woven grosgrain ribbons' },
-        { label: 'Foil Durability', value: 'Heat-bonded metallic leaf' },
-        { label: 'MOQ Tier', value: 'Starts at 25 custom suites' },
-      ],
-    },
-  },
-  {
     slug: 'sculpted-walnut-brass-plaque',
     sku: 'MM-AW-011',
     title: 'Sculpted FSC Walnut & Brushed Brass Plaque',
