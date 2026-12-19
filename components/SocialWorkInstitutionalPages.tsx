@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, FileText } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import SiteImage from '@/components/SiteImage';
 import {
   SOCIAL_WORK_CONTACT,
@@ -44,31 +44,6 @@ function PageIntro({
 
 function PendingValue({ children = 'To be supplied by the organization' }: { children?: string }) {
   return <span className="font-normal text-[#435447]">{children}</span>;
-}
-
-function PendingDocument({ title }: { title: string }) {
-  return (
-    <article className="flex h-full flex-col border border-[#53694F]/30 bg-[#F1E9D5] p-5">
-      <div className="flex items-start gap-3">
-        <FileText aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#354B2F]" />
-        <h3 className="font-serif text-xl font-medium text-[#22342A]">{title}</h3>
-      </div>
-      <p className="mt-4 text-sm leading-relaxed text-[#435447]">
-        Document pending from organization.
-      </p>
-      <dl className="mt-4 space-y-2 border-t border-[#53694F]/20 pt-3 text-xs leading-relaxed text-[#495A49]">
-        <div>
-          <dt className="inline font-semibold text-[#435447]">Document year: </dt>
-          <dd className="inline">To be supplied</dd>
-        </div>
-        <div>
-          <dt className="inline font-semibold text-[#435447]">Issue / validity: </dt>
-          <dd className="inline">To be supplied where applicable</dd>
-        </div>
-        <p>No view or download is available until an approved document is supplied.</p>
-      </dl>
-    </article>
-  );
 }
 
 export function SocialWorkAboutPage() {
@@ -305,31 +280,6 @@ export function SocialWorkProgramsPage() {
   );
 }
 
-function DonationMethodCard({
-  title,
-  description,
-  details,
-}: {
-  title: string;
-  description: string;
-  details: [string, string][];
-}) {
-  return (
-    <article className="flex h-full flex-col border border-[#53694F]/30 bg-[#F1E9D5] p-5">
-      <h3 className="font-serif text-xl font-medium text-[#22342A]">{title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-[#435447]">{description}</p>
-      <dl className="mt-5 space-y-3 border-t border-[#53694F]/20 pt-4 text-sm">
-        {details.map(([label, value]) => (
-          <div key={label} className="grid gap-1">
-            <dt className="font-semibold text-[#22342A]">{label}</dt>
-            <dd className="break-words text-[#435447]">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </article>
-  );
-}
-
 export function SocialWorkDonatePartnerPage() {
   return (
     <>
@@ -422,54 +372,41 @@ export function SocialWorkDonatePartnerPage() {
 
       <section id="donation-methods" className="scroll-mt-24 bg-[#B2C9D0] px-5 py-12 sm:px-8 sm:py-16">
         <div className={CONTAINER_CLASS}>
-          <p className={KICKER_CLASS}>Donation methods</p>
-          <h2 className={H2_CLASS}>Official details will be added after verification.</h2>
-          <p className="mt-4 max-w-3xl border-l-4 border-[#354B2F] bg-[#F2E9D7] p-4 leading-relaxed text-[#22342A]">
-            Please do not transfer money using unverified information. Bank
-            account and QR code details are not yet available on this website.
-          </p>
-          <div className="mt-7 grid gap-4 sm:grid-cols-2">
-            <DonationMethodCard
-              title="Bank transfer"
-              description="Banking details have not been supplied or verified."
-              details={[
-                ['Account holder', 'Pending verification'],
-                ['Bank name', 'Pending verification'],
-                ['Account number', 'Not provided'],
-                ['IFSC', 'Not provided'],
-                ['Branch', 'Not provided'],
-              ]}
-            />
-            <DonationMethodCard
-              title="QR code donation"
-              description="A QR code will only be displayed after it is supplied and verified."
-              details={[
-                ['QR code', 'Pending from organization'],
-                ['Payment status', 'No QR code is active'],
-              ]}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section id="financial-transparency" className="bg-[#B8CDAE] px-5 py-12 sm:px-8 sm:py-16">
-        <div className={CONTAINER_CLASS}>
-          <p className={KICKER_CLASS}>Financial transparency</p>
-          <h2 className={H2_CLASS}>Annual financial reports</h2>
-          <p className="mt-4 max-w-3xl leading-relaxed text-[#435447]">
-            Financial and organizational reporting will be published here when
-            supplied and approved for sharing.
-          </p>
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              'Annual financial reports',
-              'Audited statements',
-              'Donation utilization reports',
-              'Project expenditure reports',
-              'Annual organizational reports',
-            ].map((title) => (
-              <PendingDocument key={title} title={title} />
-            ))}
+          <p className={KICKER_CLASS}>CSR</p>
+          <h2 className={H2_CLASS}>Corporate Social Responsibility</h2>
+          <div className="mt-7 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+            <div className="border-l-4 border-[#354B2F] bg-[#F1E9D5] p-6">
+              <p className="text-lg font-semibold text-[#22342A]">
+                CSR Number: <strong className="font-semibold">CSR00116458</strong>
+              </p>
+              <p className="mt-4 max-w-3xl leading-relaxed text-[#435447]">
+                We welcome corporate partnerships that create meaningful and
+                measurable social impact. Organizations may support community
+                programs, social awareness initiatives, and welfare activities
+                through CSR collaboration.
+              </p>
+              <p className="mt-3 max-w-3xl leading-relaxed text-[#435447]">
+                Every partnership is designed around transparent communication,
+                shared social objectives, and meaningful community engagement.
+                Please contact the Samiti to discuss suitable CSR opportunities
+                and contribution requirements.
+              </p>
+            </div>
+            <article className="border border-[#53694F]/30 bg-[#F1E9D5] p-5 text-center">
+              <h3 className="font-serif text-xl font-medium text-[#22342A]">
+                QR Code
+              </h3>
+              <div className="mx-auto mt-5 grid aspect-square max-w-[220px] place-items-center border-2 border-dashed border-[#53694F]/45 bg-white/40 p-5">
+                <p className="text-sm leading-relaxed text-[#435447]">
+                  QR code
+                  <span className="mt-1 block">Available after verification</span>
+                </p>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-[#435447]">
+                Scan to view or make a contribution when the verified QR code is
+                supplied.
+              </p>
+            </article>
           </div>
         </div>
       </section>
