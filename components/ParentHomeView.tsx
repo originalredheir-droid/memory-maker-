@@ -42,15 +42,15 @@ const GIFT_COLLECTIONS = [
 
 const EVENT_MOMENTS = [
   {
-    image: '/images/home/event-moments/stage-guest.webp',
+    image: '/images/events/gallery/event-09.webp',
     alt: 'A guest in a bright pink outfit stands with an attendee at a stage event.',
   },
   {
-    image: '/images/home/event-moments/award-moment.webp',
+    image: '/images/events/gallery/event-06.webp',
     alt: 'A guest holds an award during a stage event.',
   },
   {
-    image: '/images/home/event-moments/event-team.webp',
+    image: '/images/events/gallery/event-05.webp',
     alt: 'Event participants pose together in front of a decorated stage.',
   },
 ];

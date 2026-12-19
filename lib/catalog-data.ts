@@ -856,10 +856,181 @@ export const ADDITIONAL_CATALOGUE_PRODUCTS: CatalogueProduct[] = [
   },
 ];
 
+const NEW_PRODUCT_IMAGE_DETAILS = [
+  ['employee-welcome-kit-additional-photo', 'Employee Welcome Kit (Additional Photo)'],
+  ['architectural-landmark-souvenir', 'Architectural Landmark Souvenir'],
+  ['backpacks', 'Backpacks'],
+  ['birthday-celebration-box', 'Birthday Celebration Box'],
+  ['camel-heritage-souvenir', 'Camel Heritage Souvenir'],
+  ['canvas-tote-bags', 'Canvas Tote Bags'],
+  ['chocolate-hampers', 'Chocolate Hampers'],
+  ['conference-delegate-kit', 'Conference Delegate Kit'],
+  ['conference-folders', 'Conference Folders'],
+  ['corporate-merchandise-kit', 'Corporate Merchandise Kit'],
+  ['custom-apparel-collection', 'Custom Apparel Collection'],
+  ['dallah-souvenir', 'Dallah Souvenir'],
+  ['desk-organisers', 'Desk Organisers'],
+  ['diwali-celebration-hamper', 'Diwali Celebration Hamper'],
+  ['diwali-brass-diya-hamper', 'Diwali Brass Diya Hamper'],
+  ['dry-fruit-boxes', 'Dry Fruit Boxes'],
+  ['eco-friendly-stationery-kit', 'Eco-Friendly Stationery Kit'],
+  ['employee-welcome-kit', 'Employee Welcome Kit'],
+  ['employee-appreciation-hamper', 'Employee Appreciation Hamper'],
+  ['event-merchandise-kit', 'Event Merchandise Kit'],
+  ['executive-essentials-kit', 'Executive Essentials Kit'],
+  ['executive-luxury-set', 'Executive Luxury Set'],
+  ['executive-gifting-set', 'Executive Gifting Set'],
+  ['falcon-trophy', 'Falcon Trophy'],
+  ['handcrafted-wooden-horse-figurine-heritage-souvenir-collection', 'Handcrafted Wooden Horse Figurine — Heritage Souvenir Collection'],
+  ['hardcover-notebooks', 'Hardcover Notebooks'],
+  ['heritage-khanjar-trophy', 'Heritage Khanjar Trophy'],
+  ['jute-bags', 'Jute Bags'],
+  ['karva-chauth-traditional-gift-set', 'Karva Chauth Traditional Gift Set'],
+  ['leatherette-folders-and-wallets', 'Leatherette Folders and Wallets'],
+  ['lohri-elephant-gift-hamper', 'Lohri Elephant Gift Hamper'],
+  ['luxury-gift-box-for-her', 'Luxury Gift Box for Her'],
+  ['magic-lamp-souvenir', 'Magic Lamp Souvenir'],
+  ['new-joining-starter-pack', 'New Joining Starter Pack'],
+  ['pen-and-pencil-sets', 'Pen and Pencil Sets'],
+  ['personalised-travel-mug', 'Personalised Travel Mug'],
+  ['premium-chocolate-gift-collection', 'Premium Chocolate Gift Collection'],
+  ['premium-dry-fruit-collection', 'Premium Dry Fruit Collection'],
+  ['premium-stationery-gift-set', 'Premium Stationery Gift Set'],
+  ['professional-desk-set', 'Professional Desk Set'],
+  ['promotional-giveaway-kit', 'Promotional Giveaway Kit'],
+  ['promotional-merchandise', 'Promotional Merchandise'],
+  ['recognition-award-set', 'Recognition Award Set'],
+  ['sailing-boat-souvenir', 'Sailing Boat Souvenir'],
+  ['sanchi-stupa-heritage-miniature', 'Sanchi Stupa Heritage Miniature'],
+  ['sling-bags', 'Sling Bags'],
+  ['smart-tech-kit', 'Smart Tech Kit'],
+  ['star-achievement-trophy', 'Star Achievement Trophy'],
+  ['tea-and-coffee-gift-sets', 'Tea and Coffee Gift Sets'],
+  ['tea-time-celebration-box', 'Tea-Time Celebration Box'],
+  ['traditional-blessings-set', 'Traditional Blessings Set'],
+  ['traditional-lohri-basket', 'Traditional Lohri Basket'],
+  ['traditional-wedding-hamper', 'Traditional Wedding Hamper'],
+  ['travel-companion-kit', 'Travel Companion Kit'],
+  ['visiting-card-holders', 'Visiting Card Holders'],
+  ['wedding-return-gift-box', 'Wedding Return Gift Box'],
+  ['wellness-gift-hamper', 'Wellness Gift Hamper'],
+  ['engagement-gift-boxes-and-baskets', 'Engagement Gift Boxes and Baskets'],
+  ['gift-set-for-womens', 'Gift Set for Women'],
+  ['gift-box', 'Gift Box'],
+  ['laptop-bags', 'Laptop Bags'],
+  ['peacock-bird', 'Peacock Bird'],
+  ['vintage-miniature-train', 'Vintage Miniature Train'],
+] as const;
+
+type ExistingCatalogueCategorySlug =
+  | 'awards-and-souvenirs'
+  | 'bags-and-accessories'
+  | 'corporate-gifting'
+  | 'custom-merchandise'
+  | 'drinkware'
+  | 'festive-traditional-gifts'
+  | 'stationery-and-office'
+  | 'wedding-gifts';
+
+const NEW_PRODUCT_IMAGE_CATEGORIES: Record<
+  (typeof NEW_PRODUCT_IMAGE_DETAILS)[number][0],
+  ExistingCatalogueCategorySlug
+> = {
+  'employee-welcome-kit-additional-photo': 'corporate-gifting',
+  'architectural-landmark-souvenir': 'awards-and-souvenirs',
+  backpacks: 'bags-and-accessories',
+  'birthday-celebration-box': 'corporate-gifting',
+  'camel-heritage-souvenir': 'awards-and-souvenirs',
+  'canvas-tote-bags': 'bags-and-accessories',
+  'chocolate-hampers': 'corporate-gifting',
+  'conference-delegate-kit': 'custom-merchandise',
+  'conference-folders': 'stationery-and-office',
+  'corporate-merchandise-kit': 'custom-merchandise',
+  'custom-apparel-collection': 'custom-merchandise',
+  'dallah-souvenir': 'awards-and-souvenirs',
+  'desk-organisers': 'stationery-and-office',
+  'diwali-celebration-hamper': 'festive-traditional-gifts',
+  'diwali-brass-diya-hamper': 'festive-traditional-gifts',
+  'dry-fruit-boxes': 'corporate-gifting',
+  'eco-friendly-stationery-kit': 'stationery-and-office',
+  'employee-welcome-kit': 'corporate-gifting',
+  'employee-appreciation-hamper': 'corporate-gifting',
+  'event-merchandise-kit': 'custom-merchandise',
+  'executive-essentials-kit': 'corporate-gifting',
+  'executive-luxury-set': 'corporate-gifting',
+  'executive-gifting-set': 'corporate-gifting',
+  'falcon-trophy': 'awards-and-souvenirs',
+  'handcrafted-wooden-horse-figurine-heritage-souvenir-collection':
+    'awards-and-souvenirs',
+  'hardcover-notebooks': 'stationery-and-office',
+  'heritage-khanjar-trophy': 'awards-and-souvenirs',
+  'jute-bags': 'bags-and-accessories',
+  'karva-chauth-traditional-gift-set': 'festive-traditional-gifts',
+  'leatherette-folders-and-wallets': 'stationery-and-office',
+  'lohri-elephant-gift-hamper': 'festive-traditional-gifts',
+  'luxury-gift-box-for-her': 'wedding-gifts',
+  'magic-lamp-souvenir': 'awards-and-souvenirs',
+  'new-joining-starter-pack': 'corporate-gifting',
+  'pen-and-pencil-sets': 'stationery-and-office',
+  'personalised-travel-mug': 'drinkware',
+  'premium-chocolate-gift-collection': 'corporate-gifting',
+  'premium-dry-fruit-collection': 'corporate-gifting',
+  'premium-stationery-gift-set': 'stationery-and-office',
+  'professional-desk-set': 'stationery-and-office',
+  'promotional-giveaway-kit': 'custom-merchandise',
+  'promotional-merchandise': 'custom-merchandise',
+  'recognition-award-set': 'awards-and-souvenirs',
+  'sailing-boat-souvenir': 'awards-and-souvenirs',
+  'sanchi-stupa-heritage-miniature': 'awards-and-souvenirs',
+  'sling-bags': 'bags-and-accessories',
+  'smart-tech-kit': 'custom-merchandise',
+  'star-achievement-trophy': 'awards-and-souvenirs',
+  'tea-and-coffee-gift-sets': 'corporate-gifting',
+  'tea-time-celebration-box': 'corporate-gifting',
+  'traditional-blessings-set': 'festive-traditional-gifts',
+  'traditional-lohri-basket': 'festive-traditional-gifts',
+  'traditional-wedding-hamper': 'wedding-gifts',
+  'travel-companion-kit': 'bags-and-accessories',
+  'visiting-card-holders': 'stationery-and-office',
+  'wedding-return-gift-box': 'wedding-gifts',
+  'wellness-gift-hamper': 'corporate-gifting',
+  'engagement-gift-boxes-and-baskets': 'wedding-gifts',
+  'gift-set-for-womens': 'wedding-gifts',
+  'gift-box': 'corporate-gifting',
+  'laptop-bags': 'bags-and-accessories',
+  'peacock-bird': 'awards-and-souvenirs',
+  'vintage-miniature-train': 'awards-and-souvenirs',
+};
+
+const EXISTING_CATEGORY_LABELS: Record<ExistingCatalogueCategorySlug, string> = {
+  'awards-and-souvenirs': 'Awards & Souvenirs',
+  'bags-and-accessories': 'Bags & Totes',
+  'corporate-gifting': 'Gift Sets',
+  'custom-merchandise': 'Custom Merchandise',
+  drinkware: 'Drinkware & Ceramics',
+  'festive-traditional-gifts': 'Festive & Traditional Gifts',
+  'stationery-and-office': 'Stationery & Folios',
+  'wedding-gifts': 'Wedding Gifts',
+};
+
+export const NEW_PRODUCT_IMAGES: CatalogueProduct[] =
+  NEW_PRODUCT_IMAGE_DETAILS.map(([slug, title]) => {
+    const categorySlug = NEW_PRODUCT_IMAGE_CATEGORIES[slug];
+
+    return {
+      slug,
+      title,
+      category: EXISTING_CATEGORY_LABELS[categorySlug],
+      categorySlug,
+      image: `/images/products/${categorySlug}/${slug}.webp`,
+    };
+  });
+
 export const CATALOGUE_PRODUCTS: CatalogueProduct[] = [
   ...PRODUCTS,
   ...WEDDING_GIFT_PRODUCTS,
   ...ADDITIONAL_CATALOGUE_PRODUCTS,
+  ...NEW_PRODUCT_IMAGES,
 ];
 
 export const CASE_STUDIES: CaseStudyItem[] = [
