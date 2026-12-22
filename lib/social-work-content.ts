@@ -149,11 +149,12 @@ export function createSocialWorkMetadata(title: string, description: string, pat
       url: path,
       siteName: 'Shubh Shree Seva Samiti',
       type: 'website',
+      locale: 'en_IN',
       images: [
         {
           url: '/images/social-work/gallery/story-05.webp',
-          width: 1200,
-          height: 630,
+          width: 1170,
+          height: 895,
           alt: 'Children take part in an education outreach activity.',
         },
       ],

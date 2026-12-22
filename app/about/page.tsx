@@ -2,8 +2,8 @@ import { AboutMemoryMakersView } from '@/components/DivisionViews';
 import { createPageMetadata } from '@/lib/page-metadata';
 
 export const metadata = createPageMetadata(
-  'About Memory Makers',
-  'Learn about Memory Makers, our souvenir and corporate gifting range, event services, and trusted brand partners. Based in Bhopal.',
+  'About Memory Makers | Bhopal Gifting & Events',
+  'Get to know Memory Makers in Bhopal and explore our corporate gifts, customized souvenirs, and event experiences.',
   '/about'
 );
 

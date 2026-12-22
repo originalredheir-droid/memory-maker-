@@ -2,8 +2,8 @@ import { SocialWorkDonatePartnerPage } from '@/components/SocialWorkInstitutiona
 import { createSocialWorkMetadata } from '@/lib/social-work-content';
 
 export const metadata = createSocialWorkMetadata(
-  'Donate & Partner | Shubh Shree Seva Samiti',
-  'Learn how to support the Samiti’s stated social welfare work, explore pending documentation, and contact the organization about a partnership.',
+  'CSR Partnerships | Shubh Shree Seva Samiti',
+  'Explore CSR partnership opportunities with Shubh Shree Seva Samiti in Bhopal. Contact the organization to confirm current donation methods and documentation.',
   '/social-work/donate-and-partner'
 );
 

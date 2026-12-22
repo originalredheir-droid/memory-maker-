@@ -27,10 +27,10 @@ function SocialWorkNavigation() {
           className="flex items-center gap-2 font-serif text-lg font-semibold text-[#22342A]"
         >
           <Image
-            src="/images/social-work/shubh-shree-seva-samiti.svg"
+            src="/images/social-work/shubh-shree-seva-samiti.webp"
             alt=""
-            width={1170}
-            height={1164}
+            width={256}
+            height={256}
             sizes="44px"
             className="h-11 w-11 object-contain"
           />

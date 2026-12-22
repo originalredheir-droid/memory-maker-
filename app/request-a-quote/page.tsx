@@ -2,8 +2,8 @@ import ContactForm from '@/components/ContactForm';
 import { createPageMetadata } from '@/lib/page-metadata';
 
 export const metadata = createPageMetadata(
-  'Request a Quote | Memory Makers',
-  'Enquire about corporate gifts, souvenirs, or custom merchandise from Memory Makers in Bhopal.',
+  'Request a Corporate Gift Quote | Memory Makers',
+  'Request a quote for corporate gifts, souvenirs, or custom merchandise from Memory Makers in Bhopal.',
   '/request-a-quote'
 );
 

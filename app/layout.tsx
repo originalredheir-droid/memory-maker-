@@ -20,15 +20,27 @@ const sourceSans = Source_Sans_3({
 export const metadata: Metadata = {
   metadataBase: new URL('https://memorymakers.solutions'),
   applicationName: 'Memory Makers',
-  title: 'Memory Makers | Souvenirs, Events & Social Work',
+  title: 'Memory Makers | Corporate Gifts, Souvenirs & Events',
   description:
     'Discover corporate gifts and souvenirs, event services, and community work from Memory Makers in Bhopal, India.',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
-    title: 'Memory Makers | Souvenirs, Events & Social Work',
+    title: 'Memory Makers | Corporate Gifts, Souvenirs & Events',
     description:
       'Discover corporate gifts and souvenirs, event services, and community work from Memory Makers in Bhopal, India.',
     siteName: 'Memory Makers',
     type: 'website',
+    locale: 'en_IN',
     images: [
       {
         url: '/images/brand/memory-makers-social-share.png',

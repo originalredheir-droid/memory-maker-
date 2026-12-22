@@ -423,7 +423,7 @@ export function SocialWorkDonatePartnerPage() {
         <div className={CONTAINER_CLASS}>
           <p className={KICKER_CLASS}>CSR</p>
           <h2 className={H2_CLASS}>Corporate Social Responsibility</h2>
-          <div className="mt-7 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="mt-7">
             <div className="border-l-4 border-[#354B2F] bg-[#F1E9D5] p-6">
               <p className="text-lg font-semibold text-[#22342A]">
                 CSR Number: <strong className="font-semibold">CSR00116458</strong>
@@ -441,21 +441,6 @@ export function SocialWorkDonatePartnerPage() {
                 and contribution requirements.
               </p>
             </div>
-            <article className="border border-[#53694F]/30 bg-[#F1E9D5] p-5 text-center">
-              <h3 className="font-serif text-xl font-medium text-[#22342A]">
-                QR Code
-              </h3>
-              <div className="mx-auto mt-5 grid aspect-square max-w-[220px] place-items-center border-2 border-dashed border-[#53694F]/45 bg-white/40 p-5">
-                <p className="text-sm leading-relaxed text-[#435447]">
-                  QR code
-                  <span className="mt-1 block">Available after verification</span>
-                </p>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-[#435447]">
-                Scan to view or make a contribution when the verified QR code is
-                supplied.
-              </p>
-            </article>
           </div>
         </div>
       </section>

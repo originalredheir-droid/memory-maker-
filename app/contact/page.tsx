@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { createPageMetadata } from '@/lib/page-metadata';
 
 export const metadata = createPageMetadata(
-  'Contact Memory Makers',
-  'Contact Memory Makers in Bhopal about corporate gifts, custom souvenirs, event services, or community work.',
+  'Contact Memory Makers | Corporate Gifts & Events',
+  'Contact Memory Makers in Bhopal to discuss corporate gifts, custom souvenirs, event services, or community initiatives.',
   '/contact'
 );
 

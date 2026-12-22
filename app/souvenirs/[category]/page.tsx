@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { CATALOGUE_PRODUCTS } from '@/lib/catalog-data';
 import CatalogueView from '@/components/CatalogueView';
 import {
   SOUVENIR_CATEGORIES,
@@ -21,11 +22,20 @@ export async function generateMetadata({
   const { category: slug } = await params;
   const category = categoryBySlug(slug);
   if (!category) notFound();
+  const categoryProduct = CATALOGUE_PRODUCTS.find(
+    (product) => product.categorySlug === category.slug
+  );
 
   return createPageMetadata(
     `${category.label} | Souvenirs | Memory Makers`,
-    `Browse ${category.label} in the Memory Makers Souvenirs catalogue.`,
-    `/souvenirs/${category.slug}`
+    `Browse ${category.label} in the Memory Makers catalogue of corporate gifts, custom merchandise, and souvenirs.`,
+    `/souvenirs/${category.slug}`,
+    categoryProduct
+      ? {
+          url: categoryProduct.image,
+          alt: `${category.label} from the Memory Makers catalogue`,
+        }
+      : undefined
   );
 }
 

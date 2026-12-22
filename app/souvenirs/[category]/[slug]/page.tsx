@@ -24,9 +24,13 @@ export async function generateMetadata({
   if (!product) notFound();
 
   return createPageMetadata(
-    `${product.title} | Souvenirs | Memory Makers`,
-    `${product.title} from Memory Makers Souvenirs. Enquire on WhatsApp.`,
-    souvenirProductHref(product)
+    `${product.title} | Memory Makers`,
+    `Explore ${product.title} in the Memory Makers souvenirs catalogue and enquire about availability and customization.`,
+    souvenirProductHref(product),
+    {
+      url: product.image,
+      alt: product.title,
+    }
   );
 }
 

@@ -2,8 +2,8 @@ import OurWorkView from '@/components/OurWorkView';
 import { createPageMetadata } from '@/lib/page-metadata';
 
 export const metadata = createPageMetadata(
-  'Our Work | Memory Makers',
-  'See selected event moments and gifting work from Memory Makers.',
+  'Corporate Gifting & Events Portfolio | Memory Makers',
+  'Explore Memory Makers projects in corporate gifting, branded merchandise, custom keepsakes, and event production.',
   '/our-work'
 );
 

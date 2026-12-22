@@ -2,8 +2,8 @@ import { SocialWorkView } from '@/components/DivisionViews';
 import { createSocialWorkMetadata } from '@/lib/social-work-content';
 
 export const metadata = createSocialWorkMetadata(
-  'Social Work Gallery | Shubh Shree Seva Samiti',
-  'Accessible photo stories of the people, places, and community activities connected to Shubh Shree Seva Samiti.',
+  'Community Work Gallery | Shubh Shree Seva Samiti',
+  'Browse photographs documenting community activities and social welfare work associated with Shubh Shree Seva Samiti in Bhopal.',
   '/social-work/gallery'
 );
 

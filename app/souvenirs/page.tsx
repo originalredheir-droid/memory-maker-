@@ -1,10 +1,15 @@
 import CatalogueView from '@/components/CatalogueView';
+import { CATALOGUE_PRODUCTS } from '@/lib/catalog-data';
 import { createPageMetadata } from '@/lib/page-metadata';
 
 export const metadata = createPageMetadata(
-  'Corporate Gifts & Souvenirs | Memory Makers',
-  'Explore corporate gifts, custom merchandise, and souvenirs from Memory Makers. Browse the catalogue and enquire about products.',
-  '/souvenirs'
+  'Corporate Gifts & Souvenirs in Bhopal | Memory Makers',
+  'Browse corporate gifts, custom merchandise, and souvenirs from Memory Makers in Bhopal, with product details and enquiry options.',
+  '/souvenirs',
+  {
+    url: CATALOGUE_PRODUCTS[0].image,
+    alt: `${CATALOGUE_PRODUCTS[0].title} from the Memory Makers catalogue`,
+  }
 );
 
 export default async function SouvenirsPage({

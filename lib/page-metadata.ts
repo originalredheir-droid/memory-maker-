@@ -6,11 +6,23 @@ const SOCIAL_IMAGE = {
   height: 630,
 };
 
+interface PageSocialImage {
+  url: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+}
+
 export function createPageMetadata(
   title: string,
   description: string,
-  canonical: string
+  canonical: string,
+  image?: PageSocialImage
 ): Metadata {
+  const socialImage = image
+    ? { ...image, alt: image.alt ?? title }
+    : { ...SOCIAL_IMAGE, alt: title };
+
   return {
     title,
     description,
@@ -21,13 +33,14 @@ export function createPageMetadata(
       url: canonical,
       siteName: 'Memory Makers',
       type: 'website',
-      images: [{ ...SOCIAL_IMAGE, alt: title }],
+      locale: 'en_IN',
+      images: [socialImage],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [SOCIAL_IMAGE.url],
+      images: [socialImage.url],
     },
   };
 }
