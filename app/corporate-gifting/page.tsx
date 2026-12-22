@@ -5,5 +5,5 @@ export default function CorporateGiftingPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  return redirectToCanonicalRoute('/souvenirs/corporate-gifting', searchParams);
+  return redirectToCanonicalRoute('/souvenirs/gifts-and-souvenirs-sets', searchParams);
 }

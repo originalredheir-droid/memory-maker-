@@ -44,10 +44,10 @@ export default function FooterShell() {
               Product Categories
             </h3>
             <Link
-              href="/souvenirs/corporate-gifting"
+              href="/souvenirs/gifts-and-souvenirs-sets"
               className="text-sm text-primary-fixed transition-colors hover:text-inverse-on-surface"
             >
-              Gift Sets
+              Gifts and Souvenirs Sets
             </Link>
             <Link
               href="/souvenirs/bags-and-accessories"
@@ -56,22 +56,10 @@ export default function FooterShell() {
               Bags &amp; Accessories
             </Link>
             <Link
-              href="/souvenirs/drinkware"
-              className="text-sm text-primary-fixed transition-colors hover:text-inverse-on-surface"
-            >
-              Drinkware
-            </Link>
-            <Link
               href="/souvenirs/stationery-and-office"
               className="text-sm text-primary-fixed transition-colors hover:text-inverse-on-surface"
             >
               Stationery &amp; Office
-            </Link>
-            <Link
-              href="/souvenirs/awards-and-souvenirs"
-              className="text-sm text-primary-fixed transition-colors hover:text-inverse-on-surface"
-            >
-              Awards &amp; Souvenirs
             </Link>
             <Link
               href="/souvenirs/custom-merchandise"
@@ -192,12 +180,10 @@ export default function FooterShell() {
               <ChevronDown className="h-4 w-4 text-secondary-fixed-dim transition-transform group-open:rotate-180" />
             </summary>
             <div className="flex flex-col space-y-2 pb-3 pl-2 text-sm text-primary-fixed">
-              <Link href="/souvenirs/corporate-gifting">Gift Sets</Link>
+              <Link href="/souvenirs/gifts-and-souvenirs-sets">Gifts and Souvenirs Sets</Link>
               <Link href="/souvenirs/custom-merchandise">Custom Merchandise</Link>
-              <Link href="/souvenirs/drinkware">Drinkware</Link>
               <Link href="/souvenirs/bags-and-accessories">Bags &amp; Accessories</Link>
               <Link href="/souvenirs/stationery-and-office">Stationery &amp; Office</Link>
-              <Link href="/souvenirs/awards-and-souvenirs">Awards &amp; Souvenirs</Link>
             </div>
           </details>
 

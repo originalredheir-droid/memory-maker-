@@ -9,7 +9,7 @@ const GIFT_COLLECTIONS = [
   {
     title: 'Corporate Gifts',
     category: 'For teams and clients',
-    href: '/souvenirs/corporate-gifting',
+    href: '/souvenirs/gifts-and-souvenirs-sets',
     image: '/images/home/corporate-gifts.webp',
     alt: 'A corporate gift box with branded accessories and drinkware.',
     layout: 'sm:col-span-2 lg:col-span-6 lg:row-span-2 lg:min-h-[640px]',

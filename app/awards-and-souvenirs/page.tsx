@@ -5,5 +5,5 @@ export default function AwardsAndSouvenirsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  return redirectToCanonicalRoute('/souvenirs/awards-and-souvenirs', searchParams);
+  return redirectToCanonicalRoute('/souvenirs/gifts-and-souvenirs-sets', searchParams);
 }

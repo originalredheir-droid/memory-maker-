@@ -23,11 +23,9 @@ const PRIMARY_LINKS = [
 ];
 
 const SOUVENIR_LINKS = [
-  { href: souvenirCategoryHref('corporate-gifting'), label: 'Gift Sets' },
+  { href: souvenirCategoryHref('gifts-and-souvenirs-sets'), label: 'Gifts and Souvenirs Sets' },
   { href: souvenirCategoryHref('bags-and-accessories'), label: 'Bags & Accessories' },
-  { href: souvenirCategoryHref('drinkware'), label: 'Drinkware' },
   { href: souvenirCategoryHref('stationery-and-office'), label: 'Stationery & Office' },
-  { href: souvenirCategoryHref('awards-and-souvenirs'), label: 'Awards & Souvenirs' },
   { href: souvenirCategoryHref('festive-traditional-gifts'), label: 'Festive & Traditional Gifts' },
   { href: souvenirCategoryHref('custom-merchandise'), label: 'Custom Merchandise' },
   { href: '/digital-catalogue', label: 'Digital Catalogue' },

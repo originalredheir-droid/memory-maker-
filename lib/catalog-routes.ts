@@ -5,6 +5,12 @@ export interface SouvenirCategory {
   label: string;
 }
 
+const SOUVENIR_CATEGORY_REDIRECTS: Record<string, string> = {
+  'awards-and-souvenirs': 'gifts-and-souvenirs-sets',
+  'corporate-gifting': 'gifts-and-souvenirs-sets',
+  drinkware: 'gifts-and-souvenirs-sets',
+};
+
 export const SOUVENIR_CATEGORIES: SouvenirCategory[] = Array.from(
   new Map(
     CATALOGUE_PRODUCTS.map((product) => [
@@ -18,6 +24,10 @@ export function souvenirCategoryHref(categorySlug: string) {
   return `/souvenirs/${categorySlug}`;
 }
 
+export function canonicalSouvenirCategorySlug(categorySlug: string) {
+  return SOUVENIR_CATEGORY_REDIRECTS[categorySlug] ?? categorySlug;
+}
+
 export function souvenirProductHref(
   product: Pick<CatalogueProduct, 'categorySlug' | 'slug'>
 ) {
@@ -29,5 +39,6 @@ export function productBySlug(slug: string) {
 }
 
 export function categoryBySlug(slug: string) {
-  return SOUVENIR_CATEGORIES.find((category) => category.slug === slug);
+  const canonicalSlug = canonicalSouvenirCategorySlug(slug);
+  return SOUVENIR_CATEGORIES.find((category) => category.slug === canonicalSlug);
 }

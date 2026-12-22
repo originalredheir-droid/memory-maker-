@@ -65,7 +65,7 @@ const OCCASIONS = [
   {
     tag: 'Recognition',
     title: 'Awards & Milestones',
-    href: '/awards-and-souvenirs',
+    href: '/souvenirs/gifts-and-souvenirs-sets',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuD6t1pnFlFfOkAeo2O6ulg_EjAtduH-_Bezv8IrOeBz0Iqh1lCUw-zTO3aI1ExvSVUEXIemCOBIObrcpSZyzbOiorqAQpaJ0Xk0UEPQV-YiSgvEii1FYC8DRbuiCsK8NjbMm6vdXDAAVRF6OEb40ErGb-IYwPcnTxxHOp10o9PdslZlax3JMGsG9F8ctHFjoPssZimYg8ca0z564x18qQQ8Hp2VliIHiyuQMzdxM_U',
   },
@@ -110,8 +110,8 @@ const FEATURED_CATEGORIES = [
       'https://lh3.googleusercontent.com/aida-public/AB6AXuAjSaCXB1epvPG6b6oAwvudMRuIc57SJPPyIGKmvOHn3yaNquyu-KN-d0ocG6GqORFclCn_g0wG_r1_jYCzTOm8CCtchap6N7wMQY2kMwd4YAMIjOMlISaRz76t_UTN8VTjju3rV_EJpSA_9LROBErJq9g72ZhKdqlRIBLvkV68y4En4z0YcgvMZ6boAoIR57wKutvok_-nR3hnLXmG2lJQ2JuFqSE0nBgDHOut0Qw',
   },
   {
-    title: 'Drinkware',
-    href: '/drinkware',
+    title: 'Gifts and Souvenirs Sets',
+    href: '/souvenirs/gifts-and-souvenirs-sets',
     bg: 'bg-pastel-sage',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCe6HJsmQ2lE4A-cSpaW5qNpMd6-LUO4ceKpThvYdF-4jShjeMQw9JpnfEVuKoWXp-GTeBp8oUCqIw8bpxCA0MGJY7qGX80IBwRebITWaLtB_YL9pzaL2lXu12WEeD6MJRcT_Hxc6oFLcW0qMASIwKj0bKOJiFzVHqi8jFq8pVZMBlxqflKOKyqMJ-ApvZnU0KxfnEky6oD3tsBKwHQS-nVynk7Un4awSCbPws5h38',
@@ -129,27 +129,6 @@ const FEATURED_CATEGORIES = [
     bg: 'bg-pastel-lavender',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuDV4_fNlbesMby4CtUfqX8tsjeHKPNTLq2Vg5NWY5ZPc_fV3LB-wBl1lxxczjJ3IzydJqdyqGrMk_UjKL4BPWUYDQhVqHXwPbsPAB2YBhMd-HFhdDovrZTM-YbRcN3vW0x3RsDVWE1KzcjRuYr5vM3VftYeNi3Ic2qoDqCxG2XX_fJgxzSKO80hkTqF6G6UWkVMVkQ10MNF_Pv-R_e_gbesAzwZvXXyj1aesBjJC5w',
-  },
-  {
-    title: 'Awards & Recognition',
-    href: '/awards-and-souvenirs',
-    bg: 'bg-pastel-butter-yellow',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBcrbrHecrffuVFmxCpLDFrMHs3c3Ff8krtweQeFKtMxRMDA8NeojY_Td8g0NWbM9nIZnkw0MXwdX0AiuqJg7nsZk6OOdk2lwHZVmEuY5Mgp18KKsO15RdejnJ9VXqTjt1dsH44qDepxx7MAYTeGChoMGnwV2L6j7goC72zU8OK_RsbDaOiCn1f643U4PR3mEwV-k_MxkTNxqg8uWYPMQptmUDJJxbDPE6a0hWpdUI',
-  },
-  {
-    title: 'Souvenirs & Keepsakes',
-    href: '/awards-and-souvenirs',
-    bg: 'bg-pastel-warm-cream',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBqeEIrch637wYJDKZca9imFEsSKZe0E2ttDAbYWLvIiFF4JoTP5BTOuGqM4UN3ESFmSm1ZbRnOlFuQ2WJVZfLLYBdXuhzW4keZIHV6-cfqBMEBGAWQYm36d4V3NELnzxhy6Vqv_x2XHY69wfrJRKoD5kZLPWD7kex16ADS2Y0kMR90HuV7wVf7kA62ATQPlsJ5Uvxn_55jJAB_S0uL39Ore_lt72Y5m7ovXW5oq9c',
-  },
-  {
-    title: 'Gift Sets & Hampers',
-    href: '/corporate-gifting',
-    bg: 'bg-pastel-peach',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuClNuPAhMz1OmhACrFEKuNx_XQ8Og5nVxjumhyVPJKX8RyFZZ4d_m913iUcdN0M2VduLm8qrz9lkzuipDYOl6urwoFqucHOM8hTgiIwd08E79Kphqum286Op_oYsoW7kebXy7YASv2BU89XT3MgNc6iDs2yU9FrKIXZOTLQehCsQUja8cBmmEsHVexG_ogMXbHh_oqmUmrRG5fE3CUBED2Uj0zp0nL2tD3iMO8lOt0',
   },
   {
     title: 'Custom Merchandise',

@@ -61,9 +61,9 @@ const QUANTITIES = [
 
 const CRAFT_CATEGORIES = [
   {
-    value: 'drinkware',
-    title: 'Drinkware & Ceramics',
-    sub: 'Vacuum tumblers, fired mugs',
+    value: 'gifts-and-souvenirs-sets',
+    title: 'Gifts and Souvenirs Sets',
+    sub: 'Drinkware, gift sets, awards & keepsakes',
     bg: 'bg-pastel-butter-yellow',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuD3WLEKsi5mt41zZZa-fWCFEpGC-vCayyYVRsaBlxSYCCW9JenpcSkaJTrz_q014bvnoGqnbqPBdRkW8u_EoF2QgSk_TYXnREtDGVTO6LpvixhtM541suRNId_oFV4uAjCPS0WKGubdCvML6uoE1Q290nock4C-zRPEIkqY1vbu51i5J07F2zzHZkn5mUCseODZmnWtpXpEM1YFuNVmEmvRooTN3SI2ryCITHXz8xNHrLEr9UBG67AU',
@@ -83,14 +83,6 @@ const CRAFT_CATEGORIES = [
     bg: 'bg-pastel-warm-cream',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuBWg0DX-_ccCIBjn68Plb4TryJZcSF7VdUPQy-oZ02PrY6SBs9a0BcyRstqHPjsh8zQtACJR70EuSdnRzSMowzargxRStHZ08K6LgqjUFo3WNDqzG3girS6B7Fk-VyNnZjIWIJMUl033_m7VoIKPlF3TTb9uR6n-KynUpc8yWG8CDiPxtzcGTrwy61hywNmcvwRuTQYPD9MNMs8LFdSMZD2XFwEzQP5ior4dM9eXtbBKkYb_-NU2bGK',
-  },
-  {
-    value: 'awards',
-    title: 'Awards & Souvenirs',
-    sub: 'Cast metal, walnut plaques',
-    bg: 'bg-pastel-sage',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBRsjRjfNXoyT6DIp5-opqgKVYQ3lHlCBvNX1KhQzzj4B5CzOBimfT0Tk5-mWYdWxy36tlCqszBqPZrz8jtCVm734uPxHCH_amo8xiJTjTnnizpPb-7tW_cZX7tbqjlxqY4NPjFfg5g2MmtA7xEyLdpX1LZIMM8Bl9KF30xYpWPRAf2TVBrRL8qvecsjTC2k6ZQpP5Z2pnVoswTYZlntTAUvMrV86s-5lhOngi7ny8JghYAYmNTZiGF',
   },
 ];
 
@@ -120,7 +112,7 @@ export default function ProjectBriefView({
   ]);
   const [quantity, setQuantity] = useState('50-150');
   const [selectedCategories, setSelectedCategories] = useState<string[]>([
-    'drinkware',
+    'gifts-and-souvenirs-sets',
     'bags',
   ]);
   const [budget, setBudget] = useState('50-100');
@@ -352,7 +344,7 @@ export default function ProjectBriefView({
                         Choose one or multiple
                       </span>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-1">
                       {CRAFT_CATEGORIES.map((cat) => {
                         const active = selectedCategories.includes(cat.value);
                         return (

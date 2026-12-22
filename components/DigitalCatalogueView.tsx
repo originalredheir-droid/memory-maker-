@@ -15,8 +15,6 @@ import {
   ShoppingBag,
   Coffee,
   FileEdit,
-  Award,
-  Gift,
   Sparkles,
   ExternalLink,
   CheckCircle2,
@@ -33,8 +31,8 @@ const QUICK_CATEGORY_CARDS = [
     icon: ShoppingBag,
   },
   {
-    href: '/souvenirs/drinkware',
-    title: 'Drinkware',
+    href: '/souvenirs/gifts-and-souvenirs-sets',
+    title: 'Gifts and Souvenirs Sets',
     bg: 'bg-pastel-peach',
     icon: Coffee,
   },
@@ -43,18 +41,6 @@ const QUICK_CATEGORY_CARDS = [
     title: 'Stationery & Office',
     bg: 'bg-pastel-warm-cream',
     icon: FileEdit,
-  },
-  {
-    href: '/souvenirs/awards-and-souvenirs',
-    title: 'Awards & Recognition',
-    bg: 'bg-pastel-lavender',
-    icon: Award,
-  },
-  {
-    href: '/souvenirs/corporate-gifting',
-    title: 'Gift Sets & Hampers',
-    bg: 'bg-pastel-sage',
-    icon: Gift,
   },
 ];
 

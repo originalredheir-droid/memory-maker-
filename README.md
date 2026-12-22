@@ -33,6 +33,8 @@ Only images used by the app belong in `public/images`. Keep them in the matching
 
 The Next.js app icon is `app/icon.jpg`; Next.js serves it as the site icon.
 
+The souvenir catalogue is ordered newest-first. Add each new product batch at the start of `NEW_PRODUCT_IMAGE_DETAILS` in `lib/catalog-data.ts` and add its category mapping so new uploads appear before older products.
+
 Use optimized, descriptive assets in the site folders rather than committing unused originals, duplicate exports, or design screenshots. Keep the Social Work source video and editorial/content reference in `photos/` when needed; that folder is not used to serve website images. Before removing or moving an asset, search its path in `app/`, `components/`, and `lib/`, including dynamically generated gallery paths.
 
 ## SEO

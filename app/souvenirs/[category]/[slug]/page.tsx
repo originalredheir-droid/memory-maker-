@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import ProductDetailView from '@/components/ProductDetailView';
 import { CATALOGUE_PRODUCTS } from '@/lib/catalog-data';
 import { souvenirProductHref } from '@/lib/catalog-routes';
@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { category, slug } = await params;
   const product = CATALOGUE_PRODUCTS.find(
     (item) => item.categorySlug === category && item.slug === slug
-  );
+  ) ?? CATALOGUE_PRODUCTS.find((item) => item.slug === slug);
   if (!product) notFound();
 
   return createPageMetadata(
@@ -38,7 +38,10 @@ export default async function SouvenirProductPage({
   const { category, slug } = await params;
   const product = CATALOGUE_PRODUCTS.find(
     (item) => item.categorySlug === category && item.slug === slug
-  );
+  ) ?? CATALOGUE_PRODUCTS.find((item) => item.slug === slug);
   if (!product) notFound();
+  if (product.categorySlug !== category) {
+    permanentRedirect(souvenirProductHref(product));
+  }
   return <ProductDetailView product={product} />;
 }

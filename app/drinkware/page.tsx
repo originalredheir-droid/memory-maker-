@@ -5,5 +5,5 @@ export default function DrinkwarePage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  return redirectToCanonicalRoute('/souvenirs/drinkware', searchParams);
+  return redirectToCanonicalRoute('/souvenirs/gifts-and-souvenirs-sets', searchParams);
 }
