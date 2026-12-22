@@ -4,6 +4,7 @@ import SiteImage from '@/components/SiteImage';
 import {
   SOCIAL_WORK_CONTACT,
   SOCIAL_WORK_PROGRAM_DETAILS,
+  SOCIAL_WORK_UPCOMING_INITIATIVES,
 } from '@/lib/social-work-content';
 import SocialWorkGallery from '@/components/SocialWorkGallery';
 
@@ -125,6 +126,54 @@ export function SocialWorkAboutPage() {
               >
                 {objective}
               </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="samiti-upcoming-initiatives"
+        className="border-y border-[#53694F]/20 bg-[#F1E9D5] px-5 py-12 sm:px-8 sm:py-16"
+      >
+        <div className={CONTAINER_CLASS}>
+          <p className={KICKER_CLASS}>Upcoming initiatives</p>
+          <h2
+            id="samiti-upcoming-initiatives"
+            className={H2_CLASS}
+          >
+            Awareness and action for stronger communities.
+          </h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-[#435447]">
+            Shubh Shree Seva Samiti is preparing these community-focused
+            initiatives. They are upcoming projects; timing and further
+            activity details will be shared when confirmed.
+          </p>
+          <div className="mt-7 grid gap-5 lg:grid-cols-2">
+            {SOCIAL_WORK_UPCOMING_INITIATIVES.map((initiative) => (
+              <article
+                key={initiative.id}
+                className="border border-[#53694F]/25 bg-[#F8F3E8] p-5 sm:p-7"
+              >
+                <span className="inline-flex bg-[#354B2F] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+                  Upcoming
+                </span>
+                <h3 className="mt-4 font-serif text-2xl font-medium leading-snug text-[#22342A]">
+                  {initiative.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-[#435447]">
+                  {initiative.description}
+                </p>
+                <ul className="mt-5 space-y-2 border-t border-[#53694F]/20 pt-4 text-sm text-[#435447]">
+                  {initiative.focusAreas.map((focusArea) => (
+                    <li key={focusArea} className="flex gap-2">
+                      <span aria-hidden="true" className="font-semibold text-[#354B2F]">
+                        •
+                      </span>
+                      {focusArea}
+                    </li>
+                  ))}
+                </ul>
+              </article>
             ))}
           </div>
         </div>

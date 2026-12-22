@@ -24,6 +24,7 @@ import {
   X,
 } from 'lucide-react';
 import { CASE_STUDIES } from '@/lib/catalog-data';
+import { SOCIAL_WORK_UPCOMING_INITIATIVES } from '@/lib/social-work-content';
 import SiteImage from './SiteImage';
 
 const FILTER_PILLS = [
@@ -165,6 +166,69 @@ export default function OurWorkView() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="upcoming-social-initiatives"
+        className="w-full bg-canvas-secondary py-12"
+      >
+        <div className="mx-auto max-w-[1360px] px-6">
+          <div className="mb-8 max-w-3xl">
+            <span className="text-[12px] font-semibold uppercase tracking-widest text-primary">
+              Upcoming social initiatives
+            </span>
+            <h2
+              id="upcoming-social-initiatives"
+              className="mt-2 font-serif text-[28px] font-medium leading-tight text-on-surface lg:text-[36px]"
+            >
+              Building awareness, dignity, and safer communities.
+            </h2>
+            <p className="mt-3 leading-relaxed text-text-secondary">
+              These planned community initiatives are led by Shubh Shree Seva
+              Samiti. Details about timing and activities will be shared when
+              confirmed by the organization.
+            </p>
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-2">
+            {SOCIAL_WORK_UPCOMING_INITIATIVES.map((initiative) => (
+              <article
+                key={initiative.id}
+                className="rounded-xl border border-border-subtle bg-canvas-primary p-6 shadow-sm sm:p-8"
+              >
+                <span className="inline-flex rounded-full bg-primary-container px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-on-primary">
+                  Upcoming
+                </span>
+                <p className="mt-5 text-[12px] font-semibold uppercase tracking-wider text-text-secondary">
+                  An initiative by Shubh Shree Seva Samiti
+                </p>
+                <h3 className="mt-2 font-serif text-2xl font-medium leading-snug text-on-surface">
+                  {initiative.title}
+                </h3>
+                <p className="mt-3 text-[14px] leading-relaxed text-text-secondary">
+                  {initiative.description}
+                </p>
+                <ul className="mt-5 space-y-2 border-t border-border-subtle pt-4 text-[13px] text-on-surface-variant">
+                  {initiative.focusAreas.map((focusArea) => (
+                    <li key={focusArea} className="flex gap-2">
+                      <span aria-hidden="true" className="text-primary">
+                        •
+                      </span>
+                      {focusArea}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          <Link
+            href="/social-work/about"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-on-primary-container"
+          >
+            Learn about the Samiti <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 

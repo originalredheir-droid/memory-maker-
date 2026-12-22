@@ -8,6 +8,31 @@ export const SOCIAL_WORK_CONTACT = {
   motto: 'Empowering People, Transforming Lives, Building a Better Society.',
 };
 
+export const SOCIAL_WORK_UPCOMING_INITIATIVES = [
+  {
+    id: 'menstrual-health-rural-women-empowerment',
+    title: 'Menstrual Hygiene Awareness & Rural Women Empowerment Project',
+    description:
+      'An upcoming community initiative focused on respectful conversations about menstrual health and access to clear, reliable hygiene information. It aims to support dignity, confidence, and informed choices while encouraging the participation and empowerment of women in rural communities.',
+    focusAreas: [
+      'Menstrual health and hygiene awareness',
+      'Dignity, confidence, and informed conversations',
+      'Rural women’s participation and empowerment',
+    ],
+  },
+  {
+    id: 'road-safety-traffic-awareness',
+    title: 'Road Safety, Traffic Awareness & Anti-Drunk-Driving Campaign',
+    description:
+      'An upcoming public-awareness campaign encouraging responsible road use and safer choices. It will highlight traffic-rule awareness, alertness around other road users, and the serious risks of driving under the influence, with the aim of helping build a stronger shared culture of road safety.',
+    focusAreas: [
+      'Road safety and responsible road use',
+      'Traffic awareness and consideration for others',
+      'The dangers of driving under the influence',
+    ],
+  },
+] as const;
+
 export const SOCIAL_WORK_PROGRAM_DETAILS = [
   {
     id: 'child-education',

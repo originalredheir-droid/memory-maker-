@@ -47,7 +47,7 @@ export default function CatalogueView({
       key={product.slug}
       className="flex flex-col overflow-hidden rounded-none border border-border-subtle bg-canvas-primary"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-white">
+      <div className="relative aspect-square overflow-hidden bg-canvas-secondary sm:aspect-[4/3]">
         <Link
           href={souvenirProductHref(product)}
           aria-label={`View ${product.title}`}
@@ -56,7 +56,7 @@ export default function CatalogueView({
           <SiteImage
             src={product.image}
             alt={product.title}
-            className="object-contain p-2 transition-transform duration-300 hover:scale-[1.03] sm:p-4"
+            className="object-contain p-1 transition-transform duration-300 hover:scale-[1.03] sm:p-4"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
           />
         </Link>

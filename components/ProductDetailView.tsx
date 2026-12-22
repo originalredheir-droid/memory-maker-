@@ -38,7 +38,7 @@ export default function ProductDetailView({ product }: ProductDetailViewProps) {
             src={product.image}
             alt={product.title}
             priority
-            className="object-contain p-6 sm:p-10"
+            className="object-contain p-3 sm:p-10"
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
         </div>
