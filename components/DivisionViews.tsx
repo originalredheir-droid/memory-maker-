@@ -77,7 +77,7 @@ export function AboutMemoryMakersView() {
         <div className="mx-auto max-w-[1200px]">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
             <figure>
-              <div className="relative aspect-[4/5] overflow-hidden bg-canvas-soft">
+              <div className="relative mx-auto aspect-square w-full max-w-[420px] overflow-hidden rounded-full bg-canvas-soft">
                 <SiteImage
                   src="/images/team/alpana-sharma-founder.webp"
                   alt="Alpana Sharma, founder of Memory Makers, reviewing documents"
