@@ -8,6 +8,11 @@ export const SOCIAL_WORK_CONTACT = {
   motto: 'Empowering People, Transforming Lives, Building a Better Society.',
 };
 
+const SOCIAL_WORK_WHATSAPP_MESSAGE =
+  'Hello, I would like to enquire about Shubh Shree Seva Samiti’s work and initiatives.';
+
+export const SOCIAL_WORK_WHATSAPP_HREF = `https://wa.me/91${SOCIAL_WORK_CONTACT.phone}?text=${encodeURIComponent(SOCIAL_WORK_WHATSAPP_MESSAGE)}`;
+
 export const SOCIAL_WORK_UPCOMING_INITIATIVES = [
   {
     id: 'menstrual-health-rural-women-empowerment',

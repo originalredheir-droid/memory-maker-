@@ -70,6 +70,107 @@ export function AboutMemoryMakersView() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="memory-makers-founder"
+        className="border-y border-border-subtle bg-canvas-secondary px-6 py-16 sm:px-10 sm:py-24"
+      >
+        <div className="mx-auto max-w-[1200px]">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
+            <figure>
+              <div className="relative aspect-[4/5] overflow-hidden bg-canvas-soft">
+                <SiteImage
+                  src="/images/team/alpana-sharma-founder.webp"
+                  alt="Alpana Sharma, founder of Memory Makers, reviewing documents"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-3 text-sm font-medium text-text-secondary">
+                Alpana Sharma, Founder of Memory Makers
+              </figcaption>
+            </figure>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-pink">
+                Meet the founder
+              </p>
+              <h2
+                id="memory-makers-founder"
+                className="mt-3 font-serif text-4xl font-medium leading-tight text-on-surface sm:text-5xl"
+              >
+                Alpana Sharma
+              </h2>
+              <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-text-secondary">
+                Founder, Memory Makers
+              </p>
+              <div className="mt-6 space-y-4 leading-relaxed text-text-secondary">
+                <p>
+                  “I believe that real change does not come from mere
+                  showmanship, but from honest, grassroots efforts.” From
+                  Bhopal, Madhya Pradesh, Alpana began her career with a
+                  reputed newspaper and went on to work across several leading
+                  print-media organizations. The experience shaped her
+                  understanding of marketing, professional ethics, and the
+                  ground realities of society—and gave her the confidence to
+                  establish Memory Makers.
+                </p>
+                <p>
+                  Today, she designs and delivers bespoke, customized
+                  souvenirs across Pan India, tailored to the brand identity
+                  and specific requirements of corporate companies and major
+                  institutions. She also executes corporate events for leading
+                  brands, earning the trust of top beverage manufacturers,
+                  FMCG brands, the Tourism Department, and the Education
+                  Department.
+                </p>
+              </div>
+
+              <div className="mt-8 border-t border-border-subtle pt-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-pink">
+                  A step towards meaningful change
+                </p>
+                <p className="mt-3 leading-relaxed text-text-secondary">
+                  Alongside her professional work, Alpana is a social-work
+                  activist with Shubh Shree Seva Samiti, founded by Smt.
+                  Rashmi Pandey. Her grassroots focus includes menstrual
+                  hygiene awareness and rural women’s empowerment, making
+                  quality education accessible to underprivileged children,
+                  and creating practical, lasting improvements rather than
+                  work done only for appearances.
+                </p>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+                  <li className="border-t-2 border-brand-pink pt-3 text-sm leading-relaxed text-text-secondary">
+                    <strong className="block text-on-surface">
+                      Women’s health &amp; empowerment
+                    </strong>
+                    Supporting rural and underprivileged women to become
+                    health-conscious, safe, and financially self-reliant.
+                  </li>
+                  <li className="border-t-2 border-brand-pink pt-3 text-sm leading-relaxed text-text-secondary">
+                    <strong className="block text-on-surface">
+                      Child education &amp; upliftment
+                    </strong>
+                    Helping children move away from begging and access quality
+                    education and a brighter future.
+                  </li>
+                  <li className="border-t-2 border-brand-pink pt-3 text-sm leading-relaxed text-text-secondary">
+                    <strong className="block text-on-surface">
+                      Meaningful social work
+                    </strong>
+                    Focusing on concrete steps that bring lasting improvement
+                    to people’s lives.
+                  </li>
+                </ul>
+                <p className="mt-5 text-sm leading-relaxed text-text-secondary">
+                  She values meaningful conversations, sincere collaboration,
+                  and working with people who turn ideas into real action.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-border-subtle bg-canvas-secondary px-6 py-16 sm:px-10 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-2 lg:gap-20">
           <div>

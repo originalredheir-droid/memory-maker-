@@ -5,6 +5,7 @@ import {
   SOCIAL_WORK_CONTACT,
   SOCIAL_WORK_PROGRAM_DETAILS,
   SOCIAL_WORK_UPCOMING_INITIATIVES,
+  SOCIAL_WORK_WHATSAPP_HREF,
 } from '@/lib/social-work-content';
 import SocialWorkGallery from '@/components/SocialWorkGallery';
 
@@ -81,6 +82,34 @@ export function SocialWorkAboutPage() {
               and community participation.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[#53694F]/20 bg-[#F1E9D5] px-5 py-12 sm:px-8 sm:py-16">
+        <div className={`${CONTAINER_CLASS} grid gap-6 md:grid-cols-2 md:gap-10`}>
+          <article className="border-l-4 border-[#354B2F] bg-[#F8F3E8] p-5 sm:p-7">
+            <p className={KICKER_CLASS}>Founder of the Samiti</p>
+            <h2 className={H2_CLASS}>Smt. Rashmi Pandey</h2>
+            <p className="mt-4 leading-relaxed text-[#435447]">
+              Smt. Rashmi Pandey is the founder of Shubh Shree Seva Samiti.
+              Through the organization, she works on grassroots social welfare,
+              including menstrual hygiene awareness and rural women’s
+              empowerment, women’s health and self-reliance, and education and
+              upliftment for underprivileged children.
+            </p>
+          </article>
+          <article className="border-l-4 border-[#DDAF8D] bg-[#F8F3E8] p-5 sm:p-7">
+            <p className={KICKER_CLASS}>Social-work team</p>
+            <h2 className={H2_CLASS}>Alpana Sharma</h2>
+            <p className="mt-4 leading-relaxed text-[#435447]">
+              Alpana Sharma, founder of Memory Makers, contributes to the
+              Samiti&apos;s team as a social-work activist. Her grassroots
+              interests include women&apos;s empowerment, menstrual health
+              awareness, child education, and practical, lasting community
+              change. She is an activist with the Samiti; Smt. Rashmi Pandey
+              is its founder.
+            </p>
+          </article>
         </div>
       </section>
 
@@ -469,10 +498,17 @@ export function SocialWorkDonatePartnerPage() {
                 Address
                 <span className="mt-1 block font-normal">{SOCIAL_WORK_CONTACT.address}</span>
               </p>
-              <p className="border border-dashed border-[#53694F]/45 bg-[#F2E9D7] p-4 text-sm text-[#435447]">
-                WhatsApp contact, Google Maps link, and official social media
-                profiles: pending confirmation. No external link is active.
-              </p>
+              <a
+                href={SOCIAL_WORK_WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-[#53694F]/30 bg-[#F2E9D7] p-4 text-sm font-semibold text-[#22342A] transition-colors hover:bg-[#F1E9D5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#354B2F]"
+              >
+                Enquire on WhatsApp
+                <span className="mt-1 block font-normal">
+                  Chat with Shubh Shree Seva Samiti on {SOCIAL_WORK_CONTACT.phone}
+                </span>
+              </a>
             </address>
           </div>
         </div>

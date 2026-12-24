@@ -4,8 +4,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { MessageCircle } from 'lucide-react';
 import HeaderShell from '@/components/HeaderShell';
 import FooterShell from '@/components/FooterShell';
+import { SOCIAL_WORK_WHATSAPP_HREF } from '@/lib/social-work-content';
 
 const SOCIAL_WORK_LINKS = [
   { href: '/social-work', label: 'Home' },
@@ -123,6 +125,20 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             Memory Makers website
           </Link>
         </footer>
+        <a
+          href={SOCIAL_WORK_WHATSAPP_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Enquire with Shubh Shree Seva Samiti on WhatsApp"
+          title="Chat with Shubh Shree Seva Samiti on WhatsApp"
+          className="group fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#188B48] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#116D38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#354B2F]"
+        >
+          <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span>WhatsApp Enquiry</span>
+          <span className="pointer-events-none absolute bottom-full right-0 mb-2 whitespace-nowrap rounded bg-[#22342A] px-3 py-2 text-xs text-white opacity-0 shadow transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            Chat with the Samiti
+          </span>
+        </a>
       </>
     );
   }
