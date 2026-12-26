@@ -19,24 +19,50 @@ function PageIntro({
   title,
   description,
   tone = 'peach',
+  backgroundImage,
+  backgroundImagePosition = 'object-center',
 }: {
   eyebrow: string;
   title: string;
   description: string;
   tone?: 'peach' | 'blue';
+  backgroundImage?: string;
+  backgroundImagePosition?: 'object-center' | 'object-[center_35%]';
 }) {
   return (
     <section
-      className={`px-5 py-12 sm:px-8 sm:py-16 ${
-        tone === 'peach' ? 'bg-[#DDAF8D]' : 'bg-[#B2C9D0]'
+      className={`relative isolate overflow-hidden px-5 py-12 sm:px-8 sm:py-16 ${
+        backgroundImage
+          ? 'flex min-h-[400px] items-center bg-[#22342A] sm:min-h-[440px]'
+          : tone === 'peach'
+            ? 'bg-[#DDAF8D]'
+            : 'bg-[#B2C9D0]'
       }`}
     >
-      <div className="mx-auto max-w-[1160px]">
-        <p className={KICKER_CLASS}>{eyebrow}</p>
-        <h1 className="mt-3 max-w-4xl font-serif text-4xl font-medium leading-tight text-[#22342A] sm:text-5xl lg:text-6xl">
+      {backgroundImage && (
+        <div className="absolute inset-0" aria-hidden="true">
+          <SiteImage
+            src={backgroundImage}
+            alt=""
+            sizes="100vw"
+            priority
+            className={`object-cover ${backgroundImagePosition}`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#16271D]/80 via-[#16271D]/55 to-[#16271D]/35" />
+        </div>
+      )}
+      <div className="relative mx-auto max-w-[1160px]">
+        <p className={backgroundImage ? 'text-xs font-semibold uppercase tracking-[0.2em] text-[#F1D9B7]' : KICKER_CLASS}>
+          {eyebrow}
+        </p>
+        <h1 className={`mt-3 max-w-4xl font-serif text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl ${
+          backgroundImage ? 'text-white' : 'text-[#22342A]'
+        }`}>
           {title}
         </h1>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#435447] sm:text-lg">
+        <p className={`mt-4 max-w-3xl text-base leading-relaxed sm:text-lg ${
+          backgroundImage ? 'text-white/90' : 'text-[#435447]'
+        }`}>
           {description}
         </p>
       </div>
@@ -51,6 +77,8 @@ export function SocialWorkAboutPage() {
         eyebrow="About the organization"
         title="Shubh Shree Seva Samiti"
         description="A social welfare organization working towards education, empowerment, community development, and a more self-reliant society."
+        backgroundImage="/images/social-work/gallery/story-02.webp"
+        backgroundImagePosition="object-[center_35%]"
       />
 
       <section className={SECTION_CLASS}>
@@ -346,6 +374,7 @@ export function SocialWorkProgramsPage() {
         title="Programs shaped around community needs."
         description="The areas below reflect the organization's supplied profile. Activity details and verified outcome figures can be added as approved information becomes available."
         tone="blue"
+        backgroundImage="/images/social-work/gallery/story-05.webp"
       />
       <section className={SECTION_CLASS}>
         <div className={CONTAINER_CLASS}>
