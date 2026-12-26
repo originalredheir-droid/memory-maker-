@@ -27,7 +27,10 @@ function PageIntro({
   description: string;
   tone?: 'peach' | 'blue';
   backgroundImage?: string;
-  backgroundImagePosition?: 'object-center' | 'object-[center_35%]';
+  backgroundImagePosition?:
+    | 'object-center'
+    | 'object-[center_35%]'
+    | 'object-[78%_35%] sm:object-[center_35%]';
 }) {
   return (
     <section
@@ -78,7 +81,7 @@ export function SocialWorkAboutPage() {
         title="Shubh Shree Seva Samiti"
         description="A social welfare organization working towards education, empowerment, community development, and a more self-reliant society."
         backgroundImage="/images/social-work/gallery/story-02.webp"
-        backgroundImagePosition="object-[center_35%]"
+        backgroundImagePosition="object-[78%_35%] sm:object-[center_35%]"
       />
 
       <section className={SECTION_CLASS}>
@@ -110,7 +113,7 @@ export function SocialWorkAboutPage() {
       </section>
 
       <section className="border-y border-[#53694F]/20 bg-[#F1E9D5] px-5 py-12 sm:px-8 sm:py-16">
-        <div className={`${CONTAINER_CLASS} grid gap-8 md:grid-cols-2 md:gap-10`}>
+        <div className={`${CONTAINER_CLASS} grid gap-8`}>
           <article className="bg-[#F8F3E8] p-5 sm:p-7">
             <figure className="mb-7">
               <div className="relative mx-auto aspect-square w-full max-w-[240px] overflow-hidden rounded-full border-4 border-[#354B2F]/20 bg-[#E6DEC9]">
@@ -199,22 +202,6 @@ export function SocialWorkAboutPage() {
               Shubh Shree Sewa Samiti
             </p>
             <div className="mt-4 space-y-4 leading-relaxed text-[#435447]">
-              <p>
-                Alpana Sharma is the Program Director – Initiatives at Shubh
-                Shree Sewa Samiti and the founder of Memory Makers. Based in
-                Bhopal, she began her career in print media and worked with
-                leading organizations. That experience shaped her
-                understanding of communication, marketing, and the everyday
-                realities of communities, and inspired her to establish
-                Memory Makers.
-              </p>
-              <p>
-                Through Memory Makers, Alpana creates customized souvenirs for
-                companies and institutions across India and delivers corporate
-                events for leading brands. She brings this experience in
-                communication, coordination, and creative problem-solving to
-                community initiatives with the Samiti.
-              </p>
               <p>
                 Her social-work interests include women&apos;s empowerment,
                 menstrual-health awareness, and making quality education

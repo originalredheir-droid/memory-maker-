@@ -303,18 +303,23 @@ export function EventsView() {
           className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
         >
           {EVENT_GALLERY.map((item) => (
-            <div
+            <figure
               key={item.id}
               role="listitem"
-              className="relative aspect-[4/3] overflow-hidden bg-canvas-secondary"
+              className="overflow-hidden bg-canvas-secondary"
             >
-              <SiteImage
-                src={item.image}
-                alt={item.alt}
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className="object-cover"
-              />
-            </div>
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <SiteImage
+                  src={item.image}
+                  alt={item.alt}
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="px-2 py-2 text-xs font-medium leading-snug text-on-surface sm:px-3 sm:py-3 sm:text-sm">
+                {item.title}
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>

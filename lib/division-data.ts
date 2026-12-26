@@ -2,6 +2,7 @@ export interface EventGalleryItem {
   id: string;
   image: string;
   alt: string;
+  title: string;
 }
 
 export const HOME_EVENT_IMAGE = {
@@ -57,6 +58,57 @@ const EVENT_GALLERY_ALTS = [
   'Guests attend an evening event gathering.',
 ];
 
+const EVENT_GALLERY_TITLES: Record<string, string> = {
+  'event-01': 'Tribal Village Performance – Hanumantiya',
+  'event-02': 'Night Performance – Hanumantiya',
+  'event-03': 'Hot Air Balloon Activities – Take Flight',
+  'event-04': 'Tribal Stage Performance',
+  'event-05': 'Jal Mahotsav Core Team',
+  'event-06': 'Nayika Awards – Celebrating Excellence',
+  'event-07': 'Youth Interaction – Fresh Perspectives',
+  'event-08': 'College Event – Campus Moments',
+  'event-09': 'Nayika Awards',
+  'event-10': 'Wedding Canopy',
+  'event-11': 'Pink Draped Wedding Canopy',
+  'event-12': 'Colourful Traditional Ceiling Decoration',
+  'event-13': 'Floral Hanging Lights & Wedding Decor',
+  'event-14': 'Traditional Painted Wedding Courtyard',
+  'event-15': 'Royal Wedding Carriage Decoration',
+  'event-16': 'Floral Hanging Centrepiece Decoration',
+  'event-17': 'Aerial View of Wedding Venue',
+  'event-18': 'Traditional Painted Wedding Entrance',
+  'event-19': 'Expo',
+  'event-20': 'Jyotirmay Awards – A Night of Recognition',
+  'event-21': 'Trade Fair – Discover Something New',
+  'event-22': 'Jal Mahotsav Core Team',
+  'event-23': 'Core Team – Behind the Scenes',
+  'event-24': 'DB City Car Expo',
+  'event-28': 'Jal Mahotsav Inauguration',
+  'event-29': 'Minister Speech',
+  'event-30': 'Inauguration Seminar',
+  'event-31': 'Speech by CM Shivraj Singh Chouhan',
+  'event-35': 'Jal Mahotsav – Tent Area',
+  'event-36': 'Roadshow – Bringing People Together',
+  'event-37': 'Shubh Shree Competition',
+  'event-38': 'Shubh Shree – Final Stage',
+  'event-added-01': 'Village Visit – Community Connections',
+  'event-added-02': 'Shubh Shree Finale',
+  'event-added-04': 'Shubh Shree Winner',
+  'event-added-05': 'Holi Celebration – A Splash of Colour',
+  'event-added-06': 'Food Zone – A Taste of the Event',
+  'event-added-07': 'Shubh Shree Finale – Guest',
+  'event-added-08': 'Shubh Shree Finalist from the UK',
+  'event-added-09': 'Jal Mahotsav Logo',
+  'event-added-10': 'Core Team – Event Highlights',
+  'event-added-11': 'Jal Mahotsav – Aerial View',
+  'event-added-13': 'Inauguration – The Grand Opening',
+  'event-added-15': 'Exhibition Visit',
+  'event-added-16': 'Singer Anand Milan – Live Performance',
+  'event-added-17': 'Society Event – Coming Together',
+  'event-added-18': 'Holi Celebration',
+  'event-added-19': 'Samarpita Awards – Honouring Achievement',
+};
+
 // These optimized gallery assets correspond to the source photos requested for removal.
 const EXCLUDED_EVENT_GALLERY_IDS = new Set([
   'event-25',
@@ -101,6 +153,7 @@ export const EVENT_GALLERY: EventGalleryItem[] = [
       id: `event-${number}`,
       image: `/images/events/gallery/event-${number}.webp`,
       alt,
+      title: EVENT_GALLERY_TITLES[`event-${number}`],
     };
   }).filter((item) => !EXCLUDED_EVENT_GALLERY_IDS.has(item.id)),
   ...ADDITIONAL_EVENT_GALLERY_ALTS.map((alt, index) => {
@@ -109,6 +162,7 @@ export const EVENT_GALLERY: EventGalleryItem[] = [
       id: `event-added-${number}`,
       image: `/images/events/gallery/event-added-${number}.webp`,
       alt,
+      title: EVENT_GALLERY_TITLES[`event-added-${number}`],
     };
   }).filter((item) => !EXCLUDED_EVENT_GALLERY_IDS.has(item.id)),
 ];
