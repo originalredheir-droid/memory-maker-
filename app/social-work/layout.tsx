@@ -11,6 +11,27 @@ const socialOrganization = {
   logo: 'https://memorymakers.solutions/images/social-work/shubh-shree-seva-samiti.webp',
   email: SOCIAL_WORK_CONTACT.email,
   telephone: `+91-${SOCIAL_WORK_CONTACT.phone}`,
+  founder: {
+    '@type': 'Person',
+    name: 'Rashmi Pandey',
+    honorificPrefix: 'Smt.',
+  },
+  employee: {
+    '@type': 'Person',
+    name: 'Alpana Sharma',
+    jobTitle: 'Program Director – Initiatives',
+  },
+  areaServed: {
+    '@type': 'City',
+    name: 'Bhopal',
+  },
+  knowsAbout: [
+    'Child education and development',
+    'Women’s empowerment and health',
+    'Community welfare',
+    'Skill development',
+    'Social awareness',
+  ],
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Shree Krishna Housing Society, Chunabhatti, Kolar Road',

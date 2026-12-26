@@ -143,7 +143,52 @@ export const SOCIAL_WORK_PROGRAM_DETAILS = [
   },
 ] as const;
 
-export function createSocialWorkMetadata(title: string, description: string, path: string): Metadata {
+export interface SocialWorkShareImage {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export const SOCIAL_WORK_SHARE_IMAGES = {
+  home: {
+    url: '/images/social-work/gallery/story-05.webp',
+    width: 1170,
+    height: 895,
+    alt: 'Children receive books during an education outreach activity.',
+  },
+  about: {
+    url: '/images/social-work/gallery/story-02.webp',
+    width: 1170,
+    height: 754,
+    alt: 'A woman holds a child during a community event.',
+  },
+  programs: {
+    url: '/images/social-work/gallery/story-05.webp',
+    width: 1170,
+    height: 895,
+    alt: 'Children receive books during an education outreach activity.',
+  },
+  gallery: {
+    url: '/images/social-work/gallery/story-11.webp',
+    width: 1170,
+    height: 848,
+    alt: 'Community members share support during an outreach activity.',
+  },
+  partnerships: {
+    url: '/images/social-work/gallery/story-11.webp',
+    width: 1170,
+    height: 848,
+    alt: 'Community members share support during an outreach activity.',
+  },
+} satisfies Record<string, SocialWorkShareImage>;
+
+export function createSocialWorkMetadata(
+  title: string,
+  description: string,
+  path: string,
+  image: SocialWorkShareImage
+): Metadata {
   return {
     title,
     description,
@@ -155,20 +200,13 @@ export function createSocialWorkMetadata(title: string, description: string, pat
       siteName: 'Shubh Shree Seva Samiti',
       type: 'website',
       locale: 'en_IN',
-      images: [
-        {
-          url: '/images/social-work/gallery/story-05.webp',
-          width: 1170,
-          height: 895,
-          alt: 'Children take part in an education outreach activity.',
-        },
-      ],
+      images: [image],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/images/social-work/gallery/story-05.webp'],
+      images: [image.url],
     },
   };
 }
