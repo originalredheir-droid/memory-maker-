@@ -189,7 +189,7 @@ export function SocialWorkAboutPage() {
             <figure className="mb-7">
               <div className="relative mx-auto aspect-square w-full max-w-[240px] overflow-hidden rounded-full border-4 border-[#DDAF8D]/50 bg-[#E6DEC9]">
                 <SiteImage
-                  src="/images/team/alpana-sharma-founder.webp"
+                  src="/images/team/woman-reviewing-papers-at-table.webp"
                   alt="Alpana Sharma, Program Director – Initiatives at Shubh Shree Sewa Samiti"
                   sizes="(max-width: 768px) 70vw, 240px"
                   className="object-cover"

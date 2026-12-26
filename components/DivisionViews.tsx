@@ -79,7 +79,7 @@ export function AboutMemoryMakersView() {
             <figure>
               <div className="relative mx-auto aspect-square w-full max-w-[420px] overflow-hidden rounded-full bg-canvas-soft">
                 <SiteImage
-                  src="/images/team/alpana-sharma-founder.webp"
+                  src="/images/team/woman-reviewing-papers-at-table.webp"
                   alt="Alpana Sharma, founder of Memory Makers, reviewing documents"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
