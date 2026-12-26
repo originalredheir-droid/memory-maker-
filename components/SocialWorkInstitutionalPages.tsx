@@ -44,10 +44,6 @@ function PageIntro({
   );
 }
 
-function PendingValue({ children = 'To be supplied by the organization' }: { children?: string }) {
-  return <span className="font-normal text-[#435447]">{children}</span>;
-}
-
 export function SocialWorkAboutPage() {
   return (
     <>
@@ -86,29 +82,120 @@ export function SocialWorkAboutPage() {
       </section>
 
       <section className="border-y border-[#53694F]/20 bg-[#F1E9D5] px-5 py-12 sm:px-8 sm:py-16">
-        <div className={`${CONTAINER_CLASS} grid gap-6 md:grid-cols-2 md:gap-10`}>
-          <article className="border-l-4 border-[#354B2F] bg-[#F8F3E8] p-5 sm:p-7">
-            <p className={KICKER_CLASS}>Founder of the Samiti</p>
+        <div className={`${CONTAINER_CLASS} grid gap-8 md:grid-cols-2 md:gap-10`}>
+          <article className="bg-[#F8F3E8] p-5 sm:p-7">
+            <figure className="mb-7">
+              <div className="relative mx-auto aspect-square w-full max-w-[240px] overflow-hidden rounded-full border-4 border-[#354B2F]/20 bg-[#E6DEC9]">
+                <SiteImage
+                  src="/images/team/rashmi-pandey-founder.jpeg"
+                  alt="Smt. Rashmi Pandey, founder of Shubh Shree Sewa Samiti"
+                  sizes="(max-width: 768px) 70vw, 240px"
+                  className="object-cover"
+                />
+              </div>
+            </figure>
+            <p className={KICKER_CLASS}>Founder, Shubh Shree Sewa Samiti (Bhopal)</p>
             <h2 className={H2_CLASS}>Smt. Rashmi Pandey</h2>
-            <p className="mt-4 leading-relaxed text-[#435447]">
-              Smt. Rashmi Pandey is the founder of Shubh Shree Seva Samiti.
-              Through the organization, she works on grassroots social welfare,
-              including menstrual hygiene awareness and rural women’s
-              empowerment, women’s health and self-reliance, and education and
-              upliftment for underprivileged children.
-            </p>
+            <div className="mt-4 space-y-4 leading-relaxed text-[#435447]">
+              <p>
+                Smt. Rashmi Pandey is an active public representative and
+                dedicated social worker in Bhopal. For the past 11 years, she
+                has worked for social upliftment through politics and public
+                service. Her compassion for underprivileged communities and
+                strong spirit of service inspired her to establish Shubh Shree
+                Sewa Samiti. Through the organization, she is creating
+                meaningful grassroots change across Bhopal.
+              </p>
+              <div>
+                <h3 className="font-semibold text-[#22342A]">
+                  Child Development &amp; Nutrition
+                </h3>
+                <p>
+                  She has taken the initiative to adopt most of Bhopal&apos;s
+                  Anganwadi centres, supporting children&apos;s nutrition,
+                  education, and overall care.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-[#22342A]">
+                  Women&apos;s Health &amp; Hygiene
+                </h3>
+                <p>
+                  At the district level, she leads menstrual-hygiene awareness
+                  campaigns for women and adolescent girls, along with sanitary
+                  pad distribution.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-[#22342A]">
+                  Slum Development &amp; Community Support
+                </h3>
+                <p>
+                  She regularly visits slum communities, providing essential
+                  support and helping families access basic facilities.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-[#22342A]">
+                  Support for Girls&apos; Marriages &amp; Humanitarian Services
+                </h3>
+                <p>
+                  Her contributions include supporting marriages for daughters
+                  from financially disadvantaged families and facilitating
+                  public-welfare services such as Shanti Vahan (hearse van)
+                  services for the community.
+                </p>
+              </div>
+              <p>
+                Her vision is to build a strong, healthy, aware, and safe
+                society through dedicated public service, community
+                participation, and social awareness.
+              </p>
+            </div>
           </article>
-          <article className="border-l-4 border-[#DDAF8D] bg-[#F8F3E8] p-5 sm:p-7">
-            <p className={KICKER_CLASS}>Social-work team</p>
+
+          <article className="bg-[#F8F3E8] p-5 sm:p-7">
+            <figure className="mb-7">
+              <div className="relative mx-auto aspect-square w-full max-w-[240px] overflow-hidden rounded-full border-4 border-[#DDAF8D]/50 bg-[#E6DEC9]">
+                <SiteImage
+                  src="/images/team/alpana-sharma-founder.webp"
+                  alt="Alpana Sharma, Program Director – Initiatives at Shubh Shree Sewa Samiti"
+                  sizes="(max-width: 768px) 70vw, 240px"
+                  className="object-cover"
+                />
+              </div>
+            </figure>
+            <p className={KICKER_CLASS}>Program Director – Initiatives</p>
             <h2 className={H2_CLASS}>Alpana Sharma</h2>
-            <p className="mt-4 leading-relaxed text-[#435447]">
-              Alpana Sharma, founder of Memory Makers, contributes to the
-              Samiti&apos;s team as a social-work activist. Her grassroots
-              interests include women&apos;s empowerment, menstrual health
-              awareness, child education, and practical, lasting community
-              change. She is an activist with the Samiti; Smt. Rashmi Pandey
-              is its founder.
+            <p className="mt-2 text-sm font-medium text-[#435447]">
+              Shubh Shree Sewa Samiti
             </p>
+            <div className="mt-4 space-y-4 leading-relaxed text-[#435447]">
+              <p>
+                Alpana Sharma is the Program Director – Initiatives at Shubh
+                Shree Sewa Samiti and the founder of Memory Makers. Based in
+                Bhopal, she began her career in print media and worked with
+                leading organizations. That experience shaped her
+                understanding of communication, marketing, and the everyday
+                realities of communities, and inspired her to establish
+                Memory Makers.
+              </p>
+              <p>
+                Through Memory Makers, Alpana creates customized souvenirs for
+                companies and institutions across India and delivers corporate
+                events for leading brands. She brings this experience in
+                communication, coordination, and creative problem-solving to
+                community initiatives with the Samiti.
+              </p>
+              <p>
+                Her social-work interests include women&apos;s empowerment,
+                menstrual-health awareness, and making quality education
+                accessible to underprivileged children. She supports practical,
+                community-led efforts that create lasting improvements, and
+                values collaboration, sincere conversations, and working
+                alongside people to turn ideas into meaningful action.
+              </p>
+            </div>
           </article>
         </div>
       </section>
@@ -231,26 +318,6 @@ export function SocialWorkAboutPage() {
         </div>
       </section>
 
-      <section className={SECTION_CLASS}>
-        <div className={`${CONTAINER_CLASS} grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
-          <header>
-            <p className={KICKER_CLASS}>Leadership &amp; governance</p>
-            <h2 className={H2_CLASS}>People responsible for the organization.</h2>
-          </header>
-          <div className="border border-dashed border-[#53694F]/45 bg-[#F1E9D5] p-5 sm:p-7">
-            <p className="font-semibold text-[#22342A]">Leadership and governing body</p>
-            <p className="mt-2 leading-relaxed text-[#435447]">
-              Names, roles, and approved biographies are pending confirmation
-              from the organization.
-            </p>
-            <p className="mt-5 border-t border-[#53694F]/25 pt-4 text-sm text-[#435447]">
-              Organization registration details:{' '}
-              <PendingValue>official name, registration number, issuing authority, and validity details pending</PendingValue>
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section className="bg-[#DDAF8D] px-5 py-10 sm:px-8 sm:py-12">
         <div className={`${CONTAINER_CLASS} flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between`}>
           <div>
@@ -325,10 +392,6 @@ export function SocialWorkProgramsPage() {
                           ))}
                         </ul>
                       </div>
-                    </div>
-                    <div className="mt-5 border-l-2 border-[#5A704A] bg-[#F2E9D7] p-3 text-sm leading-relaxed text-[#435447]">
-                      <span className="font-semibold text-[#22342A]">Impact reporting: </span>
-                      Verified outcome figures for this program have not been supplied.
                     </div>
                     <Link
                       href="/social-work/gallery"

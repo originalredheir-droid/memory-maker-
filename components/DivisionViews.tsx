@@ -130,13 +130,12 @@ export function AboutMemoryMakersView() {
                   A step towards meaningful change
                 </p>
                 <p className="mt-3 leading-relaxed text-text-secondary">
-                  Alongside her professional work, Alpana is a social-work
-                  activist with Shubh Shree Seva Samiti, founded by Smt.
-                  Rashmi Pandey. Her grassroots focus includes menstrual
-                  hygiene awareness and rural women’s empowerment, making
-                  quality education accessible to underprivileged children,
-                  and creating practical, lasting improvements rather than
-                  work done only for appearances.
+                  Alongside her professional work, Alpana serves as Program
+                  Director – Initiatives at Shubh Shree Sewa Samiti. Her
+                  grassroots focus includes women’s empowerment and
+                  menstrual-health awareness, access to quality education for
+                  underprivileged children, and practical, lasting community
+                  change.
                 </p>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-3">
                   <li className="border-t-2 border-brand-pink pt-3 text-sm leading-relaxed text-text-secondary">
@@ -470,9 +469,6 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
                   className="object-cover"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-12 text-sm text-white">
-                  {item.caption}
-                </figcaption>
               </figure>
             ))}
           </div>
@@ -539,10 +535,6 @@ export function SocialWorkView({ page }: { page: SocialWorkPageName }) {
             <h2 className="mt-2 max-w-2xl font-serif text-3xl font-medium text-[#22342A] sm:text-4xl">
               Your contribution can help sustain social welfare activities.
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#435447]">
-              Donation methods and documents will be published only after
-              official details have been verified.
-            </p>
           </div>
           <Link
             href="/social-work/donate-and-partner"

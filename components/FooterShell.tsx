@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Globe, Share2, ChevronDown } from 'lucide-react';
+import { ChevronDown, Globe, Instagram, Share2 } from 'lucide-react';
 import { useState } from 'react';
 
 export default function FooterShell() {
@@ -141,6 +141,15 @@ export default function FooterShell() {
               >
                 <Globe className="w-5 h-5" />
               </Link>
+              <a
+                href="https://www.instagram.com/memorymakersbpl?jplx=MXdjdm9rbWVjb29oZg=="
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Memory Makers on Instagram"
+                className="text-primary-fixed transition-colors hover:text-inverse-on-surface"
+              >
+                <Instagram className="h-5 w-5" />
+              </a>
               <button
                 type="button"
                 onClick={handleShare}
@@ -213,6 +222,13 @@ export default function FooterShell() {
               <Link href="/request-a-quote">Request a Quote</Link>
               <a href="mailto:Memorymakersbpl@gmail.com">Memorymakersbpl@gmail.com</a>
               <a href="tel:+917000016941">7000016941</a>
+              <a
+                href="https://www.instagram.com/memorymakersbpl?jplx=MXdjdm9rbWVjb29oZg=="
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Memory Makers on Instagram
+              </a>
             </div>
           </details>
         </div>
